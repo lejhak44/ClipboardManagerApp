@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to this project are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - Unreleased
+
+The first public release.
+
+### Added
+
+- Presets: named groups of login fields (for example Email and Password), with a color, notes, and fields that can be marked secret.
+- One-click copy for every field, and Ctrl+1 … Ctrl+9 for the first nine fields of the selected preset.
+- Encrypted vault protected by a master PIN: AES-256-GCM, a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), wrapped with Windows DPAPI.
+- Secret values are masked until revealed, and their copies are kept out of Windows clipboard history and cloud clipboard.
+- Brief lock of the PIN screen after 5 wrong PINs, PIN change, and a reset for a forgotten PIN.
+- Search by preset name or notes (Ctrl+F).
+- System tray icon with quick settings, hide to tray, single instance, and start with Windows.
+- Light, dark and automatic theme, five display sizes, always on top, and a remembered window position.
+- English and Filipino user interface. *Automatic* (the default) follows the Windows display language, and the language
+  can be changed at any time in Settings or the tray menu, even on the PIN screen, without restarting.
+- Built-in Help with a complete user guide in English and Filipino. It opens with F1 (on the topic that fits the current
+  window), the Help button, the tray menu, or the PIN screen's "How does this work?" link, and works before unlocking
+  and offline. It opens once by itself after the first vault is created. The same guide is in `docs/user-guide/`.
+- About page in Help: version, license, project website, the data folder with an "Open folder" button, and the
+  licenses of the bundled open-source components (`THIRD-PARTY-NOTICES.md`).
+- Self-contained single-file `.exe` for Windows x64 on GitHub Releases, with a SHA-256 checksum.
+- README with screenshots, contributing guide, security policy and threat model, code of conduct, and issue and pull
+  request templates.
+- Automated tests and continuous integration.
+
+### Changed
+
+- New vaults start with two generic sample presets, "Work account" and "Personal account".
+  Vaults created by earlier private builds are not changed.
+- Earlier private builds were in Tagalog only. The app now starts in English unless Windows is set to Filipino.
+  To keep Filipino, choose it in **Settings → Language** or in the tray menu under **Language**.
+
+[Unreleased]: https://github.com/lejhak44/ClipboardManagerApp/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lejhak44/ClipboardManagerApp/releases/tag/v1.0.0

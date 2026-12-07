@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClipboardManager/ClipboardManager.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClipboardManager.Tests/ClipboardManager.Tests.csproj" />
+  </Folder>
+</Solution>

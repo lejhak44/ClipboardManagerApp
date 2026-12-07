@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write # needed to create the GitHub release
+
+jobs:
+  release:
+    name: Build and publish the release
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag, the version and placeholders
+        id: check
+        shell: pwsh
+        run: ./.github/scripts/check-release.ps1 -Tag $env:TAG
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Same SDK as CI, even if the runner has a newer one installed.
+      - name: Use the .NET 10 SDK even if a newer one is installed
+        shell: pwsh
+        run: |
+          $json = Get-Content global.json -Raw | ConvertFrom-Json
+          $json.sdk.rollForward = 'latestFeature'
+          $json | ConvertTo-Json -Depth 5 | Set-Content global.json
+          dotnet --version
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Publish the self-contained .exe
+        run: dotnet publish src/ClipboardManager -p:PublishProfile=win-x64
+
+      - name: Check the version inside the .exe, name it and write its checksum
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          $info = (Get-Item publish/ClipboardManager.exe).VersionInfo
+          if ($info.FileVersion -ne "$env:VERSION.0" -or $info.ProductVersion -ne $env:VERSION) {
+            throw "The .exe says file version $($info.FileVersion), product version $($info.ProductVersion); expected $env:VERSION."
+          }
+          $name = "ClipboardManager-$env:VERSION-win-x64.exe"
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Move-Item publish/ClipboardManager.exe "dist/$name"
+          $hash = (Get-FileHash "dist/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $name" | Out-File -FilePath "dist/$name.sha256" -Encoding ascii
+          Get-Content "dist/$name.sha256"
+
+      - name: Create the GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}
+        run: gh release create $env:TAG (Get-ChildItem dist).FullName --verify-tag --title "Clipboard Manager $env:VERSION" --generate-notes

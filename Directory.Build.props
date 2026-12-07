@@ -1,0 +1,27 @@
+<Project>
+  <!--
+    Shared metadata for every project in this repository (the app and its tests).
+    MSBuild imports this file automatically, so the version and links live in one place.
+
+    Releasing: bump <Version> here, then push the matching tag (v1.2.3).
+    The release workflow refuses to run if the tag and <Version> differ,
+    or while a YOUR-... placeholder is left in the repository.
+  -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>Clipboard Manager</Product>
+    <Authors>lejhak44</Authors>
+    <Company>$(Authors)</Company>
+    <Copyright>Copyright (c) 2026 $(Authors)</Copyright>
+    <RepositoryUrl>https://github.com/lejhak44/ClipboardManagerApp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Show "1.0.0" in the .exe's Product version, not "1.0.0+<commit>". The release tag already names the commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Read at runtime by the About screen (AppInfo.RepositoryUrl). -->
+    <AssemblyMetadata Include="RepositoryUrl" Value="$(RepositoryUrl)" />
+  </ItemGroup>
+</Project>

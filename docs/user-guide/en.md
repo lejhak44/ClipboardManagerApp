@@ -1,0 +1,194 @@
+# Clipboard Manager user guide
+
+Clipboard Manager keeps the logins you type every day in an encrypted vault on your PC, and copies any of them
+with one click or a keyboard shortcut. This guide is also built into the app: press `F1` in any window.
+
+<!-- topic: getting-started -->
+## Getting started
+
+### Create your master PIN
+
+The first time you start the app, it asks you to create a **master PIN**. It protects everything you save.
+
+- Use at least 4 characters. Any characters are allowed, and a longer PIN or a short phrase is much safer.
+- Type it twice, then click **Create and open**.
+- **Remember it.** A forgotten PIN can't be recovered. The only way out is to reset the vault, which deletes all your presets.
+
+The app asks for the PIN once each time it starts. After that it opens straight to your presets until you exit it.
+
+### Fill in your first preset
+
+A **preset** is a group of logins for one account, for example the email and password of your work account.
+A new vault starts with two sample presets, "Work account" and "Personal account".
+
+1. Select a preset in the list on the left.
+2. Click **Edit** (or press `Ctrl+E`), type your email and password, and click **Save**.
+3. Click **Copy** next to a field, or press `Ctrl+1` for the first field, `Ctrl+2` for the second, and so on.
+4. Paste it where you need it with `Ctrl+V`.
+
+### The app lives in the system tray
+
+Closing or minimizing the window, or pressing `Esc`, hides it to the **system tray** (the icons next to the clock),
+and the app keeps running. Click the tray icon to open it again. Right-click it for quick settings, Help, and
+**Exit (close completely)**.
+
+When you create your vault, the app also turns on **Start with Windows**, so it is ready in the tray after you sign in.
+You can turn this off in Settings.
+
+> **Tip:** Open this guide at any time with `F1`, the **Help** button in the main window, **Help** in the tray menu,
+> or **How does this work?** on the PIN screen. Help never asks for your PIN.
+
+<!-- topic: presets -->
+## Managing presets
+
+### What a preset contains
+
+- A **name**, such as "Work account" or "Bank".
+- A **color**, to tell presets apart at a glance.
+- Optional **notes**, for example the website address or a reminder.
+- **Fields**: the values you copy. Each field has a name (like Email), a value, and a **Hidden** checkbox.
+
+### Create a preset
+
+Click **New preset** or press `Ctrl+N`. A new preset starts with an Email field and a hidden Password field.
+Add more with **+ Email**, **+ Username**, **+ Password** or **+ Other field**, and remove a field with **✕**.
+
+Fields keep the order in which you add them. The first nine get the shortcuts `Ctrl+1` to `Ctrl+9`,
+so put the field you copy most often first.
+
+Every preset needs a name, and every field needs a name. The editor tells you if one is missing.
+
+### Edit or delete a preset
+
+- **Edit:** select the preset and click **Edit**, press `Ctrl+E`, or double-click it in the list.
+- **Delete:** select the preset and click **Delete**. The app asks first, because this can't be undone.
+
+Every change is saved to the vault right away. There is no separate save step.
+
+### Find a preset
+
+The list is sorted by name. Press `Ctrl+F` and type part of a preset's name or notes to filter the list.
+Press `Esc` to clear the search. The app reopens on the preset you used last.
+
+<!-- topic: copying -->
+## Copying and keyboard shortcuts
+
+Click **Copy** next to a field to put its value on the clipboard. A short message at the bottom of the window confirms
+which field was copied. A field with no value isn't copied. The app tells you to edit the preset and fill it in.
+
+Values of **hidden** fields are shown as dots. Click **👁** to reveal one. It is hidden again when you select another preset.
+
+### Keyboard shortcuts
+
+These work in the main window:
+
+| Keys | What it does |
+| --- | --- |
+| `Ctrl+1` … `Ctrl+9` | Copy field 1 to 9 of the selected preset (top row or numeric keypad) |
+| `Ctrl+F` | Search presets |
+| `Esc` | Clear the search, or hide the window to the tray |
+| `Ctrl+N` | New preset |
+| `Ctrl+E` | Edit the selected preset (double-click works too) |
+| `Ctrl+Plus` | Make text and controls bigger (`Ctrl` + mouse wheel works too) |
+| `Ctrl+Minus` | Make text and controls smaller |
+| `Ctrl+0` | Back to the normal size |
+| `F1` | Open this guide, on the topic that fits the window you are in (works in every window) |
+
+<!-- topic: security -->
+## Security and privacy
+
+### How your data is protected
+
+- Your presets are stored in an encrypted file, `vault.dat`. It is encrypted with AES-256 using a key made from your
+  master PIN, and also locked to your Windows account. A copy of the file is useless on another PC or Windows account.
+- Your PIN itself is never stored anywhere.
+- After 5 wrong PINs in a row, the PIN screen locks for 30 seconds.
+- The app never connects to the internet. Your data never leaves your PC.
+
+### Why hidden fields skip clipboard history
+
+Windows can keep a list of everything you copy (`Win+V`) and sync it to your other devices. A password in that list
+could be seen by anyone who uses your PC later. When you copy a **hidden** field, the app marks the copy so that
+clipboard history, cloud clipboard and clipboard tools skip it. Mark every password and PIN field as **Hidden**.
+
+Like anything you copy, the value stays on the clipboard until you copy something else.
+
+### If you forget your PIN
+
+A forgotten PIN **can't be recovered**. There is no back door, by design. On the PIN screen, click
+**Forgot your PIN? Reset the vault**. This deletes all your presets, and you create a new PIN and start over.
+
+### Stay safe
+
+- The PIN is asked once per run. When you step away from your PC, lock Windows with `Win+L`, or exit the app
+  from the tray menu so the PIN is asked again.
+- Change your PIN at any time in **Settings → Change master PIN**.
+- Nothing protects you from malware that runs on your own account. Keep Windows and your antivirus up to date.
+
+<!-- topic: settings -->
+## Settings
+
+Open Settings with the **⚙ Settings** button in the main window. Every change is saved and applied at once.
+
+- **Theme:** Light, Dark, or Auto to follow the Windows setting. The ☀ / 🌙 button in the main window switches
+  between Light and Dark in one click.
+- **Language:** Automatic (follows the Windows display language), English or Filipino. The change applies right away,
+  even to open windows. The Yes and No buttons of confirmation messages are drawn by Windows, so they stay in the
+  Windows language.
+- **Text and display size:** 90% to 150%. In the main window, `Ctrl+Plus`, `Ctrl+Minus` and `Ctrl+0` work too.
+- **Always on top of other windows:** keeps the app in view while you log in somewhere else.
+- **Start with Windows:** starts the app hidden in the tray when you sign in.
+- **Change master PIN:** type your current PIN once and the new PIN twice.
+
+Theme, display size, language and Start with Windows are also in the tray menu.
+
+Your settings are stored in `settings.json`, next to the vault. That file isn't encrypted, but it never contains your
+logins, only preferences like the theme and the window position.
+
+<!-- topic: troubleshooting -->
+## Troubleshooting
+
+### "Can't open the vault. Was it created under another Windows account or on another PC?"
+
+The vault is locked to the Windows account that created it. Open it in that account on that PC. A vault copied to a
+new PC or a new account can't be opened there. If that is no longer possible, the only option is to reset the vault.
+
+### "The vault file is damaged or not recognized."
+
+The file `vault.dat` is not a valid vault. If you have a backup of it from the same PC and Windows account, exit the
+app, put the backup back in the data folder, and start the app again. Otherwise reset the vault and start over.
+Help shows where the data folder is, under **About**.
+
+### The window disappeared
+
+It is hidden in the system tray. Click the Clipboard Manager icon next to the clock. If you don't see it, click the
+**^** arrow to show the hidden icons. Starting the app again also brings the running copy to the front.
+
+### "Couldn't copy"
+
+Another program was using the clipboard. Wait a moment and copy again.
+
+### A password shows up in clipboard history
+
+Only **hidden** fields are kept out of clipboard history. Edit the preset and tick **Hidden** for that field.
+Some third-party clipboard tools ignore the Windows "don't record" mark.
+
+### The Help window doesn't respond
+
+While Settings, the preset editor or a message is open, Windows blocks clicks in the app's other windows,
+including Help. Close that window first, or press `F1` inside it to open Help on top of it.
+
+### "Windows protected your PC" when starting the app
+
+The app isn't code-signed, so Microsoft Defender SmartScreen warns about it the first time.
+Click **More info**, then **Run anyway**.
+
+### Uninstall
+
+Turn off **Start with Windows**, choose **Exit (close completely)** in the tray menu, and delete the app's `.exe` file.
+To also delete your data, delete the data folder shown under **About** in Help.
+
+### Report a problem
+
+Report bugs and ideas on the project's [issue tracker](https://github.com/lejhak44/ClipboardManagerApp/issues).
+Please never include your logins or your vault file.

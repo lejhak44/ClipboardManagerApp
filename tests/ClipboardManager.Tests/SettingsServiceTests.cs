@@ -1,0 +1,123 @@
+using System.IO;
+using ClipboardManager.Models;
+using ClipboardManager.Services;
+
+namespace ClipboardManager.Tests;
+
+public sealed class SettingsServiceTests : IDisposable
+{
+    private readonly TempDir _dir = new();
+    private string SettingsPath => _dir.File("settings.json");
+
+    public void Dispose() => _dir.Dispose();
+
+    [Fact]
+    public void Missing_file_gives_defaults_and_IsNew()
+    {
+        var settings = new SettingsService(SettingsPath);
+
+        Assert.True(settings.IsNew);
+        Assert.Equal(AppTheme.Auto, settings.Current.Theme);
+        Assert.Equal(1.0, settings.Current.UiScale);
+        Assert.False(settings.Current.AlwaysOnTop);
+        Assert.Null(settings.Current.WindowLeft);
+        Assert.Null(settings.Current.LastPresetId);
+    }
+
+    [Fact]
+    public void Saved_preferences_load_back_unchanged()
+    {
+        var presetId = Guid.NewGuid();
+        var first = new SettingsService(SettingsPath);
+        first.Current.Theme = AppTheme.Dark;
+        first.Current.UiScale = 1.3;
+        first.Current.AlwaysOnTop = true;
+        first.Current.WindowLeft = 10;
+        first.Current.WindowTop = 20;
+        first.Current.WindowWidth = 800;
+        first.Current.WindowHeight = 600;
+        first.Current.WindowMaximized = true;
+        first.Current.LastPresetId = presetId;
+        first.Current.TrayHintShown = true;
+        first.Save();
+
+        var second = new SettingsService(SettingsPath);
+
+        Assert.False(second.IsNew);
+        Assert.Equal(AppTheme.Dark, second.Current.Theme);
+        Assert.Equal(1.3, second.Current.UiScale);
+        Assert.True(second.Current.AlwaysOnTop);
+        Assert.Equal(10, second.Current.WindowLeft);
+        Assert.Equal(20, second.Current.WindowTop);
+        Assert.Equal(800, second.Current.WindowWidth);
+        Assert.Equal(600, second.Current.WindowHeight);
+        Assert.True(second.Current.WindowMaximized);
+        Assert.Equal(presetId, second.Current.LastPresetId);
+        Assert.True(second.Current.TrayHintShown);
+    }
+
+    [Fact]
+    public void Settings_from_older_versions_without_a_language_load_as_Automatic()
+    {
+        File.WriteAllText(SettingsPath, """{ "Theme": "Dark", "UiScale": 1.15, "TrayHintShown": true }""");
+
+        var settings = new SettingsService(SettingsPath);
+
+        Assert.Null(settings.Current.Language);
+        Assert.False(settings.Current.WelcomeShown);   // existing users aren't welcomed unless they create a new vault
+        Assert.Equal(AppTheme.Dark, settings.Current.Theme);
+        Assert.Equal(1.15, settings.Current.UiScale);
+    }
+
+    [Fact]
+    public void Welcome_flag_round_trips()
+    {
+        var first = new SettingsService(SettingsPath);
+        first.Current.WelcomeShown = true;
+        first.Save();
+
+        Assert.True(new SettingsService(SettingsPath).Current.WelcomeShown);
+    }
+
+    [Fact]
+    public void Language_choice_round_trips()
+    {
+        var first = new SettingsService(SettingsPath);
+        first.Current.Language = "fil";
+        first.Save();
+
+        Assert.Equal("fil", new SettingsService(SettingsPath).Current.Language);
+    }
+
+    [Fact]
+    public void Theme_is_stored_as_readable_text()
+    {
+        var settings = new SettingsService(SettingsPath);
+        settings.Current.Theme = AppTheme.Light;
+        settings.Save();
+
+        Assert.Contains("\"Light\"", File.ReadAllText(SettingsPath));
+    }
+
+    [Fact]
+    public void Damaged_file_falls_back_to_defaults()
+    {
+        File.WriteAllText(SettingsPath, "{ this is not json");
+
+        var settings = new SettingsService(SettingsPath);
+
+        Assert.False(settings.IsNew);
+        Assert.Equal(AppTheme.Auto, settings.Current.Theme);
+        Assert.Equal(1.0, settings.Current.UiScale);
+    }
+
+    [Fact]
+    public void Saving_leaves_no_temporary_file_behind()
+    {
+        var settings = new SettingsService(SettingsPath);
+        settings.Save();
+        settings.Save();
+
+        Assert.Equal(new[] { "settings.json" }, Directory.GetFiles(_dir.Path).Select(Path.GetFileName));
+    }
+}

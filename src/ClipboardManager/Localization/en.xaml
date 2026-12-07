@@ -1,0 +1,177 @@
+<!--
+  English text: the base language. Every key must exist here; other languages override these values
+  and fall back to them for any key they leave out (see Services/LocalizationService.cs).
+  Keys are <Area>.<Element>[.<Variant>]. {0}, {1} are filled in by the app; keep them in translations.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- General -->
+    <sys:String x:Key="Language.NativeName">English</sys:String>
+    <sys:String x:Key="App.Name">Clipboard Manager</sys:String>
+    <sys:String x:Key="Common.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common.Save">Save</sys:String>
+    <sys:String x:Key="Common.Close">Close</sys:String>
+    <sys:String x:Key="Common.PleaseWait">Please wait...</sys:String>
+    <sys:String x:Key="Common.Error">Error</sys:String>
+    <sys:String x:Key="Common.RevealToggle.ToolTip">Show / hide</sys:String>
+
+    <!-- PIN screen -->
+    <sys:String x:Key="Unlock.Create.Title">Create a master PIN</sys:String>
+    <sys:String x:Key="Unlock.Create.Subtitle">It protects all your saved logins. Don't forget it. (At least {0} characters)</sys:String>
+    <sys:String x:Key="Unlock.Create.Submit">Create and open</sys:String>
+    <sys:String x:Key="Unlock.Open.Title">Welcome back!</sys:String>
+    <sys:String x:Key="Unlock.Open.Subtitle">Enter your master PIN to open your presets.</sys:String>
+    <sys:String x:Key="Unlock.Open.Submit">Open</sys:String>
+    <sys:String x:Key="Unlock.PinLabel">MASTER PIN</sys:String>
+    <sys:String x:Key="Unlock.ConfirmLabel">REPEAT THE PIN</sys:String>
+    <sys:String x:Key="Unlock.Help">How does this work?</sys:String>
+    <sys:String x:Key="Unlock.Forgot">Forgot your PIN? Reset the vault</sys:String>
+    <sys:String x:Key="Unlock.Error.TooShort">The PIN must be at least {0} characters long.</sys:String>
+    <sys:String x:Key="Unlock.Error.Mismatch">The two PINs don't match.</sys:String>
+    <sys:String x:Key="Unlock.Error.SaveFailed">Couldn't save the vault: {0}</sys:String>
+    <sys:String x:Key="Unlock.Error.Empty">Enter your PIN.</sys:String>
+    <sys:String x:Key="Unlock.Error.WrongPin">Wrong PIN. ({0} tries left before a short lock)</sys:String>
+    <sys:String x:Key="Unlock.Error.LockStarted">{0} wrong tries. Try again in {1} seconds.</sys:String>
+    <sys:String x:Key="Unlock.Error.LockedOut">Too many wrong tries. Wait {0} seconds.</sys:String>
+    <sys:String x:Key="Unlock.Error.ResetFailed">Couldn't reset the vault: {0}</sys:String>
+    <sys:String x:Key="Unlock.Reset.Title">Reset the vault</sys:String>
+    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Resetting the vault DELETES ALL your saved presets and passwords.&#10;&#10;This can't be undone. Are you sure?</sys:String>
+    <sys:String x:Key="Error.Vault.WrongAccount">Can't open the vault. Was it created under another Windows account or on another PC?</sys:String>
+    <sys:String x:Key="Error.Vault.Damaged">The vault file is damaged or not recognized.</sys:String>
+    <sys:String x:Key="Sample.WorkAccount">Work account</sys:String>
+    <sys:String x:Key="Sample.PersonalAccount">Personal account</sys:String>
+
+    <!-- Change PIN -->
+    <sys:String x:Key="ChangePin.Title">Change master PIN</sys:String>
+    <sys:String x:Key="ChangePin.Header">🔑 Change master PIN</sys:String>
+    <sys:String x:Key="ChangePin.CurrentLabel">CURRENT PIN</sys:String>
+    <sys:String x:Key="ChangePin.NewLabel">NEW PIN</sys:String>
+    <sys:String x:Key="ChangePin.ConfirmLabel">REPEAT THE NEW PIN</sys:String>
+    <sys:String x:Key="ChangePin.Error.TooShort">The new PIN must be at least {0} characters long.</sys:String>
+    <sys:String x:Key="ChangePin.Error.Mismatch">The new PINs don't match.</sys:String>
+    <sys:String x:Key="ChangePin.Error.WrongCurrent">The current PIN is wrong.</sys:String>
+    <sys:String x:Key="ChangePin.Error.Failed">Couldn't change the PIN: {0}</sys:String>
+
+    <!-- Main window -->
+    <sys:String x:Key="Main.Help">❓ Help</sys:String>
+    <sys:String x:Key="Main.Help.ToolTip">User guide and keyboard shortcuts (F1)</sys:String>
+    <sys:String x:Key="Main.Settings">⚙ Settings</sys:String>
+    <sys:String x:Key="Main.Settings.ToolTip">Theme, language, display size, startup and master PIN</sys:String>
+    <sys:String x:Key="Main.HideToTray">⬇ Hide to tray</sys:String>
+    <sys:String x:Key="Main.HideToTray.ToolTip">Hide to the system tray (Esc). Click the tray icon to open it again.</sys:String>
+    <sys:String x:Key="Main.ThemeToggle.ToLight">Switch to light mode</sys:String>
+    <sys:String x:Key="Main.ThemeToggle.ToDark">Switch to dark mode</sys:String>
+    <sys:String x:Key="Main.Search.Placeholder">Search presets... (Ctrl+F)</sys:String>
+    <sys:String x:Key="Main.NewPreset">➕ New preset</sys:String>
+    <sys:String x:Key="Main.NoResults">No presets found.</sys:String>
+    <sys:String x:Key="Main.Empty.Title">Pick a preset on the left</sys:String>
+    <sys:String x:Key="Main.Empty.Hint">or press "New preset" to create one.</sys:String>
+    <sys:String x:Key="Main.NewPreset.ToolTip">Ctrl+N</sys:String>
+    <sys:String x:Key="Main.Edit.ToolTip">Ctrl+E</sys:String>
+    <sys:String x:Key="Main.Edit">✏️ Edit</sys:String>
+    <sys:String x:Key="Main.Delete">🗑 Delete</sys:String>
+    <sys:String x:Key="Main.Tip">💡 Tip: press Ctrl+1, Ctrl+2... to copy a field quickly, then paste it (Ctrl+V) on the login page.</sys:String>
+    <sys:String x:Key="Main.NoFields">This preset has no fields. Press Edit to add some.</sys:String>
+    <sys:String x:Key="Main.Copy">📋 Copy</sys:String>
+    <sys:String x:Key="Main.Field.Empty">(empty: press Edit to fill it in)</sys:String>
+    <sys:String x:Key="Main.FieldSummary.None">No fields</sys:String>
+    <sys:String x:Key="Main.Delete.Title">Delete preset</sys:String>
+    <sys:String x:Key="Main.Delete.Message" xml:space="preserve">Delete the preset "{0}" and everything in it?&#10;&#10;This can't be undone.</sys:String>
+    <sys:String x:Key="Main.Error.SaveFailed">Couldn't save: {0}</sys:String>
+    <sys:String x:Key="Toast.PresetCreated">Created the preset "{0}"</sys:String>
+    <sys:String x:Key="Toast.Saved">Changes saved ✔</sys:String>
+    <sys:String x:Key="Toast.Deleted">Deleted "{0}"</sys:String>
+    <sys:String x:Key="Toast.FieldEmpty">"{0}" is empty. Press Edit to fill it in.</sys:String>
+    <sys:String x:Key="Toast.Copied">✔ Copied {0} of {1}!</sys:String>
+    <sys:String x:Key="Toast.CopyFailed">Couldn't copy: {0}</sys:String>
+    <sys:String x:Key="Toast.PinChanged">✔ Master PIN changed</sys:String>
+    <sys:String x:Key="Toast.DarkMode">🌙 Dark mode</sys:String>
+    <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
+    <sys:String x:Key="Toast.DisplaySize">🔍 Display size: {0} ({1})</sys:String>
+
+    <!-- Preset editor -->
+    <sys:String x:Key="Editor.Title.New">New preset</sys:String>
+    <sys:String x:Key="Editor.Title.Edit">Edit preset</sys:String>
+    <sys:String x:Key="Editor.Header.New">➕ New preset</sys:String>
+    <sys:String x:Key="Editor.Header.Edit">✏️ Edit: {0}</sys:String>
+    <sys:String x:Key="Editor.NameLabel">PRESET NAME  (e.g. Work account, Microsoft, Gmail)</sys:String>
+    <sys:String x:Key="Editor.ColorLabel">COLOR</sys:String>
+    <sys:String x:Key="Editor.NotesLabel">NOTES  (optional, e.g. a website link or a reminder)</sys:String>
+    <sys:String x:Key="Editor.FieldsLabel">FIELDS  (the values you can copy)</sys:String>
+    <sys:String x:Key="Editor.AddEmail">+ Email</sys:String>
+    <sys:String x:Key="Editor.AddUsername">+ Username</sys:String>
+    <sys:String x:Key="Editor.AddPassword">+ Password</sys:String>
+    <sys:String x:Key="Editor.AddCustom">+ Other field</sys:String>
+    <sys:String x:Key="Editor.Field.Label.ToolTip">Field name</sys:String>
+    <sys:String x:Key="Editor.Field.Value.ToolTip">Value to copy</sys:String>
+    <sys:String x:Key="Editor.Field.SecretValue.ToolTip">Value to copy (hidden)</sys:String>
+    <sys:String x:Key="Editor.Field.Secret">Hidden</sys:String>
+    <sys:String x:Key="Editor.Field.Secret.ToolTip">Check this for passwords: masked on screen and kept out of Win+V history</sys:String>
+    <sys:String x:Key="Editor.Field.Remove.ToolTip">Remove field</sys:String>
+    <sys:String x:Key="Editor.Save">💾 Save</sys:String>
+    <sys:String x:Key="Editor.Error.NoName">Give the preset a name.</sys:String>
+    <sys:String x:Key="Editor.Error.NoFieldLabel">Give every field a name (e.g. Email, Password).</sys:String>
+    <sys:String x:Key="Field.Email">Email</sys:String>
+    <sys:String x:Key="Field.Username">Username</sys:String>
+    <sys:String x:Key="Field.Password">Password</sys:String>
+    <sys:String x:Key="Field.New">New field</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.Header">⚙ Settings</sys:String>
+    <sys:String x:Key="Settings.AutoSaved">Every change is saved automatically.</sys:String>
+    <sys:String x:Key="Settings.Theme">THEME</sys:String>
+    <sys:String x:Key="Settings.Theme.Auto.ToolTip">Follow the Windows light/dark setting</sys:String>
+    <sys:String x:Key="Settings.Language">LANGUAGE</sys:String>
+    <sys:String x:Key="Settings.Language.Auto">💻 Automatic</sys:String>
+    <sys:String x:Key="Settings.Language.Auto.ToolTip">Use Filipino if Windows is in Filipino, otherwise English</sys:String>
+    <sys:String x:Key="Settings.Size">TEXT AND DISPLAY SIZE</sys:String>
+    <sys:String x:Key="Settings.Size.Hint">Shortcuts in the main window: Ctrl + (bigger), Ctrl − (smaller), Ctrl+0 (normal).</sys:String>
+    <sys:String x:Key="Settings.Window">WINDOW</sys:String>
+    <sys:String x:Key="Settings.TopMost">📌 Always on top of other windows</sys:String>
+    <sys:String x:Key="Settings.TopMost.Hint">Keeps the app in view while you log in with your browser.</sys:String>
+    <sys:String x:Key="Settings.Startup">🚀 Start with Windows</sys:String>
+    <sys:String x:Key="Settings.Startup.Hint">Runs hidden in the system tray when the computer starts.</sys:String>
+    <sys:String x:Key="Settings.Security">SECURITY</sys:String>
+    <sys:String x:Key="Settings.ChangePin">🔑 Change master PIN</sys:String>
+    <sys:String x:Key="Theme.Light">☀ Light</sys:String>
+    <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>
+    <sys:String x:Key="Theme.Auto">💻 Auto</sys:String>
+    <sys:String x:Key="Size.Small">Small</sys:String>
+    <sys:String x:Key="Size.Normal">Normal</sys:String>
+    <sys:String x:Key="Size.Large">Large</sys:String>
+    <sys:String x:Key="Size.Larger">Larger</sys:String>
+    <sys:String x:Key="Size.Largest">Largest</sys:String>
+
+    <!-- Tray -->
+    <sys:String x:Key="Tray.Open">Open Clipboard Manager</sys:String>
+    <sys:String x:Key="Tray.Help">Help</sys:String>
+    <sys:String x:Key="Tray.Theme">Theme</sys:String>
+    <sys:String x:Key="Tray.Theme.Auto">💻 Auto (follow Windows)</sys:String>
+    <sys:String x:Key="Tray.Size">Display size</sys:String>
+    <sys:String x:Key="Tray.Language">Language</sys:String>
+    <sys:String x:Key="Tray.Language.Auto">Automatic (follow Windows)</sys:String>
+    <sys:String x:Key="Tray.Startup">Start with Windows</sys:String>
+    <sys:String x:Key="Tray.Exit">Exit (close completely)</sys:String>
+    <sys:String x:Key="Tray.Hint.Title">I'm still here 👋</sys:String>
+    <sys:String x:Key="Tray.Hint.Text">Clipboard Manager keeps running in the system tray. Click the icon to open it again.</sys:String>
+    <sys:String x:Key="Error.Startup">Couldn't change the startup setting: {0}</sys:String>
+
+    <!-- Help -->
+    <sys:String x:Key="Help.Title">Clipboard Manager Help</sys:String>
+    <sys:String x:Key="Help.Contents">CONTENTS</sys:String>
+    <sys:String x:Key="Help.About">About</sys:String>
+    <sys:String x:Key="Help.About.Version">Version {0}</sys:String>
+    <sys:String x:Key="Help.About.Description">Keeps the logins you type every day in an encrypted vault on your PC, and copies them with one click.</sys:String>
+    <sys:String x:Key="Help.About.License">Free and open-source software under the MIT License.</sys:String>
+    <sys:String x:Key="Help.About.Website">Project website and source code</sys:String>
+    <sys:String x:Key="Help.About.DataFolder">Data folder</sys:String>
+    <sys:String x:Key="Help.About.DataFolder.Hint">Your encrypted vault (vault.dat) and your preferences (settings.json) are stored here.</sys:String>
+    <sys:String x:Key="Help.About.OpenFolder">📂 Open folder</sys:String>
+    <sys:String x:Key="Help.About.Licenses">Open-source components</sys:String>
+    <sys:String x:Key="Help.Error.OpenFolder">Couldn't open the folder: {0}</sys:String>
+    <sys:String x:Key="Help.Error.OpenLink">Couldn't open the link: {0}</sys:String>
+
+</ResourceDictionary>

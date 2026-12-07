@@ -1,0 +1,176 @@
+<!--
+  Filipino text. Keys missing here fall back to English (en.xaml).
+  Keep every {0}, {1} placeholder from the English text; the tests check this.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- General -->
+    <sys:String x:Key="Language.NativeName">Filipino</sys:String>
+    <sys:String x:Key="App.Name">Clipboard Manager</sys:String>
+    <sys:String x:Key="Common.Cancel">Kanselahin</sys:String>
+    <sys:String x:Key="Common.Save">I-save</sys:String>
+    <sys:String x:Key="Common.Close">Isara</sys:String>
+    <sys:String x:Key="Common.PleaseWait">Sandali lang...</sys:String>
+    <sys:String x:Key="Common.Error">Error</sys:String>
+    <sys:String x:Key="Common.RevealToggle.ToolTip">Ipakita / itago</sys:String>
+
+    <!-- PIN screen -->
+    <sys:String x:Key="Unlock.Create.Title">Gumawa ng Master PIN</sys:String>
+    <sys:String x:Key="Unlock.Create.Subtitle">Ito ang magpoprotekta sa lahat ng naka-save mong login. Huwag itong kalimutan. (Hindi bababa sa {0} na character)</sys:String>
+    <sys:String x:Key="Unlock.Create.Submit">Gumawa at Buksan</sys:String>
+    <sys:String x:Key="Unlock.Open.Title">Maligayang pagbabalik!</sys:String>
+    <sys:String x:Key="Unlock.Open.Subtitle">Ilagay ang iyong Master PIN para mabuksan ang iyong mga preset.</sys:String>
+    <sys:String x:Key="Unlock.Open.Submit">Buksan</sys:String>
+    <sys:String x:Key="Unlock.PinLabel">MASTER PIN</sys:String>
+    <sys:String x:Key="Unlock.ConfirmLabel">ULITIN ANG PIN</sys:String>
+    <sys:String x:Key="Unlock.Help">Paano ito gumagana?</sys:String>
+    <sys:String x:Key="Unlock.Forgot">Nakalimutan ang PIN? I-reset ang vault</sys:String>
+    <sys:String x:Key="Unlock.Error.TooShort">Ang PIN ay dapat hindi bababa sa {0} na character.</sys:String>
+    <sys:String x:Key="Unlock.Error.Mismatch">Hindi magkatugma ang dalawang PIN.</sys:String>
+    <sys:String x:Key="Unlock.Error.SaveFailed">Hindi ma-save ang vault: {0}</sys:String>
+    <sys:String x:Key="Unlock.Error.Empty">Ilagay ang iyong PIN.</sys:String>
+    <sys:String x:Key="Unlock.Error.WrongPin">Maling PIN. ({0} subok na lang bago ma-lock nang sandali)</sys:String>
+    <sys:String x:Key="Unlock.Error.LockStarted">{0} beses nang mali. Subukan ulit pagkalipas ng {1} segundo.</sys:String>
+    <sys:String x:Key="Unlock.Error.LockedOut">Masyadong maraming maling subok. Maghintay ng {0} segundo.</sys:String>
+    <sys:String x:Key="Unlock.Error.ResetFailed">Hindi ma-reset ang vault: {0}</sys:String>
+    <sys:String x:Key="Unlock.Reset.Title">I-reset ang vault</sys:String>
+    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Kapag ni-reset ang vault, MABUBURA ang LAHAT ng naka-save mong preset at password.&#10;&#10;Hindi na ito maibabalik. Sigurado ka ba?</sys:String>
+    <sys:String x:Key="Error.Vault.WrongAccount">Hindi mabuksan ang vault. Ginawa ba ito sa ibang Windows account o PC?</sys:String>
+    <sys:String x:Key="Error.Vault.Damaged">Sira o hindi kilala ang vault file.</sys:String>
+    <sys:String x:Key="Sample.WorkAccount">Account sa trabaho</sys:String>
+    <sys:String x:Key="Sample.PersonalAccount">Personal na account</sys:String>
+
+    <!-- Change PIN -->
+    <sys:String x:Key="ChangePin.Title">Palitan ang Master PIN</sys:String>
+    <sys:String x:Key="ChangePin.Header">🔑 Palitan ang Master PIN</sys:String>
+    <sys:String x:Key="ChangePin.CurrentLabel">KASALUKUYANG PIN</sys:String>
+    <sys:String x:Key="ChangePin.NewLabel">BAGONG PIN</sys:String>
+    <sys:String x:Key="ChangePin.ConfirmLabel">ULITIN ANG BAGONG PIN</sys:String>
+    <sys:String x:Key="ChangePin.Error.TooShort">Ang bagong PIN ay dapat hindi bababa sa {0} na character.</sys:String>
+    <sys:String x:Key="ChangePin.Error.Mismatch">Hindi magkatugma ang bagong PIN.</sys:String>
+    <sys:String x:Key="ChangePin.Error.WrongCurrent">Mali ang kasalukuyang PIN.</sys:String>
+    <sys:String x:Key="ChangePin.Error.Failed">Hindi napalitan ang PIN: {0}</sys:String>
+
+    <!-- Main window -->
+    <sys:String x:Key="Main.Help">❓ Tulong</sys:String>
+    <sys:String x:Key="Main.Help.ToolTip">Gabay sa paggamit at mga keyboard shortcut (F1)</sys:String>
+    <sys:String x:Key="Main.Settings">⚙ Settings</sys:String>
+    <sys:String x:Key="Main.Settings.ToolTip">Tema, wika, laki ng display, startup, at Master PIN</sys:String>
+    <sys:String x:Key="Main.HideToTray">⬇ Itago sa tray</sys:String>
+    <sys:String x:Key="Main.HideToTray.ToolTip">Itago sa system tray (Esc). I-click ang icon sa tray para buksan ulit.</sys:String>
+    <sys:String x:Key="Main.ThemeToggle.ToLight">Lumipat sa Light mode</sys:String>
+    <sys:String x:Key="Main.ThemeToggle.ToDark">Lumipat sa Dark mode</sys:String>
+    <sys:String x:Key="Main.Search.Placeholder">Hanapin ang preset... (Ctrl+F)</sys:String>
+    <sys:String x:Key="Main.NewPreset">➕ Bagong Preset</sys:String>
+    <sys:String x:Key="Main.NoResults">Walang nahanap na preset.</sys:String>
+    <sys:String x:Key="Main.Empty.Title">Pumili ng preset sa kaliwa</sys:String>
+    <sys:String x:Key="Main.Empty.Hint">o pindutin ang "Bagong Preset" para gumawa ng bago.</sys:String>
+    <sys:String x:Key="Main.NewPreset.ToolTip">Ctrl+N</sys:String>
+    <sys:String x:Key="Main.Edit.ToolTip">Ctrl+E</sys:String>
+    <sys:String x:Key="Main.Edit">✏️ I-edit</sys:String>
+    <sys:String x:Key="Main.Delete">🗑 Burahin</sys:String>
+    <sys:String x:Key="Main.Tip">💡 Tip: Pindutin ang Ctrl+1, Ctrl+2... para mabilis i-copy ang field. Pagkatapos, i-paste (Ctrl+V) sa login page.</sys:String>
+    <sys:String x:Key="Main.NoFields">Walang field ang preset na ito. Pindutin ang I-edit para magdagdag.</sys:String>
+    <sys:String x:Key="Main.Copy">📋 Copy</sys:String>
+    <sys:String x:Key="Main.Field.Empty">(walang laman — i-Edit para lagyan)</sys:String>
+    <sys:String x:Key="Main.FieldSummary.None">Walang field</sys:String>
+    <sys:String x:Key="Main.Delete.Title">Burahin ang preset</sys:String>
+    <sys:String x:Key="Main.Delete.Message" xml:space="preserve">Burahin ang preset na "{0}" at lahat ng laman nito?&#10;&#10;Hindi na ito maibabalik.</sys:String>
+    <sys:String x:Key="Main.Error.SaveFailed">Hindi ma-save: {0}</sys:String>
+    <sys:String x:Key="Toast.PresetCreated">Nagawa ang preset na "{0}"</sys:String>
+    <sys:String x:Key="Toast.Saved">Na-save ang mga pagbabago ✔</sys:String>
+    <sys:String x:Key="Toast.Deleted">Nabura ang "{0}"</sys:String>
+    <sys:String x:Key="Toast.FieldEmpty">Walang laman ang "{0}". Pindutin ang I-edit para lagyan.</sys:String>
+    <sys:String x:Key="Toast.Copied">✔ Na-copy ang {0} ng {1}!</sys:String>
+    <sys:String x:Key="Toast.CopyFailed">Hindi ma-copy: {0}</sys:String>
+    <sys:String x:Key="Toast.PinChanged">✔ Napalitan na ang Master PIN</sys:String>
+    <sys:String x:Key="Toast.DarkMode">🌙 Dark mode</sys:String>
+    <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
+    <sys:String x:Key="Toast.DisplaySize">🔍 Laki ng display: {0} ({1})</sys:String>
+
+    <!-- Preset editor -->
+    <sys:String x:Key="Editor.Title.New">Bagong Preset</sys:String>
+    <sys:String x:Key="Editor.Title.Edit">I-edit ang Preset</sys:String>
+    <sys:String x:Key="Editor.Header.New">➕ Bagong Preset</sys:String>
+    <sys:String x:Key="Editor.Header.Edit">✏️ I-edit: {0}</sys:String>
+    <sys:String x:Key="Editor.NameLabel">PANGALAN NG PRESET  (hal. Trabaho, Microsoft, Gmail)</sys:String>
+    <sys:String x:Key="Editor.ColorLabel">KULAY</sys:String>
+    <sys:String x:Key="Editor.NotesLabel">NOTES  (optional, hal. website link o paalala)</sys:String>
+    <sys:String x:Key="Editor.FieldsLabel">MGA FIELD  (ito ang mga pwedeng i-copy)</sys:String>
+    <sys:String x:Key="Editor.AddEmail">+ Email</sys:String>
+    <sys:String x:Key="Editor.AddUsername">+ Username</sys:String>
+    <sys:String x:Key="Editor.AddPassword">+ Password</sys:String>
+    <sys:String x:Key="Editor.AddCustom">+ Iba pang field</sys:String>
+    <sys:String x:Key="Editor.Field.Label.ToolTip">Pangalan ng field</sys:String>
+    <sys:String x:Key="Editor.Field.Value.ToolTip">Value na ico-copy</sys:String>
+    <sys:String x:Key="Editor.Field.SecretValue.ToolTip">Value na ico-copy (nakatago)</sys:String>
+    <sys:String x:Key="Editor.Field.Secret">Nakatago</sys:String>
+    <sys:String x:Key="Editor.Field.Secret.ToolTip">I-check para sa password: naka-mask at hindi lalabas sa Win+V history</sys:String>
+    <sys:String x:Key="Editor.Field.Remove.ToolTip">Tanggalin ang field</sys:String>
+    <sys:String x:Key="Editor.Save">💾 I-save</sys:String>
+    <sys:String x:Key="Editor.Error.NoName">Lagyan ng pangalan ang preset.</sys:String>
+    <sys:String x:Key="Editor.Error.NoFieldLabel">Lagyan ng pangalan ang bawat field (hal. Email, Password).</sys:String>
+    <sys:String x:Key="Field.Email">Email</sys:String>
+    <sys:String x:Key="Field.Username">Username</sys:String>
+    <sys:String x:Key="Field.Password">Password</sys:String>
+    <sys:String x:Key="Field.New">Bagong field</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.Header">⚙ Settings</sys:String>
+    <sys:String x:Key="Settings.AutoSaved">Awtomatikong nase-save ang bawat pagbabago.</sys:String>
+    <sys:String x:Key="Settings.Theme">TEMA</sys:String>
+    <sys:String x:Key="Settings.Theme.Auto.ToolTip">Sundin ang light/dark setting ng Windows</sys:String>
+    <sys:String x:Key="Settings.Language">WIKA</sys:String>
+    <sys:String x:Key="Settings.Language.Auto">💻 Awtomatiko</sys:String>
+    <sys:String x:Key="Settings.Language.Auto.ToolTip">Filipino kung Filipino ang Windows, kung hindi ay English</sys:String>
+    <sys:String x:Key="Settings.Size">LAKI NG TEXT AT DISPLAY</sys:String>
+    <sys:String x:Key="Settings.Size.Hint">Shortcut sa main window: Ctrl + (mas malaki), Ctrl − (mas maliit), Ctrl+0 (normal).</sys:String>
+    <sys:String x:Key="Settings.Window">WINDOW</sys:String>
+    <sys:String x:Key="Settings.TopMost">📌 Laging nasa ibabaw ng ibang window</sys:String>
+    <sys:String x:Key="Settings.TopMost.Hint">Para nakikita pa rin ang app habang nagla-login ka sa browser.</sys:String>
+    <sys:String x:Key="Settings.Startup">🚀 Buksan pag-start ng Windows</sys:String>
+    <sys:String x:Key="Settings.Startup.Hint">Tatakbo nang nakatago sa system tray pagka-on ng computer.</sys:String>
+    <sys:String x:Key="Settings.Security">SEGURIDAD</sys:String>
+    <sys:String x:Key="Settings.ChangePin">🔑 Palitan ang Master PIN</sys:String>
+    <sys:String x:Key="Theme.Light">☀ Light</sys:String>
+    <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>
+    <sys:String x:Key="Theme.Auto">💻 Auto</sys:String>
+    <sys:String x:Key="Size.Small">Maliit</sys:String>
+    <sys:String x:Key="Size.Normal">Normal</sys:String>
+    <sys:String x:Key="Size.Large">Malaki</sys:String>
+    <sys:String x:Key="Size.Larger">Mas malaki</sys:String>
+    <sys:String x:Key="Size.Largest">Pinakamalaki</sys:String>
+
+    <!-- Tray -->
+    <sys:String x:Key="Tray.Open">Buksan ang Clipboard Manager</sys:String>
+    <sys:String x:Key="Tray.Help">Tulong</sys:String>
+    <sys:String x:Key="Tray.Theme">Tema</sys:String>
+    <sys:String x:Key="Tray.Theme.Auto">💻 Auto (sundin ang Windows)</sys:String>
+    <sys:String x:Key="Tray.Size">Laki ng display</sys:String>
+    <sys:String x:Key="Tray.Language">Wika</sys:String>
+    <sys:String x:Key="Tray.Language.Auto">Awtomatiko (sundin ang Windows)</sys:String>
+    <sys:String x:Key="Tray.Startup">Buksan pag-start ng Windows</sys:String>
+    <sys:String x:Key="Tray.Exit">Lumabas (isara nang tuluyan)</sys:String>
+    <sys:String x:Key="Tray.Hint.Title">Nandito pa rin ako 👋</sys:String>
+    <sys:String x:Key="Tray.Hint.Text">Tumatakbo pa rin ang Clipboard Manager sa system tray. I-click ang icon para buksan ulit.</sys:String>
+    <sys:String x:Key="Error.Startup">Hindi mabago ang startup setting: {0}</sys:String>
+
+    <!-- Help -->
+    <sys:String x:Key="Help.Title">Tulong sa Clipboard Manager</sys:String>
+    <sys:String x:Key="Help.Contents">NILALAMAN</sys:String>
+    <sys:String x:Key="Help.About">Tungkol sa app</sys:String>
+    <sys:String x:Key="Help.About.Version">Bersyon {0}</sys:String>
+    <sys:String x:Key="Help.About.Description">Itinatago ang mga login na tina-type mo araw-araw sa isang naka-encrypt na vault sa iyong PC, at kino-copy ang mga ito sa isang click.</sys:String>
+    <sys:String x:Key="Help.About.License">Libre at open-source na software sa ilalim ng MIT License.</sys:String>
+    <sys:String x:Key="Help.About.Website">Website at source code ng proyekto</sys:String>
+    <sys:String x:Key="Help.About.DataFolder">Folder ng data</sys:String>
+    <sys:String x:Key="Help.About.DataFolder.Hint">Dito naka-save ang naka-encrypt mong vault (vault.dat) at ang mga preference mo (settings.json).</sys:String>
+    <sys:String x:Key="Help.About.OpenFolder">📂 Buksan ang folder</sys:String>
+    <sys:String x:Key="Help.About.Licenses">Mga open-source na bahagi</sys:String>
+    <sys:String x:Key="Help.Error.OpenFolder">Hindi mabuksan ang folder: {0}</sys:String>
+    <sys:String x:Key="Help.Error.OpenLink">Hindi mabuksan ang link: {0}</sys:String>
+
+</ResourceDictionary>

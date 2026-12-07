@@ -1,0 +1,181 @@
+using System.Windows;
+using ClipboardManager.Models;
+using ClipboardManager.Services;
+
+namespace ClipboardManager.Views;
+
+/// <summary>All preferences in one place. Every change is applied and saved immediately.</summary>
+public partial class SettingsWindow : Window, IHelpContext
+{
+    /// <summary>F1 opens Help on the topic for this window.</summary>
+    public HelpTopic HelpTopic => HelpTopic.Settings;
+
+    private readonly VaultService _vault;
+    private bool _loading = true;
+
+    public SettingsWindow(VaultService vault)
+    {
+        InitializeComponent();
+        UiScaleService.Attach(this);
+        _vault = vault;
+
+        var s = App.Settings.Current;
+        (s.Theme switch
+        {
+            AppTheme.Light => ThemeLight,
+            AppTheme.Dark => ThemeDark,
+            _ => ThemeAuto,
+        }).IsChecked = true;
+        TopMostCheck.IsChecked = s.AlwaysOnTop;
+        StartupCheck.IsChecked = StartupService.IsEnabled;
+        BuildLanguageChoices();
+        BuildSizeChoices();
+        _loading = false;
+
+        UiScaleService.ScaleChanged += SyncSizeChoice;
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+        App.Instance.LanguagePreferenceChanged += SyncLanguageChoice;
+        Closed += (_, _) =>
+        {
+            UiScaleService.ScaleChanged -= SyncSizeChoice;
+            LocalizationService.LanguageChanged -= OnLanguageChanged;
+            App.Instance.LanguagePreferenceChanged -= SyncLanguageChoice;
+        };
+    }
+
+    /// <summary>
+    /// Automatic, then one pill per language (Tag = language code, null for Automatic). Language names are shown
+    /// in their own language and never translated, so anyone can find theirs.
+    /// </summary>
+    private void BuildLanguageChoices()
+    {
+        var pillStyle = (Style)FindResource("PillRadio");
+
+        var auto = new System.Windows.Controls.RadioButton { Style = pillStyle, GroupName = "Language", Tag = null };
+        auto.SetResourceReference(ContentProperty, "Settings.Language.Auto");
+        auto.SetResourceReference(ToolTipProperty, "Settings.Language.Auto.ToolTip");
+        LanguageChoices.Children.Add(auto);
+
+        foreach (var (code, nativeName) in LocalizationService.Languages)
+        {
+            LanguageChoices.Children.Add(new System.Windows.Controls.RadioButton
+            {
+                Style = pillStyle,
+                GroupName = "Language",
+                Content = nativeName,
+                Tag = code,
+            });
+        }
+
+        foreach (System.Windows.Controls.RadioButton pill in LanguageChoices.Children)
+        {
+            pill.Checked += (_, _) =>
+            {
+                if (!_loading) App.Instance.SetLanguage((string?)pill.Tag);
+            };
+        }
+        SyncLanguageChoice();
+    }
+
+    // Keeps the pills in step when the language is changed elsewhere (tray menu).
+    // A saved language the app no longer offers shows as Automatic.
+    private void SyncLanguageChoice()
+    {
+        string? saved = App.Settings.Current.Language;
+        string? preference = LocalizationService.IsSupported(saved) ? saved : null;
+        bool wasLoading = _loading;
+        _loading = true;
+        foreach (System.Windows.Controls.RadioButton pill in LanguageChoices.Children)
+            pill.IsChecked = string.Equals((string?)pill.Tag, preference, StringComparison.OrdinalIgnoreCase);
+        _loading = wasLoading;
+    }
+
+    private void OnLanguageChanged()
+    {
+        // Size names are built in code; XAML text updates by itself.
+        for (int i = 0; i < UiScaleService.Levels.Length; i++)
+            ((System.Windows.Controls.RadioButton)SizeChoices.Children[i]).ToolTip = Loc.T(UiScaleService.Levels[i].NameKey);
+        SyncSizeChoice();
+    }
+
+    /// <summary>One pill per size level: a growing "A" with the percentage under it.</summary>
+    private void BuildSizeChoices()
+    {
+        var pillStyle = (Style)FindResource("PillRadio");
+        for (int i = 0; i < UiScaleService.Levels.Length; i++)
+        {
+            var (value, nameKey) = UiScaleService.Levels[i];
+            var content = new System.Windows.Controls.StackPanel();
+            content.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = "A",
+                FontSize = 12 + i * 3,
+                FontWeight = FontWeights.Bold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+            });
+            content.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = value.ToString("P0"),
+                FontSize = 11,
+                FontWeight = FontWeights.Normal,
+                HorizontalAlignment = HorizontalAlignment.Center,
+            });
+
+            var pill = new System.Windows.Controls.RadioButton
+            {
+                Style = pillStyle,
+                GroupName = "Size",
+                Tag = value,
+                Content = content,
+                ToolTip = Loc.T(nameKey),
+                VerticalContentAlignment = VerticalAlignment.Bottom,
+            };
+            pill.Checked += (_, _) =>
+            {
+                if (!_loading) App.Instance.SetUiScale(value);
+            };
+            SizeChoices.Children.Add(pill);
+        }
+        SyncSizeChoice();
+    }
+
+    // Keeps the pills in step when the size is changed elsewhere (tray menu, Ctrl +/-).
+    private void SyncSizeChoice()
+    {
+        bool wasLoading = _loading;
+        _loading = true;
+        foreach (System.Windows.Controls.RadioButton pill in SizeChoices.Children)
+            pill.IsChecked = (double)pill.Tag == UiScaleService.Scale;
+        SizeNameText.Text = $"{UiScaleService.CurrentName} ({UiScaleService.Scale:P0})";
+        _loading = wasLoading;
+    }
+
+    /// <summary>Set after the PIN was changed, so the caller can show a confirmation.</summary>
+    public bool PinChanged { get; private set; }
+
+    private void Theme_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        var theme = sender == ThemeLight ? AppTheme.Light
+                  : sender == ThemeDark ? AppTheme.Dark
+                  : AppTheme.Auto;
+        App.Instance.SetTheme(theme);
+    }
+
+    private void TopMost_Click(object sender, RoutedEventArgs e) =>
+        App.Instance.SetAlwaysOnTop(TopMostCheck.IsChecked == true);
+
+    private void Startup_Click(object sender, RoutedEventArgs e)
+    {
+        App.Instance.SetStartWithWindows(StartupCheck.IsChecked == true);
+        StartupCheck.IsChecked = StartupService.IsEnabled; // reflect what actually got saved
+    }
+
+    private void ChangePin_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new ChangePinWindow(_vault) { Owner = this };
+        if (dlg.ShowDialog() == true) PinChanged = true;
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+}

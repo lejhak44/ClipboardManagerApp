@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the system tray NotifyIcon. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- Version, Product, Authors and RepositoryUrl come from ..\..\Directory.Build.props. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Avoid clashes between WinForms/Drawing and WPF types; WinForms types are used fully qualified. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Parses the user guide for the Help window. Pinned; listed in THIRD-PARTY-NOTICES.md. -->
+    <PackageReference Include="Markdig" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The user guide is the same file on GitHub and in the app (docs/user-guide/<language>.md). -->
+    <EmbeddedResource Include="..\..\docs\user-guide\*.md" LogicalName="UserGuide.%(Filename).md" Link="UserGuide\%(Filename).md" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
+</Project>

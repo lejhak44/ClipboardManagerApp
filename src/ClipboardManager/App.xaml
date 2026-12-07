@@ -1,0 +1,23 @@
+﻿<Application x:Class="ClipboardManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:ClipboardManager.Converters"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- [0] = palette, swapped at runtime by ThemeService -->
+                <ResourceDictionary Source="Themes/Light.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.xaml"/>
+                <!-- English text, always present as the fallback. LocalizationService adds the active
+                     language after it, so its texts win and missing ones fall back to English. -->
+                <ResourceDictionary Source="Localization/en.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:HexToBrushConverter x:Key="HexToBrush"/>
+            <conv:FieldSummaryConverter x:Key="FieldSummary"/>
+            <conv:InitialConverter x:Key="Initial"/>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <conv:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
