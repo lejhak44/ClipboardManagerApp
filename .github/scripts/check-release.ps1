@@ -42,11 +42,16 @@ try {
     # website link while the URL is still a placeholder. They hold no links themselves.
     $found = git grep --untracked -n -E 'YOUR-(USERNAME|NAME)' -- . ':(exclude)openspec' ':(exclude).github/scripts/check-release.ps1' `
         ':(exclude)src/ClipboardManager/Services/AppInfo.cs' ':(exclude)tests/ClipboardManager.Tests/HelpServiceTests.cs'
+    # git grep exits with 0 when it finds a match, 1 when it finds none (the good case) and 2 or more on an error.
+    $grepExit = $LASTEXITCODE
 }
 finally {
     Pop-Location
 }
-if ($found) {
+if ($grepExit -gt 1) {
+    throw "git grep failed with exit code $grepExit while looking for placeholders."
+}
+if ($grepExit -eq 0) {
     throw "Placeholders are still in the repository. Replace them with the real GitHub user name and author name:`n$($found -join "`n")"
 }
 
@@ -54,3 +59,6 @@ Write-Output "Release checks passed for version $version."
 if ($env:GITHUB_OUTPUT) {
     "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 }
+
+# GitHub's pwsh steps end with "exit $LASTEXITCODE", which would still hold the 1 from git grep above.
+exit 0
