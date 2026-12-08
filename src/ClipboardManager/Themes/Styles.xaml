@@ -262,6 +262,45 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Divider between two resizable columns: invisible until hovered, dragged or focused by keyboard. -->
+    <Style x:Key="ColumnSplitter" TargetType="GridSplitter">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="ResizeDirection" Value="Columns"/>
+        <Setter Property="ResizeBehavior" Value="PreviousAndNext"/>
+        <!-- WPF shows this only for keyboard focus, so no line stays behind after a mouse drag. -->
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value>
+                <Style>
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <Border Width="4" CornerRadius="2" Margin="0,24" HorizontalAlignment="Center"
+                                        Background="{DynamicResource AccentBrush}"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridSplitter">
+                    <Border Background="Transparent">
+                        <Border x:Name="Line" Width="4" CornerRadius="2" Margin="0,24" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Line" Property="Background" Value="{DynamicResource LineBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="Line" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Preset list items -->
     <Style x:Key="PresetItem" TargetType="ListBoxItem">
         <Setter Property="Cursor" Value="Hand"/>

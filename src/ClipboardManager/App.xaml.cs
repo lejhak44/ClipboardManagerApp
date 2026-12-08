@@ -262,12 +262,14 @@ public partial class App : Application
         if (IsExiting) return;
 
         // A modal dialog (Settings, the editor) disables windows that were open before it, Help included. A Help
-        // window created now stays usable, so replace the disabled one in the same place, on the same topic.
+        // window created now stays usable, so replace the disabled one, on the same topic. Closing it saves its
+        // placement, which the new window restores.
         HelpWindow? disabled = _help is not null && !IsWindowEnabled(new WindowInteropHelper(_help).Handle) ? _help : null;
         if (disabled is not null)
         {
             _help = null;
             topic ??= Enum.GetValues<HelpTopic>().FirstOrDefault(t => HelpService.Id(t) == disabled.CurrentTopicId);
+            disabled.Close();
         }
 
         bool isNew = _help is null;
@@ -275,16 +277,7 @@ public partial class App : Application
         {
             var help = new HelpWindow();
             help.Closed += (_, _) => { if (ReferenceEquals(_help, help)) _help = null; };
-            if (disabled is not null)
-            {
-                help.WindowStartupLocation = WindowStartupLocation.Manual;
-                (help.Left, help.Top, help.Width, help.Height) = (disabled.Left, disabled.Top, disabled.Width, disabled.Height);
-                disabled.Close();
-            }
-            else
-            {
-                PlaceBesideMainWindow(help);
-            }
+            if (!Settings.Current.Windows.ContainsKey(nameof(HelpWindow))) PlaceBesideMainWindow(help);
             _help = help;
         }
         _help.Topmost = Settings.Current.AlwaysOnTop;   // otherwise an always-on-top main window would cover it

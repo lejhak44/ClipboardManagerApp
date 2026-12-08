@@ -17,6 +17,7 @@ public partial class ChangePinWindow : Window, IHelpContext
     {
         InitializeComponent();
         UiScaleService.Attach(this);
+        WindowPlacementService.Remember(this, App.Settings);
         _vault = vault;
         Loaded += (_, _) => CurrentBox.Focus();
 

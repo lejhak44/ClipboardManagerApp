@@ -17,6 +17,7 @@ public partial class SettingsWindow : Window, IHelpContext
     {
         InitializeComponent();
         UiScaleService.Attach(this);
+        WindowPlacementService.Remember(this, App.Settings);
         _vault = vault;
 
         var s = App.Settings.Current;

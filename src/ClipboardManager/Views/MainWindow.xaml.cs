@@ -41,6 +41,13 @@ public partial class MainWindow : Window, IHelpContext
 
         Topmost = App.Settings.Current.AlwaysOnTop;
         RestoreWindowPlacement();
+        // Runs on the first layout and whenever the window or display size changes.
+        Root.SizeChanged += (_, _) => FitColumns(App.Settings.Current.SideMenuWidth, App.Settings.Current.PresetListWidth);
+        foreach (var splitter in new[] { SideMenuSplitter, PresetListSplitter })
+        {
+            splitter.DragCompleted += (_, _) => SaveColumnWidths();
+            splitter.KeyUp += (_, _) => SaveColumnWidths();
+        }
         UpdateThemeToggle();
         ThemeService.ThemeChanged += UpdateThemeToggle;
         LocalizationService.LanguageChanged += OnLanguageChanged;
@@ -429,6 +436,38 @@ public partial class MainWindow : Window, IHelpContext
         Toast.BeginAnimation(OpacityProperty, anim);
     }
 
+    // ---------- Resizable columns (remembered between runs) ----------
+
+    private (double SideMenu, double PresetList) _fitted; // what FitColumns applied, to tell a resize by the user
+
+    private void FitColumns(double? sideMenu, double? presetList)
+    {
+        var (side, list) = ColumnLayout.Fit(sideMenu, presetList,
+            Root.ActualWidth - ColumnsGrid.Margin.Left - ColumnsGrid.Margin.Right);
+        Apply(SideMenuColumn, side);
+        Apply(PresetListColumn, list);
+        _fitted = (side.Width, list.Width);
+
+        static void Apply(System.Windows.Controls.ColumnDefinition column, ColumnSize size)
+        {
+            (column.MinWidth, column.MaxWidth) = (size.Min, size.Max);
+            column.Width = new GridLength(size.Width);
+        }
+    }
+
+    // Saves only a column the user moved: widths shrunk by a narrow window must not replace the chosen ones.
+    private void SaveColumnWidths()
+    {
+        double side = SideMenuColumn.Width.Value, list = PresetListColumn.Width.Value;
+        if ((side, list) == _fitted) return; // e.g. Tab landing on a divider
+
+        var s = App.Settings.Current;
+        if (side != _fitted.SideMenu) s.SideMenuWidth = side;
+        if (list != _fitted.PresetList) s.PresetListWidth = list;
+        App.Settings.Save();
+        FitColumns(side, list); // new limits for the dividers; the other column stays as it is on screen
+    }
+
     // ---------- Window placement (remembered between runs) ----------
 
     private bool _wasMaximized;
@@ -440,40 +479,20 @@ public partial class MainWindow : Window, IHelpContext
             s.WindowWidth is not double width || s.WindowHeight is not double height)
             return; // first run: keep the default centered size
 
-        var screen = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop,
-                              SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
-        width = Math.Clamp(width, MinWidth, Math.Max(MinWidth, screen.Width));
-        height = Math.Clamp(height, MinHeight, Math.Max(MinHeight, screen.Height));
-        Width = width;
-        Height = height;
-
-        // Only reuse the position if the title bar would still be on a screen (e.g. a monitor was unplugged).
-        bool visible = left + width > screen.Left + 100 && left < screen.Right - 100 &&
-                       top >= screen.Top - 10 && top < screen.Bottom - 60;
-        if (visible)
-        {
-            WindowStartupLocation = WindowStartupLocation.Manual;
-            Left = left;
-            Top = top;
-        }
-
         _wasMaximized = s.WindowMaximized;
-        if (s.WindowMaximized) WindowState = WindowState.Maximized;
+        WindowPlacementService.Restore(this, new WindowPlacement(left, top, width, height, s.WindowMaximized));
     }
 
     public void SaveWindowPlacement()
     {
-        if (!IsLoaded) return;
-        Rect r = WindowState == WindowState.Normal ? new Rect(Left, Top, ActualWidth, ActualHeight) : RestoreBounds;
-        if (r.IsEmpty || r.Width <= 0 || r.Height <= 0) return;
+        if (WindowPlacementService.Capture(this, _wasMaximized) is not { } placement) return;
 
         var s = App.Settings.Current;
-        s.WindowLeft = r.Left;
-        s.WindowTop = r.Top;
-        s.WindowWidth = r.Width;
-        s.WindowHeight = r.Height;
-        s.WindowMaximized = WindowState == WindowState.Maximized ||
-                            (WindowState == WindowState.Minimized && _wasMaximized);
+        s.WindowLeft = placement.Left;
+        s.WindowTop = placement.Top;
+        s.WindowWidth = placement.Width;
+        s.WindowHeight = placement.Height;
+        s.WindowMaximized = placement.Maximized;
         App.Settings.Save();
     }
 

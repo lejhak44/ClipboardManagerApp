@@ -21,6 +21,7 @@ public partial class GroupNameWindow : Window, IHelpContext
     {
         InitializeComponent();
         UiScaleService.Attach(this);
+        WindowPlacementService.Remember(this, App.Settings);
         _data = data;
         _existing = existing;
 

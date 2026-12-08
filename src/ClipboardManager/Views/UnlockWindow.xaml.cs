@@ -29,6 +29,7 @@ public partial class UnlockWindow : Window, IHelpContext
     {
         InitializeComponent();
         UiScaleService.Attach(this);
+        WindowPlacementService.Remember(this, App.Settings);
         _vault = vault;
         ApplyMode(createMode: !vault.VaultExists);
         Loaded += (_, _) => PinBox.Focus();

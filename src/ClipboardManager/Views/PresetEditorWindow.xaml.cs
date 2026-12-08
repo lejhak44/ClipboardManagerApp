@@ -29,6 +29,7 @@ public partial class PresetEditorWindow : Window, IHelpContext
     {
         InitializeComponent();
         UiScaleService.Attach(this);
+        WindowPlacementService.Remember(this, App.Settings);
         _existing = existing;
 
         SetResourceReference(TitleProperty, existing is null ? "Editor.Title.New" : "Editor.Title.Edit");
