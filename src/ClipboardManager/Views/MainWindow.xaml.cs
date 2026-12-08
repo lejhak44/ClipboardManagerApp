@@ -22,12 +22,16 @@ public partial class MainWindow : Window, IHelpContext
     private readonly ObservableCollection<Preset> _presets;
     private readonly ICollectionView _view;
     private List<FieldViewModel> _fields = new();
+    private Guid? _groupId; // the side menu selection; null = "All presets"
 
     public MainWindow(VaultService vault)
     {
         InitializeComponent();
         UiScaleService.Attach(this);
         _vault = vault;
+        // Read before the lists are filled: selecting items overwrites these.
+        Guid? lastPresetId = App.Settings.Current.LastPresetId;
+        Guid? lastGroupId = App.Settings.Current.LastGroupId;
 
         _presets = new ObservableCollection<Preset>(vault.Data.Presets);
         _view = CollectionViewSource.GetDefaultView(_presets);
@@ -48,31 +52,113 @@ public partial class MainWindow : Window, IHelpContext
 
         Loaded += (_, _) =>
         {
-            // Reopen on the preset that was selected last time.
-            var last = _presets.FirstOrDefault(p => p.Id == App.Settings.Current.LastPresetId);
-            if (last is not null) SelectPreset(last);
-            else if (!_view.IsEmpty) PresetList.SelectedIndex = 0;
-            ShowPreset(SelectedPreset);
+            // Reopen on the group and preset that were selected last time.
+            _groupId = vault.Data.Groups.Any(g => g.Id == lastGroupId) ? lastGroupId : null;
+            RefreshGroups();
+            _view.Refresh();
+            UpdateNoResults();
+            var last = _presets.FirstOrDefault(p => p.Id == lastPresetId);
+            if (last is not null && IsInGroup(last)) SelectPreset(last);
+            else SelectFirstPreset();
         };
     }
 
     private Preset? SelectedPreset => PresetList.SelectedItem as Preset;
 
+    // ---------- Groups side menu ----------
+
+    /// <summary>Rebuilds the entries (names, order, counts). A selected group that is gone falls back to "All presets".</summary>
+    private void RefreshGroups()
+    {
+        var entries = _vault.Data.GroupsByName()
+            .Select(g => new GroupEntry(g.Id, g.Name, _presets.Count(p => p.GroupId == g.Id)))
+            .Prepend(new GroupEntry(null, Loc.T("Main.AllPresets"), _presets.Count))
+            .ToList();
+        GroupList.ItemsSource = entries;
+        GroupList.SelectedItem = entries.Find(e => e.Id == _groupId) ?? entries[0];
+    }
+
+    private void SelectGroup(Guid? groupId) =>
+        GroupList.SelectedItem = GroupList.Items.Cast<GroupEntry>().FirstOrDefault(e => e.Id == groupId) ?? GroupList.Items[0];
+
+    private void GroupList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (GroupList.SelectedItem is not GroupEntry entry) return; // nothing is selected while the menu is rebuilt
+        RenameGroupButton.IsEnabled = DeleteGroupButton.IsEnabled = entry.Id is not null;
+        if (entry.Id == _groupId) return;
+
+        _groupId = entry.Id;
+        App.Settings.Current.LastGroupId = _groupId;
+        App.Settings.Save();
+        _view.Refresh();
+        UpdateNoResults();
+        SelectFirstPreset();
+    }
+
+    private PresetGroup? SelectedGroup => _vault.Data.Groups.Find(g => g.Id == _groupId);
+
+    private void NewGroup_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new GroupNameWindow(_vault.Data, null) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+
+        var group = new PresetGroup { Name = dialog.GroupName };
+        _vault.Data.Groups.Add(group);
+        Persist();
+        RefreshGroups();
+        SelectGroup(group.Id);
+    }
+
+    private void RenameGroup_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedGroup is not { } group) return;
+        var dialog = new GroupNameWindow(_vault.Data, group) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+
+        group.Name = dialog.GroupName;
+        Persist();
+        RefreshGroups();
+    }
+
+    private void DeleteGroup_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedGroup is not { } group) return;
+        var answer = MessageBox.Show(this, Loc.F("Main.DeleteGroup.Message", group.Name), Loc.T("Main.DeleteGroup.Title"),
+            MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+        if (answer != MessageBoxResult.Yes) return;
+
+        _vault.Data.DeleteGroup(group.Id);
+        Persist();
+        RefreshGroups();
+    }
+
     // ---------- Presets list ----------
+
+    private bool IsInGroup(Preset preset) => _groupId is null || preset.GroupId == _groupId;
 
     private bool FilterPreset(object o)
     {
-        string q = SearchBox.Text.Trim();
-        if (q.Length == 0) return true;
         var p = (Preset)o;
-        return p.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+        if (!IsInGroup(p)) return false;
+        string q = SearchBox.Text.Trim();
+        return q.Length == 0
+            || p.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
             || p.Notes.Contains(q, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void UpdateNoResults() =>
+        NoResultsText.Visibility = _view.IsEmpty && _presets.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    private void SelectFirstPreset()
+    {
+        if (!_view.IsEmpty) PresetList.SelectedIndex = 0;
+        ShowPreset(SelectedPreset);
     }
 
     private void SearchBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
         _view.Refresh();
-        NoResultsText.Visibility = _view.IsEmpty && _presets.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateNoResults();
         if (SelectedPreset is null && !_view.IsEmpty) PresetList.SelectedIndex = 0;
     }
 
@@ -114,6 +200,7 @@ public partial class MainWindow : Window, IHelpContext
 
     private void SelectPreset(Preset preset)
     {
+        if (!IsInGroup(preset)) SelectGroup(preset.GroupId); // it was saved into another group: follow it
         if (!FilterPreset(preset)) SearchBox.Text = "";
         PresetList.SelectedItem = preset;
         PresetList.ScrollIntoView(preset);
@@ -126,11 +213,12 @@ public partial class MainWindow : Window, IHelpContext
 
     private void NewPreset()
     {
-        var editor = new PresetEditorWindow(null) { Owner = this };
+        var editor = new PresetEditorWindow(null, _vault.Data.GroupsByName(), _groupId) { Owner = this };
         if (editor.ShowDialog() != true || editor.Result is null) return;
 
         _presets.Add(editor.Result);
         if (Persist()) ShowToast(Loc.F("Toast.PresetCreated", editor.Result.Name));
+        RefreshGroups();
         SelectPreset(editor.Result);
     }
 
@@ -141,13 +229,14 @@ public partial class MainWindow : Window, IHelpContext
         var current = SelectedPreset;
         if (current is null) return;
 
-        var editor = new PresetEditorWindow(current) { Owner = this };
+        var editor = new PresetEditorWindow(current, _vault.Data.GroupsByName(), _groupId) { Owner = this };
         if (editor.ShowDialog() != true || editor.Result is null) return;
 
         int idx = _presets.IndexOf(current);
         if (idx < 0) return;
         _presets[idx] = editor.Result;
         if (Persist()) ShowToast(Loc.T("Toast.Saved"));
+        RefreshGroups();
         SelectPreset(editor.Result);
     }
 
@@ -162,8 +251,8 @@ public partial class MainWindow : Window, IHelpContext
 
         _presets.Remove(current);
         if (Persist()) ShowToast(Loc.F("Toast.Deleted", current.Name));
-        if (!_view.IsEmpty) PresetList.SelectedIndex = 0;
-        ShowPreset(SelectedPreset);
+        RefreshGroups();
+        SelectFirstPreset();
     }
 
     private bool Persist()
@@ -246,6 +335,7 @@ public partial class MainWindow : Window, IHelpContext
     private void OnLanguageChanged()
     {
         var selected = SelectedPreset;
+        RefreshGroups();
         _view.Refresh();
         if (selected is not null) PresetList.SelectedItem = selected;
         ShowPreset(SelectedPreset);

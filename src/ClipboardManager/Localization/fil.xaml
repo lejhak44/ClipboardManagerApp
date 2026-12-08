@@ -90,12 +90,27 @@
     <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
     <sys:String x:Key="Toast.DisplaySize">🔍 Laki ng display: {0} ({1})</sys:String>
 
+    <!-- Groups -->
+    <sys:String x:Key="Main.AllPresets">Lahat ng preset</sys:String>
+    <sys:String x:Key="Main.NewGroup">➕ Bagong grupo</sys:String>
+    <sys:String x:Key="Main.RenameGroup.ToolTip">Palitan ang pangalan ng grupo</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.ToolTip">Burahin ang grupo</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.Title">Burahin ang grupo</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.Message" xml:space="preserve">Burahin ang grupong "{0}"?&#10;&#10;Mananatili ang mga preset nito. Wala na lang silang grupo.</sys:String>
+    <sys:String x:Key="Group.New.Title">Bagong grupo</sys:String>
+    <sys:String x:Key="Group.Rename.Title">Palitan ang pangalan ng grupo</sys:String>
+    <sys:String x:Key="Group.NameLabel">PANGALAN NG GRUPO  (hal. Trabaho, Personal, Bangko)</sys:String>
+    <sys:String x:Key="Group.Error.NoName">Lagyan ng pangalan ang grupo.</sys:String>
+    <sys:String x:Key="Group.Error.NameTaken">May grupo na sa pangalang iyan.</sys:String>
+
     <!-- Preset editor -->
     <sys:String x:Key="Editor.Title.New">Bagong Preset</sys:String>
     <sys:String x:Key="Editor.Title.Edit">I-edit ang Preset</sys:String>
     <sys:String x:Key="Editor.Header.New">➕ Bagong Preset</sys:String>
     <sys:String x:Key="Editor.Header.Edit">✏️ I-edit: {0}</sys:String>
     <sys:String x:Key="Editor.NameLabel">PANGALAN NG PRESET  (hal. Trabaho, Microsoft, Gmail)</sys:String>
+    <sys:String x:Key="Editor.GroupLabel">GRUPO</sys:String>
+    <sys:String x:Key="Editor.Group.None">Walang grupo</sys:String>
     <sys:String x:Key="Editor.ColorLabel">KULAY</sys:String>
     <sys:String x:Key="Editor.NotesLabel">NOTES  (optional, hal. website link o paalala)</sys:String>
     <sys:String x:Key="Editor.FieldsLabel">MGA FIELD  (ito ang mga pwedeng i-copy)</sys:String>

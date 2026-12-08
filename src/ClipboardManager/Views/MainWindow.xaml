@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource App.Name}"
         Style="{StaticResource AppWindow}"
-        Width="980" Height="640" MinWidth="760" MinHeight="460"
+        Width="1100" Height="640" MinWidth="960" MinHeight="460"
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="Window_PreviewKeyDown">
     <Grid>
@@ -37,13 +37,46 @@
 
         <Grid Grid.Row="1" Margin="16">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300"/>
-                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="12"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Groups side menu -->
+            <Border Style="{StaticResource Card}" Padding="8">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button Content="{DynamicResource Main.NewGroup}" Style="{StaticResource SecondaryButton}"
+                                Padding="8,8" Click="NewGroup_Click"/>
+                        <UniformGrid Columns="2" Margin="0,4,0,0">
+                            <Button x:Name="RenameGroupButton" Content="✏️" Style="{StaticResource IconButton}" IsEnabled="False"
+                                    ToolTip="{DynamicResource Main.RenameGroup.ToolTip}" Click="RenameGroup_Click"/>
+                            <Button x:Name="DeleteGroupButton" Content="🗑" Style="{StaticResource IconButton}" IsEnabled="False"
+                                    ToolTip="{DynamicResource Main.DeleteGroup.ToolTip}" Click="DeleteGroup_Click"/>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <ListBox x:Name="GroupList" BorderThickness="0" Background="Transparent"
+                             ItemContainerStyle="{StaticResource PresetItem}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="GroupList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Margin="8,0,0,0"
+                                               Foreground="{DynamicResource MutedBrush}"/>
+                                    <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
             <!-- Preset list -->
-            <Border Style="{StaticResource Card}" Padding="12">
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
                         <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Padding="30,7,8,7"/>
@@ -102,7 +135,7 @@
             </Border>
 
             <!-- Detail -->
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20">
+            <Border Grid.Column="4" Style="{StaticResource Card}" Padding="20">
                 <Grid>
                     <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="📋" FontSize="48" HorizontalAlignment="Center"/>
@@ -120,7 +153,7 @@
                                         Click="EditPreset_Click" ToolTip="{DynamicResource Main.Edit.ToolTip}"/>
                                 <Button Content="{DynamicResource Main.Delete}" Style="{StaticResource DangerButton}" Click="DeletePreset_Click"/>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <Border Width="46" Height="46" CornerRadius="23"
                                         Background="{Binding Color, Converter={StaticResource HexToBrush}}">
                                     <TextBlock Text="{Binding Name, Converter={StaticResource Initial}}" Foreground="White"
@@ -129,7 +162,7 @@
                                 </Border>
                                 <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Margin="12,0,0,0"
                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                            </StackPanel>
+                            </DockPanel>
                         </DockPanel>
 
                         <TextBlock x:Name="NotesText" DockPanel.Dock="Top" Text="{Binding Notes}" TextWrapping="Wrap"

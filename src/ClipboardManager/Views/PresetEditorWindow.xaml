@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource Editor.Title.New}"
         Style="{StaticResource AppWindow}"
-        Width="720" Height="640" MinWidth="560" MinHeight="480"
+        Width="720" Height="710" MinWidth="560" MinHeight="540"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="16">
@@ -20,6 +20,17 @@
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock Text="{DynamicResource Editor.NameLabel}" Style="{StaticResource FieldLabel}"/>
                     <TextBox x:Name="NameBox" FontSize="15"/>
+                </StackPanel>
+
+                <!-- Group: "No group" plus one pill per group, built in code -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,14,0,0">
+                    <TextBlock Text="{DynamicResource Editor.GroupLabel}" Style="{StaticResource FieldLabel}"/>
+                    <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="2">
+                        <ScrollViewer MaxHeight="80" VerticalScrollBarVisibility="Auto">
+                            <WrapPanel x:Name="GroupChoices"/>
+                        </ScrollViewer>
+                    </Border>
                 </StackPanel>
 
                 <!-- Color -->

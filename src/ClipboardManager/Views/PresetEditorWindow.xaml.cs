@@ -24,7 +24,8 @@ public partial class PresetEditorWindow : Window, IHelpContext
     // The validation error on screen, as a resource key, so it can be shown again in a new language.
     private string? _errorKey;
 
-    public PresetEditorWindow(Preset? existing)
+    /// <param name="newPresetGroupId">The group preselected for a new preset; an existing one keeps its own.</param>
+    public PresetEditorWindow(Preset? existing, IReadOnlyList<PresetGroup> groups, Guid? newPresetGroupId)
     {
         InitializeComponent();
         UiScaleService.Attach(this);
@@ -37,6 +38,7 @@ public partial class PresetEditorWindow : Window, IHelpContext
 
         NameBox.Text = existing?.Name ?? "";
         NotesBox.Text = existing?.Notes ?? "";
+        BuildGroupChoices(groups, existing is null ? newPresetGroupId : existing.GroupId);
 
         ColorList.ItemsSource = Palette;
         string color = existing?.Color ?? Palette[Random.Shared.Next(Palette.Length)];
@@ -59,6 +61,29 @@ public partial class PresetEditorWindow : Window, IHelpContext
 
     /// <summary>The saved preset, set when the dialog returns true.</summary>
     public Preset? Result { get; private set; }
+
+    private void BuildGroupChoices(IReadOnlyList<PresetGroup> groups, Guid? selected)
+    {
+        var none = AddGroupChoice(null);
+        none.SetResourceReference(ContentControl.ContentProperty, "Editor.Group.None");
+        none.IsChecked = true; // stays checked unless the selected group is found below
+        foreach (var group in groups)
+        {
+            var choice = AddGroupChoice(group.Id);
+            choice.Content = group.Name;
+            if (group.Id == selected) choice.IsChecked = true;
+        }
+    }
+
+    private RadioButton AddGroupChoice(Guid? groupId)
+    {
+        var choice = new RadioButton { GroupName = "PresetGroup", Tag = groupId, Style = (Style)FindResource("PillRadio") };
+        GroupChoices.Children.Add(choice);
+        return choice;
+    }
+
+    private Guid? ChosenGroupId =>
+        GroupChoices.Children.OfType<RadioButton>().FirstOrDefault(c => c.IsChecked == true)?.Tag as Guid?;
 
     /// <summary>Header and error text; also called when the language changes (everything typed stays).</summary>
     private void UpdateTexts()
@@ -125,6 +150,7 @@ public partial class PresetEditorWindow : Window, IHelpContext
             Name = name,
             Color = ColorList.SelectedItem as string ?? Palette[5],
             Notes = NotesBox.Text.Trim(),
+            GroupId = ChosenGroupId,
             Fields = _fields.Select(f => new CredentialField(f.Label.Trim(), f.Value, f.IsSecret)).ToList(),
         };
         DialogResult = true;

@@ -91,12 +91,27 @@
     <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
     <sys:String x:Key="Toast.DisplaySize">🔍 Display size: {0} ({1})</sys:String>
 
+    <!-- Groups -->
+    <sys:String x:Key="Main.AllPresets">All presets</sys:String>
+    <sys:String x:Key="Main.NewGroup">➕ New group</sys:String>
+    <sys:String x:Key="Main.RenameGroup.ToolTip">Rename group</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.ToolTip">Delete group</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.Title">Delete group</sys:String>
+    <sys:String x:Key="Main.DeleteGroup.Message" xml:space="preserve">Delete the group "{0}"?&#10;&#10;Its presets are kept. They just won't be in a group anymore.</sys:String>
+    <sys:String x:Key="Group.New.Title">New group</sys:String>
+    <sys:String x:Key="Group.Rename.Title">Rename group</sys:String>
+    <sys:String x:Key="Group.NameLabel">GROUP NAME  (e.g. Work, Personal, Banking)</sys:String>
+    <sys:String x:Key="Group.Error.NoName">Give the group a name.</sys:String>
+    <sys:String x:Key="Group.Error.NameTaken">A group with that name already exists.</sys:String>
+
     <!-- Preset editor -->
     <sys:String x:Key="Editor.Title.New">New preset</sys:String>
     <sys:String x:Key="Editor.Title.Edit">Edit preset</sys:String>
     <sys:String x:Key="Editor.Header.New">➕ New preset</sys:String>
     <sys:String x:Key="Editor.Header.Edit">✏️ Edit: {0}</sys:String>
     <sys:String x:Key="Editor.NameLabel">PRESET NAME  (e.g. Work account, Microsoft, Gmail)</sys:String>
+    <sys:String x:Key="Editor.GroupLabel">GROUP</sys:String>
+    <sys:String x:Key="Editor.Group.None">No group</sys:String>
     <sys:String x:Key="Editor.ColorLabel">COLOR</sys:String>
     <sys:String x:Key="Editor.NotesLabel">NOTES  (optional, e.g. a website link or a reminder)</sys:String>
     <sys:String x:Key="Editor.FieldsLabel">FIELDS  (the values you can copy)</sys:String>

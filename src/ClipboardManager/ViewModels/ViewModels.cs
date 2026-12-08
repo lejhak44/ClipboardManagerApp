@@ -21,6 +21,12 @@ public abstract class ObservableObject : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
+/// <summary>A side menu entry; <paramref name="Id"/> is null for "All presets".</summary>
+public sealed record GroupEntry(Guid? Id, string Name, int Count)
+{
+    public override string ToString() => Name; // what screen readers announce
+}
+
 /// <summary>A field card on the main screen.</summary>
 public sealed class FieldViewModel : ObservableObject
 {
