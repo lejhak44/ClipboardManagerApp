@@ -211,6 +211,7 @@ npm install -g @fission-ai/openspec@2
 The loop for a change that affects behavior:
 
 1. **Propose.** `openspec new change <kebab-name>` creates the folder. Write the proposal, delta specs, design and tasks.
+   Start the name with the local date and time, for example `2026-12-08-1430-add-preset-groups`; archiving keeps that name.
 2. **Validate.** `openspec validate <kebab-name> --strict` checks the format.
 3. **Review.** Open a pull request with just the proposal if you want feedback before coding.
 4. **Apply.** Implement `tasks.md` in order and tick each box as you finish it.

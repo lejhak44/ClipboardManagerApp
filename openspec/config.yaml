@@ -4,6 +4,7 @@ context: |
   Windows-only WPF desktop app (.NET 10); personal open-source portfolio project on GitHub.
   Write all OpenSpec artifacts in English (public audience).
   All user-facing text must exist in every supported language (en, fil).
+  Name every new change YYYY-MM-DD-HHmm-<kebab-name>, using the local date and time it is created.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
