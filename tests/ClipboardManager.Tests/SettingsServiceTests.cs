@@ -28,6 +28,7 @@ public sealed class SettingsServiceTests : IDisposable
     public void Saved_preferences_load_back_unchanged()
     {
         var presetId = Guid.NewGuid();
+        var groupId = Guid.NewGuid();
         var first = new SettingsService(SettingsPath);
         first.Current.Theme = AppTheme.Dark;
         first.Current.UiScale = 1.3;
@@ -38,6 +39,7 @@ public sealed class SettingsServiceTests : IDisposable
         first.Current.WindowHeight = 600;
         first.Current.WindowMaximized = true;
         first.Current.LastPresetId = presetId;
+        first.Current.LastGroupId = groupId;
         first.Current.TrayHintShown = true;
         first.Save();
 
@@ -53,6 +55,7 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.Equal(600, second.Current.WindowHeight);
         Assert.True(second.Current.WindowMaximized);
         Assert.Equal(presetId, second.Current.LastPresetId);
+        Assert.Equal(groupId, second.Current.LastGroupId);
         Assert.True(second.Current.TrayHintShown);
     }
 

@@ -17,22 +17,45 @@ public sealed class CredentialField
     }
 }
 
-/// <summary>A named group of credentials, e.g. "Work account" or "Gmail".</summary>
+/// <summary>A named set of presets, shown in the main window's side menu.</summary>
+public sealed class PresetGroup
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = "";
+}
+
+/// <summary>A named set of credentials, e.g. "Work account" or "Gmail".</summary>
 public sealed class Preset
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Name { get; set; } = "";
     public string Color { get; set; } = "#2563EB";
     public string Notes { get; set; } = "";
+    /// <summary>The <see cref="PresetGroup"/> it belongs to; null means no group.</summary>
+    public Guid? GroupId { get; set; }
     public List<CredentialField> Fields { get; set; } = new();
-
 }
 
 /// <summary>Everything stored inside the encrypted vault file.</summary>
 public sealed class VaultData
 {
     public List<Preset> Presets { get; set; } = new();
+    public List<PresetGroup> Groups { get; set; } = new();
     public bool AlwaysOnTop { get; set; }
+
+    public IReadOnlyList<PresetGroup> GroupsByName() =>
+        Groups.OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+    /// <summary>True if another group (not <paramref name="exceptId"/>) already has this name, ignoring case.</summary>
+    public bool IsGroupNameTaken(string name, Guid? exceptId = null) =>
+        Groups.Any(g => g.Id != exceptId && g.Name.Equals(name.Trim(), StringComparison.CurrentCultureIgnoreCase));
+
+    /// <summary>Removes the group. Its presets are kept, without a group.</summary>
+    public void DeleteGroup(Guid id)
+    {
+        Groups.RemoveAll(g => g.Id == id);
+        foreach (var preset in Presets.Where(p => p.GroupId == id)) preset.GroupId = null;
+    }
 
     /// <summary>
     /// A new vault's contents: two sample presets that show how presets work. The names are passed in

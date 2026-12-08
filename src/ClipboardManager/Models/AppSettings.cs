@@ -30,6 +30,9 @@ public sealed class AppSettings
     public bool WindowMaximized { get; set; }
 
     public Guid? LastPresetId { get; set; }
+
+    /// <summary>The group selected in the side menu; null means "All presets". Only the id: names stay in the vault.</summary>
+    public Guid? LastGroupId { get; set; }
     public bool TrayHintShown { get; set; }
 
     /// <summary>True once Help has opened by itself after the first vault was created (it never does so again).</summary>

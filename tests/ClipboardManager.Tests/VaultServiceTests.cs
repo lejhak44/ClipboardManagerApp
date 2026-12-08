@@ -64,6 +64,21 @@ public sealed class VaultServiceTests : IDisposable
     }
 
     [Fact]
+    public void Groups_survive_save_and_unlock()
+    {
+        var vault = CreateVault();
+        var group = new PresetGroup { Name = "Banking" };
+        vault.Data.Groups.Add(group);
+        vault.Data.Presets[0].GroupId = group.Id;
+        vault.Save();
+
+        var reopened = new VaultService(VaultPath);
+        Assert.True(reopened.TryUnlock(Pin));
+        Assert.Equal("Banking", Assert.Single(reopened.Data.Groups).Name);
+        Assert.Equal(group.Id, Assert.Single(reopened.Data.Presets).GroupId);
+    }
+
+    [Fact]
     public void Wrong_pin_returns_false_and_stays_locked()
     {
         CreateVault();
