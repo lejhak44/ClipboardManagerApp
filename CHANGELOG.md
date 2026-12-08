@@ -13,6 +13,7 @@ The first public release.
 ### Added
 
 - Presets: named groups of login fields (for example Email and Password), with a color, notes, and fields that can be marked secret.
+- Groups: sort presets into named groups and browse them from a side menu with a preset count per group.
 - One-click copy for every field, and Ctrl+1 … Ctrl+9 for the first nine fields of the selected preset.
 - Encrypted vault protected by a master PIN: AES-256-GCM, a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), wrapped with Windows DPAPI.
 - Secret values are masked until revealed, and their copies are kept out of Windows clipboard history and cloud clipboard.

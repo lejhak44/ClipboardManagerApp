@@ -18,7 +18,7 @@ The app asks for the PIN once each time it starts. After that it opens straight 
 
 ### Fill in your first preset
 
-A **preset** is a group of logins for one account, for example the email and password of your work account.
+A **preset** holds the logins of one account, for example the email and password of your work account.
 A new vault starts with two sample presets, "Work account" and "Personal account".
 
 1. Select a preset in the list on the left.
@@ -45,6 +45,7 @@ You can turn this off in Settings.
 
 - A **name**, such as "Work account" or "Bank".
 - A **color**, to tell presets apart at a glance.
+- Optionally, a **group** it belongs to.
 - Optional **notes**, for example the website address or a reminder.
 - **Fields**: the values you copy. Each field has a name (like Email), a value, and a **Hidden** checkbox.
 
@@ -65,10 +66,24 @@ Every preset needs a name, and every field needs a name. The editor tells you if
 
 Every change is saved to the vault right away. There is no separate save step.
 
+### Group your presets
+
+Groups keep related presets together, for example Work, Personal and Banking. The side menu on the left lists
+**All presets** and your groups, with the number of presets in each. Click one to see only its presets.
+
+- **Create a group:** click **New group** below the side menu and type a name.
+- **Put a preset in a group:** edit the preset and pick it under **Group**. A preset can be in one group.
+  A new preset starts in the group you have selected.
+- **Rename or delete a group:** select it and click the pencil or the trash can below the side menu.
+  Deleting a group keeps its presets; they are just no longer in a group.
+
+Group names are stored in your encrypted vault, like your presets.
+
 ### Find a preset
 
 The list is sorted by name. Press `Ctrl+F` and type part of a preset's name or notes to filter the list.
-Press `Esc` to clear the search. The app reopens on the preset you used last.
+The search looks only in the selected group, so choose **All presets** to search everything.
+Press `Esc` to clear the search. The app reopens on the group and preset you used last.
 
 <!-- topic: copying -->
 ## Copying and keyboard shortcuts

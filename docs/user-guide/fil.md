@@ -19,7 +19,7 @@ Isang beses lang hinihingi ang PIN sa bawat bukas ng app. Pagkatapos noon, diret
 
 ### Punan ang unang preset
 
-Ang **preset** ay grupo ng mga login para sa isang account, halimbawa ang email at password ng account mo sa trabaho.
+Ang **preset** ay naglalaman ng mga login ng isang account, halimbawa ang email at password ng account mo sa trabaho.
 May dalawang sample na preset ang bagong vault: "Account sa trabaho" at "Personal na account".
 
 1. Pumili ng preset sa listahan sa kaliwa.
@@ -46,6 +46,7 @@ Puwede mo itong i-off sa Settings.
 
 - **Pangalan**, gaya ng "Account sa trabaho" o "Bangko".
 - **Kulay**, para madaling makilala ang mga preset.
+- **Grupo** (optional) na kinabibilangan nito.
 - **Notes** (optional), halimbawa ang address ng website o isang paalala.
 - **Mga field**: ang mga value na kino-copy mo. Bawat field ay may pangalan (gaya ng Email), value, at checkbox na **Nakatago**.
 
@@ -67,10 +68,25 @@ Kailangan ng pangalan ang bawat preset at ang bawat field. Sasabihin ng editor k
 
 Agad na nase-save sa vault ang bawat pagbabago. Walang hiwalay na pag-save.
 
+### Igrupo ang mga preset
+
+Pinagsasama ng mga grupo ang magkakaugnay na preset, halimbawa Trabaho, Personal at Bangko. Nasa side menu sa kaliwa
+ang **Lahat ng preset** at ang mga grupo mo, kasama ang bilang ng preset sa bawat isa. I-click ang isa para makita
+lang ang mga preset nito.
+
+- **Gumawa ng grupo:** i-click ang **Bagong grupo** sa ibaba ng side menu at mag-type ng pangalan.
+- **Ilagay ang preset sa grupo:** i-edit ang preset at piliin ito sa **Grupo**. Isang grupo lang bawat preset.
+  Ang bagong preset ay mapupunta sa grupong nakapili.
+- **Palitan ang pangalan o burahin ang grupo:** piliin ito at i-click ang lapis o ang basurahan sa ibaba ng side menu.
+  Mananatili ang mga preset kapag binura ang grupo; wala na lang silang grupo.
+
+Naka-save sa naka-encrypt na vault ang mga pangalan ng grupo, gaya ng mga preset mo.
+
 ### Maghanap ng preset
 
 Nakaayos ayon sa pangalan ang listahan. Pindutin ang `Ctrl+F` at i-type ang bahagi ng pangalan o notes ng preset para
-salain ang listahan. Pindutin ang `Esc` para i-clear ang paghahanap. Bubukas ulit ang app sa huling preset na ginamit mo.
+salain ang listahan. Sa nakapiling grupo lang naghahanap, kaya piliin ang **Lahat ng preset** para hanapin ang lahat.
+Pindutin ang `Esc` para i-clear ang paghahanap. Bubukas ulit ang app sa huling grupo at preset na ginamit mo.
 
 <!-- topic: copying -->
 ## Pag-copy at mga keyboard shortcut

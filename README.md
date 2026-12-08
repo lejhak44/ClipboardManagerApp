@@ -8,11 +8,11 @@
 A small Windows tray app that keeps the logins you type every day (emails, usernames, passwords, account numbers)
 in an encrypted vault, and copies any of them with one click or a keyboard shortcut.
 
-Group your logins into **presets**, such as "Work account" or "Bank", open the app from the tray, and press
+Keep your logins in **presets**, such as "Work account" or "Bank", open the app from the tray, and press
 **Ctrl+1** to copy the email, **Ctrl+2** to copy the password, and so on. Passwords are hidden on screen and kept out
 of Windows clipboard history.
 
-![The main window: a list of presets on the left, and the fields of the selected preset with Copy buttons on the right](docs/images/main-light.png)
+![The main window: a side menu of groups, the list of presets, and the fields of the selected preset with Copy buttons](docs/images/main-light.png)
 
 ## Features
 
@@ -20,6 +20,7 @@ of Windows clipboard history.
 - **Encrypted vault.** Everything is protected by a master PIN, encrypted with AES-256-GCM, and tied to your Windows account.
 - **Private passwords.** Secret fields are masked until you reveal them, and their copies skip Windows clipboard history (Win+V) and cloud clipboard sync.
 - **Lives in the tray.** Starts with Windows, stays out of the way, and opens with a click on the tray icon.
+- **Groups.** Sort presets into groups such as Work or Banking and pick one from the side menu.
 - **Search.** Find a preset by name or notes with **Ctrl+F**.
 - **English and Filipino.** Switch at any time from Settings or the tray menu. Every open window changes at once.
 - **Built-in help.** A full user guide opens with **F1** or the Help button, in your language, even before you enter your PIN.
@@ -30,7 +31,7 @@ of Windows clipboard history.
 
 | Dark theme | Preset editor |
 | --- | --- |
-| ![The main window in the dark theme](docs/images/main-dark.png) | ![The preset editor: name, color, notes and fields, with password fields marked Hidden](docs/images/preset-editor.png) |
+| ![The main window in the dark theme](docs/images/main-dark.png) | ![The preset editor: name, group, color, notes and fields, with password fields marked Hidden](docs/images/preset-editor.png) |
 | **PIN screen** | **Built-in help** |
 | ![The PIN screen asking for the master PIN, with links to reset the vault and to Help](docs/images/pin-screen.png) | ![The Help window showing the keyboard shortcuts topic, with a table of contents on the left](docs/images/help.png) |
 
