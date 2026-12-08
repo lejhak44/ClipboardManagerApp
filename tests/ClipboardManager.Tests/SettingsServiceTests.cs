@@ -41,6 +41,9 @@ public sealed class SettingsServiceTests : IDisposable
         first.Current.LastPresetId = presetId;
         first.Current.LastGroupId = groupId;
         first.Current.TrayHintShown = true;
+        first.Current.SideMenuWidth = 220;
+        first.Current.PresetListWidth = 340;
+        first.Current.Windows["HelpWindow"] = new WindowPlacement(3, 4, 900, 600, true);
         first.Save();
 
         var second = new SettingsService(SettingsPath);
@@ -57,6 +60,9 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.Equal(presetId, second.Current.LastPresetId);
         Assert.Equal(groupId, second.Current.LastGroupId);
         Assert.True(second.Current.TrayHintShown);
+        Assert.Equal(220, second.Current.SideMenuWidth);
+        Assert.Equal(340, second.Current.PresetListWidth);
+        Assert.Equal(new WindowPlacement(3, 4, 900, 600, true), second.Current.Windows["HelpWindow"]);
     }
 
     [Fact]
@@ -67,6 +73,8 @@ public sealed class SettingsServiceTests : IDisposable
         var settings = new SettingsService(SettingsPath);
 
         Assert.Null(settings.Current.Language);
+        Assert.Null(settings.Current.SideMenuWidth);
+        Assert.Empty(settings.Current.Windows);
         Assert.False(settings.Current.WelcomeShown);   // existing users aren't welcomed unless they create a new vault
         Assert.Equal(AppTheme.Dark, settings.Current.Theme);
         Assert.Equal(1.15, settings.Current.UiScale);

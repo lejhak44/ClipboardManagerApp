@@ -11,6 +11,9 @@ public enum AppTheme
     Dark,
 }
 
+/// <summary>Where a window was and how big, as last left by the user.</summary>
+public sealed record WindowPlacement(double Left, double Top, double Width, double Height, bool Maximized);
+
 /// <summary>
 /// Non-secret app preferences, stored as plain JSON so they are available before the PIN is entered.
 /// </summary>
@@ -28,6 +31,13 @@ public sealed class AppSettings
     public double? WindowWidth { get; set; }
     public double? WindowHeight { get; set; }
     public bool WindowMaximized { get; set; }
+
+    /// <summary>Placements of all other windows, keyed by window class name.</summary>
+    public Dictionary<string, WindowPlacement> Windows { get; set; } = [];
+
+    // Main window column widths the user chose, before display scaling (null = default).
+    public double? SideMenuWidth { get; set; }
+    public double? PresetListWidth { get; set; }
 
     public Guid? LastPresetId { get; set; }
 
