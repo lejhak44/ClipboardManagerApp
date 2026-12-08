@@ -85,6 +85,15 @@ The list is sorted by name. Press `Ctrl+F` and type part of a preset's name or n
 The search looks only in the selected group, so choose **All presets** to search everything.
 Press `Esc` to clear the search. The app reopens on the group and preset you used last.
 
+### Resize the columns and windows
+
+Drag the divider to the right of the side menu or of the preset list to make that column wider or narrower, for
+example to read long preset names. A divider that has the keyboard focus also moves with the arrow keys.
+
+The app remembers both column widths and where you left each of its windows. For the main window, Help and the
+preset editor it also remembers their size and whether they were maximized. In a small window the columns are shown
+narrower and return to your widths when there is room again.
+
 <!-- topic: copying -->
 ## Copying and keyboard shortcuts
 
@@ -158,7 +167,7 @@ Open Settings with the **⚙ Settings** button in the main window. Every change 
 Theme, display size, language and Start with Windows are also in the tray menu.
 
 Your settings are stored in `settings.json`, next to the vault. That file isn't encrypted, but it never contains your
-logins, only preferences like the theme and the window position.
+logins, only preferences like the theme, window positions and column widths.
 
 <!-- topic: troubleshooting -->
 ## Troubleshooting

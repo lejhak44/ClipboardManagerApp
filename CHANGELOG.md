@@ -14,13 +14,15 @@ The first public release.
 
 - Presets: named groups of login fields (for example Email and Password), with a color, notes, and fields that can be marked secret.
 - Groups: sort presets into named groups and browse them from a side menu with a preset count per group.
+- Resizable side menu and preset list. Their widths and the position of every window are remembered, and so are the
+  size and maximized state of the main window, Help and the preset editor.
 - One-click copy for every field, and Ctrl+1 … Ctrl+9 for the first nine fields of the selected preset.
 - Encrypted vault protected by a master PIN: AES-256-GCM, a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), wrapped with Windows DPAPI.
 - Secret values are masked until revealed, and their copies are kept out of Windows clipboard history and cloud clipboard.
 - Brief lock of the PIN screen after 5 wrong PINs, PIN change, and a reset for a forgotten PIN.
 - Search by preset name or notes (Ctrl+F).
 - System tray icon with quick settings, hide to tray, single instance, and start with Windows.
-- Light, dark and automatic theme, five display sizes, always on top, and a remembered window position.
+- Light, dark and automatic theme, five display sizes, and always on top.
 - English and Filipino user interface. *Automatic* (the default) follows the Windows display language, and the language
   can be changed at any time in Settings or the tray menu, even on the PIN screen, without restarting.
 - Built-in Help with a complete user guide in English and Filipino. It opens with F1 (on the topic that fits the current

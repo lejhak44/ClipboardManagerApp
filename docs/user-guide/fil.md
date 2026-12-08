@@ -88,6 +88,16 @@ Nakaayos ayon sa pangalan ang listahan. Pindutin ang `Ctrl+F` at i-type ang baha
 salain ang listahan. Sa nakapiling grupo lang naghahanap, kaya piliin ang **Lahat ng preset** para hanapin ang lahat.
 Pindutin ang `Esc` para i-clear ang paghahanap. Bubukas ulit ang app sa huling grupo at preset na ginamit mo.
 
+### Baguhin ang laki ng mga column at window
+
+I-drag ang divider sa kanan ng side menu o ng listahan ng preset para palaparin o pakiputin ang column na iyon,
+halimbawa para mabasa ang mahahabang pangalan ng preset. Gumagalaw rin gamit ang mga arrow key ang divider na may
+keyboard focus.
+
+Tinatandaan ng app ang lapad ng dalawang column at kung saan mo iniwan ang bawat window nito. Para sa main window,
+Help at preset editor, tinatandaan din ang laki at kung naka-maximize ang mga ito. Sa maliit na window, mas makitid ang
+pagpapakita ng mga column at babalik sa lapad na pinili mo kapag may espasyo na ulit.
+
 <!-- topic: copying -->
 ## Pag-copy at mga keyboard shortcut
 
@@ -166,7 +176,7 @@ Buksan ang Settings gamit ang **⚙ Settings** na button sa main window. Agad na
 Nasa tray menu rin ang Tema, Laki ng display, Wika at Buksan pag-start ng Windows.
 
 Naka-save ang settings mo sa `settings.json`, katabi ng vault. Hindi naka-encrypt ang file na iyon, pero hindi kailanman
-nito nilalaman ang mga login mo, mga preference lang gaya ng tema at posisyon ng window.
+nito nilalaman ang mga login mo, mga preference lang gaya ng tema, puwesto ng mga window at lapad ng mga column.
 
 <!-- topic: troubleshooting -->
 ## Kapag may problema
