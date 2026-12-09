@@ -11,6 +11,7 @@ public enum HelpTopic
     Presets,
     Copying,
     Security,
+    AuditLog,
     Settings,
     Troubleshooting,
 }
@@ -31,6 +32,7 @@ public static partial class HelpService
         HelpTopic.Presets => "presets",
         HelpTopic.Copying => "copying",
         HelpTopic.Security => "security",
+        HelpTopic.AuditLog => "audit-log",
         HelpTopic.Settings => "settings",
         HelpTopic.Troubleshooting => "troubleshooting",
         _ => throw new ArgumentOutOfRangeException(nameof(topic)),

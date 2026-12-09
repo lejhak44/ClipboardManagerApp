@@ -14,7 +14,7 @@ namespace ClipboardManager.Views;
 public partial class AuditLogWindow : Window, IHelpContext
 {
     /// <summary>F1 opens Help on the topic for this window.</summary>
-    public HelpTopic HelpTopic => HelpTopic.Security;
+    public HelpTopic HelpTopic => HelpTopic.AuditLog;
 
     private readonly AuditService _audit;
     private AuditKind? _kind;                 // null = all kinds

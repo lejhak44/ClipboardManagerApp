@@ -141,7 +141,8 @@ Like anything you copy, the value stays on the clipboard until you copy somethin
 ### If you forget your PIN
 
 A forgotten PIN **can't be recovered**. There is no back door, by design. On the PIN screen, click
-**Forgot your PIN? Reset the vault**. This deletes all your presets, and you create a new PIN and start over.
+**Forgot your PIN? Reset the vault**. This deletes all your presets and the audit log, and you create a new PIN and
+start over.
 
 ### Stay safe
 
@@ -149,6 +150,67 @@ A forgotten PIN **can't be recovered**. There is no back door, by design. On the
   from the tray menu so the PIN is asked again.
 - Change your PIN at any time in **Settings → Change master PIN**.
 - Nothing protects you from malware that runs on your own account. Keep Windows and your antivirus up to date.
+
+<!-- topic: audit-log -->
+## Audit log
+
+The audit log is a list of the changes made in the app: what changed, when, and from what to what. Open it with
+**Settings → 📜 Audit log**. The newest change is at the top. Select an entry to see every change in it, one per line.
+The log is view only: entries can't be edited or deleted by hand.
+
+### What is recorded
+
+- **Presets:** created, edited and deleted. An edit lists each change: name, color, notes, group, fields added, removed
+  or renamed, values, a field made hidden or visible, and a new field order. A deleted preset's entry shows what it
+  contained.
+- **Groups:** created, renamed and deleted. A deleted group's entry lists the presets that were left without a group.
+- **Settings:** theme, language, display size, always on top, Start with Windows, hiding revealed values and its
+  seconds, and how long the audit log is kept, each with the old and the new value. Quick changes to the same setting
+  within 10 seconds, like several `Ctrl` + mouse wheel steps, become one entry. A change made in the tray menu before
+  you unlock is recorded once you unlock.
+- **Security:** the vault being created and the master PIN being changed.
+
+Window positions, window sizes, column widths, searches and selections are not recorded.
+
+### What is never recorded
+
+- **Values of hidden fields.** An entry only says that a hidden value changed, for example "Password: value changed".
+  This also applies when a field is made hidden, or made visible with a new value. The log shows values in plain text,
+  so it must never become a second place where your passwords can be read.
+- **Your PIN**, and anything you copy or reveal. Copying and revealing don't change anything, so they aren't changes.
+
+### How the log is protected
+
+The log is stored in `audit.dat`, next to the vault. It is encrypted with a key that is kept inside the vault, and also
+locked to your Windows account, so it can only be read after you unlock the app with your PIN. Resetting the vault
+deletes the log too.
+
+The log keeps old notes and old values of fields that aren't hidden until they are older than the time set in Settings,
+even after you change or delete them. Mark anything sensitive as **Hidden**.
+
+### Search and filter
+
+Type in the search box to find entries by name or by what changed. The buttons above the list show only one kind of
+entry: **Presets**, **Groups**, **Settings** or **Security**. **All** shows everything again.
+
+### History of one preset or group
+
+Right-click a preset in the list, or a group in the side menu, and choose **🕘 History**. The audit log opens with only
+the entries about that item, including the ones made under an earlier name. For a preset this includes the deletion of
+a group it was in. The top of the window says which item is shown. Click **✕ Show all** to see every entry again.
+
+### How long entries are kept
+
+Entries older than 365 days are removed. Change this in **Settings → Keep audit log entries for**, from 30 to 3650 days.
+Old entries are removed when you unlock and every time a change is recorded, so a shorter time removes them right away.
+The change of this setting is itself recorded.
+
+### "The audit log could not be opened, so a new one was started."
+
+The file `audit.dat` is damaged or can't be read. The app starts a new, empty log and keeps the old file in the data
+folder with `.damaged-` and the date added to its name. Your presets are not affected. If you see
+**Saved, but the audit log could not be updated.**, your change was saved but the log couldn't be written, for example
+because the disk is full.
 
 <!-- topic: settings -->
 ## Settings
@@ -176,6 +238,9 @@ are in three sections. If the window doesn't fit on your screen, scroll it.
   is covered with dots again after the number of seconds you set (5 to 300, 30 by default). Type the number and press
   `Enter` or click elsewhere. A new time applies the next time you reveal a value. Turn it off to keep revealed values
   visible until you click **🙈** or select another preset.
+- **Keep audit log entries for:** how many days the audit log keeps an entry (30 to 3650, 365 by default). It works
+  like the seconds box above, and is explained under **Audit log** in this guide.
+- **Audit log:** opens the list of changes made in the app.
 - **Change master PIN:** type your current PIN once and the new PIN twice.
 
 Theme, display size, language and Start with Windows are also in the tray menu.
