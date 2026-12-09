@@ -29,7 +29,7 @@
 - Alternative considered: putting `ToClipboardText()` on `Preset`. Rejected because the model shouldn't know about clipboard presentation or secret filtering rules.
 
 ### 2. Group order = list order, independent of search
-`MainWindow` takes `_presets.Where(IsInGroup)` and orders it with the same key and comparer as the view's `SortDescription` (`Name`, current culture, ascending). It doesn't read `_view`, because `_view` also applies the search filter, which the spec excludes. A short comment ties the two sorts together so they don't drift.
+`MainWindow` builds a short-lived second `ListCollectionView` over `_presets`, with the list's culture, `IsInGroup` as its only filter, and the same `SortDescription` added by one shared `SortLikeTheList` method. It doesn't read `_view`, because `_view` also applies the search filter, which the spec excludes. A view of the same kind sorts with exactly the comparer WPF uses for the list, which a hand-written `OrderBy` might not match (WPF compares with the view's culture, not always the current culture). The view is detached from `_presets` right after reading it.
 
 ### 3. Plain clipboard text
 `ClipboardService.SetText(text, isSecret: false)`. Since secrets are filtered out, marking the data as excluded from history would only make Copy all less useful. Failures reuse `Toast.CopyFailed`.
@@ -40,7 +40,7 @@
 - Shortcut: `Window_PreviewKeyDown` checks `Ctrl+Shift+C` before the `Ctrl`-only early return.
 
 ### 5. Text
-New keys in `en.xaml` and `fil.xaml`: `Main.CopyAll`, `Main.CopyAll.ToolTip`, `Main.CopyGroup.ToolTip`, `Toast.CopiedAll` (preset), `Toast.CopiedGroup` (count + group name), `Toast.SecretsSkipped` (appended sentence), `Toast.NothingToCopy`. "All presets" uses its existing display name in `Toast.CopiedGroup`.
+New keys in `en.xaml` and `fil.xaml`: `Main.CopyAll`, `Main.CopyAll.ToolTip`, `Main.CopyGroup.ToolTip`, `Toast.CopiedAll` (preset), `Toast.CopiedGroup` (count + group name) and `Toast.CopiedGroup.One` (for exactly one preset, so English reads "1 preset"), `Toast.SecretsSkipped` (appended sentence), `Toast.NothingToCopy`. "All presets" uses its existing display name in `Toast.CopiedGroup`.
 
 ## Risks / Trade-offs
 

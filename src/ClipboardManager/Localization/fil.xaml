@@ -68,6 +68,8 @@
     <sys:String x:Key="Main.Empty.Title">Pumili ng preset sa kaliwa</sys:String>
     <sys:String x:Key="Main.Empty.Hint">o pindutin ang "Bagong Preset" para gumawa ng bago.</sys:String>
     <sys:String x:Key="Main.NewPreset.ToolTip">Ctrl+N</sys:String>
+    <sys:String x:Key="Main.CopyAll">📋 I-copy lahat</sys:String>
+    <sys:String x:Key="Main.CopyAll.ToolTip">I-copy ang pangalan at bawat field na hindi nakatago (Ctrl+Shift+C)</sys:String>
     <sys:String x:Key="Main.Edit.ToolTip">Ctrl+E</sys:String>
     <sys:String x:Key="Main.Edit">✏️ I-edit</sys:String>
     <sys:String x:Key="Main.Delete">🗑 Burahin</sys:String>
@@ -84,6 +86,11 @@
     <sys:String x:Key="Toast.Deleted">Nabura ang "{0}"</sys:String>
     <sys:String x:Key="Toast.FieldEmpty">Walang laman ang "{0}". Pindutin ang I-edit para lagyan.</sys:String>
     <sys:String x:Key="Toast.Copied">✔ Na-copy ang {0} ng {1}!</sys:String>
+    <sys:String x:Key="Toast.CopiedAll">✔ Na-copy lahat ng {0}!</sys:String>
+    <sys:String x:Key="Toast.CopiedGroup.One">✔ Na-copy ang 1 preset mula sa "{0}"!</sys:String>
+    <sys:String x:Key="Toast.CopiedGroup">✔ Na-copy ang {0} preset mula sa "{1}"!</sys:String>
+    <sys:String x:Key="Toast.SecretsSkipped">Hindi kasama ang mga nakatagong field.</sys:String>
+    <sys:String x:Key="Toast.NothingToCopy">Walang ma-copy: hindi kailanman kasama ang mga nakatago at walang lamang field.</sys:String>
     <sys:String x:Key="Toast.CopyFailed">Hindi ma-copy: {0}</sys:String>
     <sys:String x:Key="Toast.PinChanged">✔ Napalitan na ang Master PIN</sys:String>
     <sys:String x:Key="Toast.DarkMode">🌙 Dark mode</sys:String>
@@ -93,6 +100,7 @@
     <!-- Groups -->
     <sys:String x:Key="Main.AllPresets">Lahat ng preset</sys:String>
     <sys:String x:Key="Main.NewGroup">➕ Bagong grupo</sys:String>
+    <sys:String x:Key="Main.CopyGroup.ToolTip">I-copy lahat ng preset sa grupong ito</sys:String>
     <sys:String x:Key="Main.RenameGroup.ToolTip">Palitan ang pangalan ng grupo</sys:String>
     <sys:String x:Key="Main.DeleteGroup.ToolTip">Burahin ang grupo</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Title">Burahin ang grupo</sys:String>

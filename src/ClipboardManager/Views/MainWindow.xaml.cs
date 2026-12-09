@@ -36,7 +36,7 @@ public partial class MainWindow : Window, IHelpContext
         _presets = new ObservableCollection<Preset>(vault.Data.Presets);
         _view = CollectionViewSource.GetDefaultView(_presets);
         _view.Filter = FilterPreset;
-        _view.SortDescriptions.Add(new SortDescription(nameof(Preset.Name), ListSortDirection.Ascending));
+        SortLikeTheList(_view);
         PresetList.ItemsSource = _view;
 
         Topmost = App.Settings.Current.AlwaysOnTop;
@@ -83,6 +83,16 @@ public partial class MainWindow : Window, IHelpContext
             .ToList();
         GroupList.ItemsSource = entries;
         GroupList.SelectedItem = entries.Find(e => e.Id == _groupId) ?? entries[0];
+        // Entries are records: an unchanged one is equal to the old one and raises no SelectionChanged.
+        UpdateGroupButtons();
+    }
+
+    /// <summary>Rename and delete need a real group; copy works for "All presets" too, as long as there are presets.</summary>
+    private void UpdateGroupButtons()
+    {
+        var entry = GroupList.SelectedItem as GroupEntry;
+        RenameGroupButton.IsEnabled = DeleteGroupButton.IsEnabled = entry?.Id is not null;
+        CopyGroupButton.IsEnabled = entry is { Count: > 0 };
     }
 
     private void SelectGroup(Guid? groupId) =>
@@ -91,7 +101,7 @@ public partial class MainWindow : Window, IHelpContext
     private void GroupList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
         if (GroupList.SelectedItem is not GroupEntry entry) return; // nothing is selected while the menu is rebuilt
-        RenameGroupButton.IsEnabled = DeleteGroupButton.IsEnabled = entry.Id is not null;
+        UpdateGroupButtons();
         if (entry.Id == _groupId) return;
 
         _groupId = entry.Id;
@@ -142,6 +152,23 @@ public partial class MainWindow : Window, IHelpContext
     // ---------- Presets list ----------
 
     private bool IsInGroup(Preset preset) => _groupId is null || preset.GroupId == _groupId;
+
+    /// <summary>The one sort of the preset list. Copy all of a group uses it too, so both follow the same order.</summary>
+    private static void SortLikeTheList(ICollectionView view) =>
+        view.SortDescriptions.Add(new SortDescription(nameof(Preset.Name), ListSortDirection.Ascending));
+
+    /// <summary>
+    /// Every preset of the selected side menu entry, in the order the list shows them, but without the search filter.
+    /// A second view of the same kind and culture gives exactly the list's comparer.
+    /// </summary>
+    private List<Preset> PresetsInGroupInListOrder()
+    {
+        var view = new ListCollectionView(_presets) { Culture = _view.Culture, Filter = o => IsInGroup((Preset)o) };
+        SortLikeTheList(view);
+        var presets = view.Cast<Preset>().ToList();
+        view.DetachFromSourceCollection(); // stop listening to _presets
+        return presets;
+    }
 
     private bool FilterPreset(object o)
     {
@@ -302,6 +329,45 @@ public partial class MainWindow : Window, IHelpContext
         {
             ClipboardService.SetText(field.Value, field.IsSecret);
             ShowToast(Loc.F("Toast.Copied", field.Label, SelectedPreset?.Name));
+        }
+        catch (Exception ex)
+        {
+            ShowToast(Loc.F("Toast.CopyFailed", ex.Message));
+        }
+    }
+
+    // ---------- Copy all ----------
+
+    private void CopyAll_Click(object sender, RoutedEventArgs e) => CopyAllOfSelectedPreset();
+
+    private void CopyAllOfSelectedPreset()
+    {
+        if (SelectedPreset is not { } preset) return;
+        CopyAll(CopyAllFormatter.FormatPreset(preset), _ => Loc.F("Toast.CopiedAll", preset.Name));
+    }
+
+    private void CopyGroup_Click(object sender, RoutedEventArgs e)
+    {
+        if (GroupList.SelectedItem is not GroupEntry entry) return;
+        CopyAll(CopyAllFormatter.FormatPresets(PresetsInGroupInListOrder()), count => count == 1
+            ? Loc.F("Toast.CopiedGroup.One", entry.Name)
+            : Loc.F("Toast.CopiedGroup", count, entry.Name));
+    }
+
+    /// <summary>Puts the text on the clipboard, or leaves the clipboard alone when nothing was left to copy.</summary>
+    private void CopyAll(CopyAllResult result, Func<int, string> copiedMessage)
+    {
+        if (result.Text is null)
+        {
+            ShowToast(Loc.T("Toast.NothingToCopy"));
+            return;
+        }
+        try
+        {
+            // Plain text: secret fields are never in it, so there is nothing to keep out of clipboard history.
+            ClipboardService.SetText(result.Text, isSecret: false);
+            string message = copiedMessage(result.PresetCount);
+            ShowToast(result.SkippedSecret ? $"{message} {Loc.T("Toast.SecretsSkipped")}" : message);
         }
         catch (Exception ex)
         {

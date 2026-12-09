@@ -48,7 +48,10 @@
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
                         <Button Content="{DynamicResource Main.NewGroup}" Style="{StaticResource SecondaryButton}"
                                 Padding="8,8" Click="NewGroup_Click"/>
-                        <UniformGrid Columns="2" Margin="0,4,0,0">
+                        <UniformGrid Columns="3" Margin="0,4,0,0">
+                            <!-- Unlike rename and delete, this also works for "All presets" -->
+                            <Button x:Name="CopyGroupButton" Content="📋" Style="{StaticResource IconButton}" IsEnabled="False"
+                                    ToolTip="{DynamicResource Main.CopyGroup.ToolTip}" Click="CopyGroup_Click"/>
                             <Button x:Name="RenameGroupButton" Content="✏️" Style="{StaticResource IconButton}" IsEnabled="False"
                                     ToolTip="{DynamicResource Main.RenameGroup.ToolTip}" Click="RenameGroup_Click"/>
                             <Button x:Name="DeleteGroupButton" Content="🗑" Style="{StaticResource IconButton}" IsEnabled="False"
@@ -159,6 +162,8 @@
                             <!-- Header -->
                             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="{DynamicResource Main.CopyAll}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
+                                            Click="CopyAll_Click" ToolTip="{DynamicResource Main.CopyAll.ToolTip}"/>
                                     <Button Content="{DynamicResource Main.Edit}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
                                             Click="EditPreset_Click" ToolTip="{DynamicResource Main.Edit.ToolTip}"/>
                                     <Button Content="{DynamicResource Main.Delete}" Style="{StaticResource DangerButton}" Click="DeletePreset_Click"/>
@@ -170,8 +175,9 @@
                                                    FontWeight="Bold" FontSize="20"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
+                                    <!-- Trimmed at large sizes in a narrow window (the header buttons take the room): the tooltip shows it all -->
                                     <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Margin="12,0,0,0"
-                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
                                 </DockPanel>
                             </DockPanel>
 

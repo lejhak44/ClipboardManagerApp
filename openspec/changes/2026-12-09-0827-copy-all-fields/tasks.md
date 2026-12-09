@@ -6,10 +6,10 @@
 
 ## 2. Main window
 
-- [ ] 2.1 Add the "📋 Copy all" button to the preset detail header and its handler (plain clipboard text, toasts for copied, secrets skipped, nothing to copy and failure); verify in the app the scenarios of "Copy all fields of a preset", "Copy all leaves out secret and empty fields" and "Copy all is confirmed", and paste the result into Notepad
-- [ ] 2.2 Add the 📋 group button to the side menu row, enabled for any entry with presets including "All presets", copying `_presets` in the group in the list's sort order regardless of search; verify in the app the scenarios of "Copy all of a group", including with an active search and after adding, moving and deleting presets
+- [x] 2.1 Add the "📋 Copy all" button to the preset detail header and its handler (plain clipboard text, toasts for copied, secrets skipped, nothing to copy and failure); verify in the app the scenarios of "Copy all fields of a preset", "Copy all leaves out secret and empty fields" and "Copy all is confirmed", and paste the result into Notepad
+- [x] 2.2 Add the 📋 group button to the side menu row, enabled for any entry with presets including "All presets", copying `_presets` in the group in the list's sort order regardless of search; verify in the app the scenarios of "Copy all of a group", including with an active search and after adding, moving and deleting presets
 - [ ] 2.3 Handle Ctrl+Shift+C in `Window_PreviewKeyDown` before the Ctrl-only check; verify in the app the "Copy all shortcut" scenarios, also with focus in the search box
-- [ ] 2.4 Add `Main.CopyAll*`, `Main.CopyGroup.ToolTip` and the `Toast.*` keys to `en.xaml` and `fil.xaml`; verify the localization tests pass and the author proofreads the Filipino text
+- [ ] 2.4 Add `Main.CopyAll*`, `Main.CopyGroup.ToolTip` and the `Toast.*` keys (with `Toast.CopiedGroup.One` for a single preset) to `en.xaml` and `fil.xaml`; verify the localization tests pass and the author proofreads the Filipino text
 - [ ] 2.5 Describe Copy all (format, what is left out and why) in the Copying section of both user guides, add Ctrl+Shift+C to their shortcut tables, and add the feature to the 1.0.0 "Added" list in `CHANGELOG.md`; verify the user guide tests pass and the author proofreads the Filipino text
 
 ## 3. Check
