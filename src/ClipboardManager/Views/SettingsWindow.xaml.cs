@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 using ClipboardManager.Models;
 using ClipboardManager.Services;
 
@@ -29,6 +31,10 @@ public partial class SettingsWindow : Window, IHelpContext
         }).IsChecked = true;
         TopMostCheck.IsChecked = s.AlwaysOnTop;
         StartupCheck.IsChecked = StartupService.IsEnabled;
+        AutoHideCheck.IsChecked = s.RevealAutoHide;
+        AutoHideSecondsBox.IsEnabled = s.RevealAutoHide;
+        ShowSavedAutoHideSeconds();
+        DataObject.AddPastingHandler(AutoHideSecondsBox, AutoHideSeconds_Pasting);
         BuildLanguageChoices();
         BuildSizeChoices();
         _loading = false;
@@ -174,6 +180,65 @@ public partial class SettingsWindow : Window, IHelpContext
         App.Instance.SetStartWithWindows(StartupCheck.IsChecked == true);
         StartupCheck.IsChecked = StartupService.IsEnabled; // reflect what actually got saved
     }
+
+    // ---------- Auto-hide of revealed values ----------
+
+    // Checked/Unchecked rather than Click: a screen reader or other UI Automation client toggles the box
+    // without raising Click, and the choice must still be saved.
+    private void AutoHide_Changed(object sender, RoutedEventArgs e)
+    {
+        bool on = AutoHideCheck.IsChecked == true;
+        AutoHideSecondsBox.IsEnabled = on; // keeps its value while off
+        if (!_loading) App.Instance.SetRevealAutoHide(on);
+    }
+
+    private void ShowSavedAutoHideSeconds() =>
+        AutoHideSecondsBox.Text = App.Settings.Current.RevealAutoHideSeconds.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// Saves what is in the seconds box. A number is clamped to the allowed range and written back;
+    /// an empty box restores the saved value. Safe to call more than once.
+    /// </summary>
+    private void CommitAutoHideSeconds()
+    {
+        if (int.TryParse(AutoHideSecondsBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int seconds)
+            && seconds != App.Settings.Current.RevealAutoHideSeconds)
+        {
+            App.Instance.SetRevealAutoHideSeconds(seconds);
+        }
+        ShowSavedAutoHideSeconds();
+    }
+
+    // Digits only. Space doesn't raise TextInput in a TextBox, so it is blocked in PreviewKeyDown.
+    private void AutoHideSeconds_PreviewTextInput(object sender, TextCompositionEventArgs e) =>
+        e.Handled = !e.Text.All(char.IsAsciiDigit);
+
+    private void AutoHideSeconds_Pasting(object sender, DataObjectPastingEventArgs e)
+    {
+        if (e.DataObject.GetData(DataFormats.UnicodeText) is not string text || text.Length == 0 || !text.All(char.IsAsciiDigit))
+            e.CancelCommand();
+    }
+
+    private void AutoHideSeconds_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case Key.Space:
+                e.Handled = true;
+                break;
+            case Key.Enter:
+                // Commit here and stop the dialog's default Close button from also reacting to Enter.
+                CommitAutoHideSeconds();
+                AutoHideSecondsBox.SelectAll();
+                e.Handled = true;
+                break;
+        }
+    }
+
+    private void AutoHideSeconds_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => CommitAutoHideSeconds();
+
+    // Esc, the Close button and the title bar all end here, even while the box still has focus.
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e) => CommitAutoHideSeconds();
 
     private void ChangePin_Click(object sender, RoutedEventArgs e)
     {

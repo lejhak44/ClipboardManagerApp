@@ -59,7 +59,7 @@ public int RevealAutoHideSeconds { get; set => field = Math.Clamp(value, Min, Ma
 - Order: Appearance, then Window, then Privacy and security. The most used options come first, and the PIN stays last, where users expect it today.
 
 ### 6. Text
-New keys (both `en.xaml` and `fil.xaml`): `Settings.Section.Appearance`, `Settings.Section.Window`, `Settings.Section.Privacy`, `Settings.AutoHide`, `Settings.AutoHide.Seconds`, `Settings.AutoHide.Hint`. Section headings replace the current `Settings.Window` and `Settings.Security` labels, so those two keys are removed. `Main.Settings.ToolTip` mentions auto-hide. The localization parity tests enforce that both files match.
+New keys (both `en.xaml` and `fil.xaml`): `Settings.Section.Appearance`, `Settings.Section.Window`, `Settings.Section.Privacy`, `Settings.AutoHide`, `Settings.AutoHide.After` (the "Hide after" text before the box, also its accessible name), `Settings.AutoHide.Seconds`, `Settings.AutoHide.Hint`. Section headings replace the current `Settings.Window` and `Settings.Security` labels, so those two keys are removed. `Main.Settings.ToolTip` mentions auto-hide. The localization parity tests enforce that both files match.
 
 ## Risks / Trade-offs
 

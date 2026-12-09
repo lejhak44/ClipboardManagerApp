@@ -57,7 +57,7 @@
     <sys:String x:Key="Main.Help">❓ Tulong</sys:String>
     <sys:String x:Key="Main.Help.ToolTip">Gabay sa paggamit at mga keyboard shortcut (F1)</sys:String>
     <sys:String x:Key="Main.Settings">⚙ Settings</sys:String>
-    <sys:String x:Key="Main.Settings.ToolTip">Tema, wika, laki ng display, startup, at Master PIN</sys:String>
+    <sys:String x:Key="Main.Settings.ToolTip">Tema, wika, laki ng display, startup, auto-hide, at Master PIN</sys:String>
     <sys:String x:Key="Main.HideToTray">⬇ Itago sa tray</sys:String>
     <sys:String x:Key="Main.HideToTray.ToolTip">Itago sa system tray (Esc). I-click ang icon sa tray para buksan ulit.</sys:String>
     <sys:String x:Key="Main.ThemeToggle.ToLight">Lumipat sa Light mode</sys:String>
@@ -150,6 +150,10 @@
     <sys:String x:Key="Settings.TopMost.Hint">Para nakikita pa rin ang app habang nagla-login ka sa browser.</sys:String>
     <sys:String x:Key="Settings.Startup">🚀 Buksan pag-start ng Windows</sys:String>
     <sys:String x:Key="Settings.Startup.Hint">Tatakbo nang nakatago sa system tray pagka-on ng computer.</sys:String>
+    <sys:String x:Key="Settings.AutoHide">⏱ Kusang itago ulit ang mga ipinakitang value</sys:String>
+    <sys:String x:Key="Settings.AutoHide.After">Itago pagkalipas ng</sys:String>
+    <sys:String x:Key="Settings.AutoHide.Seconds">segundo</sys:String>
+    <sys:String x:Key="Settings.AutoHide.Hint">Mula 5 hanggang 300 segundo. Ang value na ipinakita gamit ang 👁 sa main window ay tatakpan ulit ng tuldok pagkalipas ng oras na ito. Magagamit simula sa susunod na pag-reveal.</sys:String>
     <sys:String x:Key="Settings.ChangePin">🔑 Palitan ang Master PIN</sys:String>
     <sys:String x:Key="Theme.Light">☀ Light</sys:String>
     <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>

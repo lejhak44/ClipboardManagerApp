@@ -5,7 +5,8 @@
         Style="{StaticResource AppWindow}"
         Width="500" SizeToContent="Height"
         ResizeMode="NoResize" ShowInTaskbar="False"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Closing="Window_Closing">
     <!-- The ScrollViewer is the root, so UiScaleService scales everything in it. MaxHeight (set in code) stops the
          window at the screen's work area; from there the content scrolls instead of running off screen. -->
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
@@ -71,6 +72,23 @@
                 <!-- ===== Privacy and security ===== -->
                 <Border Style="{StaticResource SectionDivider}"/>
                 <TextBlock Text="{DynamicResource Settings.Section.Privacy}" Style="{StaticResource SectionHeader}"/>
+
+                <CheckBox x:Name="AutoHideCheck" Content="{DynamicResource Settings.AutoHide}"
+                          Checked="AutoHide_Changed" Unchecked="AutoHide_Changed"/>
+                <!-- "Hide after [30] seconds": digits only, committed on Enter, focus loss and close (see code). -->
+                <StackPanel Orientation="Horizontal" Margin="26,8,0,0">
+                    <TextBlock x:Name="AutoHideAfterLabel" Text="{DynamicResource Settings.AutoHide.After}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="AutoHideSecondsBox" Width="64" MaxLength="3" HorizontalContentAlignment="Center"
+                             InputScope="Number"
+                             AutomationProperties.LabeledBy="{Binding ElementName=AutoHideAfterLabel}"
+                             PreviewTextInput="AutoHideSeconds_PreviewTextInput"
+                             PreviewKeyDown="AutoHideSeconds_PreviewKeyDown"
+                             LostKeyboardFocus="AutoHideSeconds_LostKeyboardFocus"/>
+                    <TextBlock Text="{DynamicResource Settings.AutoHide.Seconds}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{DynamicResource Settings.AutoHide.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,6,0,0" TextWrapping="Wrap"/>
 
                 <Button Content="{DynamicResource Settings.ChangePin}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="0,18,0,0" Click="ChangePin_Click"/>
