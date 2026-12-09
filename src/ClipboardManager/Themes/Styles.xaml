@@ -32,6 +32,20 @@
         <Setter Property="Margin" Value="0,0,0,4"/>
     </Style>
 
+    <!-- Title of a group of options, e.g. a section in Settings. FieldLabel stays the label of a single option. -->
+    <Style x:Key="SectionHeader" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <!-- Thin line between sections -->
+    <Style x:Key="SectionDivider" TargetType="Border">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Background" Value="{DynamicResource LineBrush}"/>
+        <Setter Property="Margin" Value="0,22,0,18"/>
+    </Style>
+
     <!-- Buttons -->
     <Style x:Key="BaseButton" TargetType="Button">
         <Setter Property="Cursor" Value="Hand"/>

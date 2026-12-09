@@ -33,6 +33,9 @@ public partial class SettingsWindow : Window, IHelpContext
         BuildSizeChoices();
         _loading = false;
 
+        // Never taller than the screen: at 150% on a small display the content scrolls instead.
+        SourceInitialized += (_, _) => MaxHeight = SystemParameters.WorkArea.Height;
+
         UiScaleService.ScaleChanged += SyncSizeChoice;
         LocalizationService.LanguageChanged += OnLanguageChanged;
         App.Instance.LanguagePreferenceChanged += SyncLanguageChoice;

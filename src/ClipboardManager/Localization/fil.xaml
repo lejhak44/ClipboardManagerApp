@@ -136,6 +136,9 @@
     <sys:String x:Key="Settings.Title">Settings</sys:String>
     <sys:String x:Key="Settings.Header">⚙ Settings</sys:String>
     <sys:String x:Key="Settings.AutoSaved">Awtomatikong nase-save ang bawat pagbabago.</sys:String>
+    <sys:String x:Key="Settings.Section.Appearance">Itsura</sys:String>
+    <sys:String x:Key="Settings.Section.Window">Window</sys:String>
+    <sys:String x:Key="Settings.Section.Privacy">Privacy at seguridad</sys:String>
     <sys:String x:Key="Settings.Theme">TEMA</sys:String>
     <sys:String x:Key="Settings.Theme.Auto.ToolTip">Sundin ang light/dark setting ng Windows</sys:String>
     <sys:String x:Key="Settings.Language">WIKA</sys:String>
@@ -143,12 +146,10 @@
     <sys:String x:Key="Settings.Language.Auto.ToolTip">Filipino kung Filipino ang Windows, kung hindi ay English</sys:String>
     <sys:String x:Key="Settings.Size">LAKI NG TEXT AT DISPLAY</sys:String>
     <sys:String x:Key="Settings.Size.Hint">Shortcut sa main window: Ctrl + (mas malaki), Ctrl − (mas maliit), Ctrl+0 (normal).</sys:String>
-    <sys:String x:Key="Settings.Window">WINDOW</sys:String>
     <sys:String x:Key="Settings.TopMost">📌 Laging nasa ibabaw ng ibang window</sys:String>
     <sys:String x:Key="Settings.TopMost.Hint">Para nakikita pa rin ang app habang nagla-login ka sa browser.</sys:String>
     <sys:String x:Key="Settings.Startup">🚀 Buksan pag-start ng Windows</sys:String>
     <sys:String x:Key="Settings.Startup.Hint">Tatakbo nang nakatago sa system tray pagka-on ng computer.</sys:String>
-    <sys:String x:Key="Settings.Security">SEGURIDAD</sys:String>
     <sys:String x:Key="Settings.ChangePin">🔑 Palitan ang Master PIN</sys:String>
     <sys:String x:Key="Theme.Light">☀ Light</sys:String>
     <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>

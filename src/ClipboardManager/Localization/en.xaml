@@ -137,6 +137,9 @@
     <sys:String x:Key="Settings.Title">Settings</sys:String>
     <sys:String x:Key="Settings.Header">⚙ Settings</sys:String>
     <sys:String x:Key="Settings.AutoSaved">Every change is saved automatically.</sys:String>
+    <sys:String x:Key="Settings.Section.Appearance">Appearance</sys:String>
+    <sys:String x:Key="Settings.Section.Window">Window</sys:String>
+    <sys:String x:Key="Settings.Section.Privacy">Privacy and security</sys:String>
     <sys:String x:Key="Settings.Theme">THEME</sys:String>
     <sys:String x:Key="Settings.Theme.Auto.ToolTip">Follow the Windows light/dark setting</sys:String>
     <sys:String x:Key="Settings.Language">LANGUAGE</sys:String>
@@ -144,12 +147,10 @@
     <sys:String x:Key="Settings.Language.Auto.ToolTip">Use Filipino if Windows is in Filipino, otherwise English</sys:String>
     <sys:String x:Key="Settings.Size">TEXT AND DISPLAY SIZE</sys:String>
     <sys:String x:Key="Settings.Size.Hint">Shortcuts in the main window: Ctrl + (bigger), Ctrl − (smaller), Ctrl+0 (normal).</sys:String>
-    <sys:String x:Key="Settings.Window">WINDOW</sys:String>
     <sys:String x:Key="Settings.TopMost">📌 Always on top of other windows</sys:String>
     <sys:String x:Key="Settings.TopMost.Hint">Keeps the app in view while you log in with your browser.</sys:String>
     <sys:String x:Key="Settings.Startup">🚀 Start with Windows</sys:String>
     <sys:String x:Key="Settings.Startup.Hint">Runs hidden in the system tray when the computer starts.</sys:String>
-    <sys:String x:Key="Settings.Security">SECURITY</sys:String>
     <sys:String x:Key="Settings.ChangePin">🔑 Change master PIN</sys:String>
     <sys:String x:Key="Theme.Light">☀ Light</sys:String>
     <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>
