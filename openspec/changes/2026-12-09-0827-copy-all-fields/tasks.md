@@ -11,6 +11,7 @@
 - [x] 2.3 Handle Ctrl+Shift+C in `Window_PreviewKeyDown` before the Ctrl-only check; verify in the app the "Copy all shortcut" scenarios, also with focus in the search box
 - [ ] 2.4 Add `Main.CopyAll*`, `Main.CopyGroup.ToolTip` and the `Toast.*` keys (with `Toast.CopiedGroup.One` for a single preset) to `en.xaml` and `fil.xaml`; verify the localization tests pass and the author proofreads the Filipino text
 - [ ] 2.5 Describe Copy all (format, what is left out and why) in the Copying section of both user guides, add Ctrl+Shift+C to their shortcut tables, and add the feature to the 1.0.0 "Added" list in `CHANGELOG.md`; verify the user guide tests pass and the author proofreads the Filipino text
+- [x] 2.6 Make the Copy all button icon-only when the preset name would get less than 160 DIP with its label, keeping the tooltip and the screen reader name; verify in the app the "Narrow preset header" scenario in English and Filipino, at 100% and 150%, by resizing the window and the detail column, and that the button doesn't flicker at the edge
 
 ## 3. Check
 

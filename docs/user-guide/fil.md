@@ -129,7 +129,8 @@ Gumagana ang mga ito sa main window:
 
 Kino-copy ng **📋 I-copy lahat** (o `Ctrl+Shift+C`) ang buong napiling preset bilang text: ang pangalan nito sa unang
 linya, tapos ang label ng bawat field at ang value nito sa kasunod na linya, na may blangkong linya sa pagitan. Malinis
-itong mai-paste sa chat, email o text file.
+itong mai-paste sa chat, email o text file. Kapag makitid ang window, **📋** na lang ang makikita sa button para may
+sapat na puwang ang pangalan ng preset.
 
 Kino-copy ng **📋** na button sa ilalim ng mga grupo ang bawat preset ng napiling grupo, o ng **Lahat ng preset**, ayon
 sa pagkakasunod sa listahan, na may linya ng apat na gitling (----) sa pagitan ng mga preset. Hindi ito nalilimitahan ng

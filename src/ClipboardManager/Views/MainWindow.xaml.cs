@@ -1,8 +1,11 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using ClipboardManager.Models;
 using ClipboardManager.Services;
@@ -337,6 +340,43 @@ public partial class MainWindow : Window, IHelpContext
     }
 
     // ---------- Copy all ----------
+
+    /// <summary>Room (DIP, before the display size scaling) the preset name keeps before Copy all drops its label.</summary>
+    private const double MinPresetNameRoom = 160;
+    /// <summary>Extra room needed before the label comes back, so rounding can't make the button flip back and forth.</summary>
+    private const double CopyAllLabelSlack = 4;
+    private const string CopyAllIcon = "📋";
+    private bool _copyAllIconOnly;
+
+    // Window, splitter and display size changes resize the header; a language change resizes its button row.
+    private void PresetHeader_SizeChanged(object sender, SizeChangedEventArgs e) => FitCopyAllButton();
+
+    /// <summary>
+    /// Shows Copy all as its icon only when its label would leave the preset name less than
+    /// <see cref="MinPresetNameRoom"/>. The room is worked out as if the label were shown in both states,
+    /// so switching doesn't change the answer. The tooltip and the screen reader name keep the full text.
+    /// </summary>
+    private void FitCopyAllButton()
+    {
+        if (!PresetNameText.IsVisible) return;
+
+        double labelWidth = TextWidth(CopyAllButton, Loc.T("Main.CopyAll")) - TextWidth(CopyAllButton, CopyAllIcon);
+        double roomWithLabel = PresetNameText.ActualWidth - (_copyAllIconOnly ? labelWidth : 0);
+        bool iconOnly = _copyAllIconOnly
+            ? roomWithLabel < MinPresetNameRoom + CopyAllLabelSlack
+            : roomWithLabel < MinPresetNameRoom;
+        if (iconOnly == _copyAllIconOnly) return;
+
+        _copyAllIconOnly = iconOnly;
+        if (iconOnly) CopyAllButton.Content = CopyAllIcon;
+        else CopyAllButton.SetResourceReference(ContentProperty, "Main.CopyAll");
+    }
+
+    private static double TextWidth(Control control, string text) =>
+        new FormattedText(text, CultureInfo.CurrentUICulture, control.FlowDirection,
+                new Typeface(control.FontFamily, control.FontStyle, control.FontWeight, control.FontStretch),
+                control.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(control).PixelsPerDip)
+            .WidthIncludingTrailingWhitespace;
 
     private void CopyAll_Click(object sender, RoutedEventArgs e) => CopyAllOfSelectedPreset();
 

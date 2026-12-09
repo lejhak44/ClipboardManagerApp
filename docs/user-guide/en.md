@@ -123,7 +123,7 @@ These work in the main window:
 
 **📋 Copy all** (or `Ctrl+Shift+C`) copies the whole selected preset as text: its name on the first line, then the
 label of each field with its value on the next line, and a blank line in between. It pastes cleanly into a chat, an
-email or a text file.
+email or a text file. In a narrow window the button shows only **📋**, so the preset name keeps its room.
 
 The **📋** button under the groups copies every preset of the selected group, or of **All presets**, in the order of the
 list, with a line of four dashes (----) between presets. The search box doesn't limit what it copies.
