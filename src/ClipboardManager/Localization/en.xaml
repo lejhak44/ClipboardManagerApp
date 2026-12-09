@@ -69,6 +69,8 @@
     <sys:String x:Key="Main.Empty.Title">Pick a preset on the left</sys:String>
     <sys:String x:Key="Main.Empty.Hint">or press "New preset" to create one.</sys:String>
     <sys:String x:Key="Main.NewPreset.ToolTip">Ctrl+N</sys:String>
+    <sys:String x:Key="Main.CopyAll">📋 Copy all</sys:String>
+    <sys:String x:Key="Main.CopyAll.ToolTip">Copy the name and every field that is not hidden (Ctrl+Shift+C)</sys:String>
     <sys:String x:Key="Main.Edit.ToolTip">Ctrl+E</sys:String>
     <sys:String x:Key="Main.Edit">✏️ Edit</sys:String>
     <sys:String x:Key="Main.Delete">🗑 Delete</sys:String>
@@ -85,6 +87,11 @@
     <sys:String x:Key="Toast.Deleted">Deleted "{0}"</sys:String>
     <sys:String x:Key="Toast.FieldEmpty">"{0}" is empty. Press Edit to fill it in.</sys:String>
     <sys:String x:Key="Toast.Copied">✔ Copied {0} of {1}!</sys:String>
+    <sys:String x:Key="Toast.CopiedAll">✔ Copied all of {0}!</sys:String>
+    <sys:String x:Key="Toast.CopiedGroup.One">✔ Copied 1 preset from "{0}"!</sys:String>
+    <sys:String x:Key="Toast.CopiedGroup">✔ Copied {0} presets from "{1}"!</sys:String>
+    <sys:String x:Key="Toast.SecretsSkipped">Hidden fields were not copied.</sys:String>
+    <sys:String x:Key="Toast.NothingToCopy">Nothing to copy: hidden and empty fields are never included.</sys:String>
     <sys:String x:Key="Toast.CopyFailed">Couldn't copy: {0}</sys:String>
     <sys:String x:Key="Toast.AuditFailed">Saved, but the audit log could not be updated.</sys:String>
     <sys:String x:Key="Toast.PinChanged">✔ Master PIN changed</sys:String>
@@ -95,6 +102,7 @@
     <!-- Groups -->
     <sys:String x:Key="Main.AllPresets">All presets</sys:String>
     <sys:String x:Key="Main.NewGroup">➕ New group</sys:String>
+    <sys:String x:Key="Main.CopyGroup.ToolTip">Copy all presets in this group</sys:String>
     <sys:String x:Key="Main.RenameGroup.ToolTip">Rename group</sys:String>
     <sys:String x:Key="Main.DeleteGroup.ToolTip">Delete group</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Title">Delete group</sys:String>
