@@ -123,6 +123,54 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void Auto_hide_defaults_to_on_with_30_seconds()
+    {
+        var settings = new SettingsService(SettingsPath);
+
+        Assert.True(settings.Current.RevealAutoHide);
+        Assert.Equal(30, settings.Current.RevealAutoHideSeconds);
+    }
+
+    [Fact]
+    public void Older_file_without_auto_hide_values_gets_the_defaults()
+    {
+        File.WriteAllText(SettingsPath, """{ "Theme": "Dark", "UiScale": 1.15 }""");
+
+        var settings = new SettingsService(SettingsPath);
+
+        Assert.Equal(AppTheme.Dark, settings.Current.Theme);
+        Assert.True(settings.Current.RevealAutoHide);
+        Assert.Equal(30, settings.Current.RevealAutoHideSeconds);
+    }
+
+    [Fact]
+    public void Auto_hide_values_load_back_unchanged()
+    {
+        var first = new SettingsService(SettingsPath);
+        first.Current.RevealAutoHide = false;
+        first.Current.RevealAutoHideSeconds = 60;
+        first.Save();
+
+        var second = new SettingsService(SettingsPath);
+
+        Assert.False(second.Current.RevealAutoHide);
+        Assert.Equal(60, second.Current.RevealAutoHideSeconds);
+    }
+
+    [Theory]
+    [InlineData(2, 5)]
+    [InlineData(-10, 5)]
+    [InlineData(1000, 300)]
+    [InlineData(5, 5)]
+    [InlineData(300, 300)]
+    public void Auto_hide_seconds_out_of_range_in_the_file_load_as_the_nearest_limit(int saved, int expected)
+    {
+        File.WriteAllText(SettingsPath, $$"""{ "RevealAutoHideSeconds": {{saved}} }""");
+
+        Assert.Equal(expected, new SettingsService(SettingsPath).Current.RevealAutoHideSeconds);
+    }
+
+    [Fact]
     public void Saving_leaves_no_temporary_file_behind()
     {
         var settings = new SettingsService(SettingsPath);

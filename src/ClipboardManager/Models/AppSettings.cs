@@ -50,4 +50,21 @@ public sealed class AppSettings
 
     /// <summary>Language code such as "en" or "fil"; null means Automatic (follow the Windows display language).</summary>
     public string? Language { get; set; }
+
+    public const int RevealAutoHideMinSeconds = 5;
+    public const int RevealAutoHideMaxSeconds = 300;
+    public const int RevealAutoHideDefaultSeconds = 30;
+
+    /// <summary>When true, a secret value revealed in the main window is masked again after <see cref="RevealAutoHideSeconds"/>.</summary>
+    public bool RevealAutoHide { get; set; } = true;
+
+    /// <summary>
+    /// How long a revealed secret stays visible. Clamped here so a value typed in Settings and a hand-edited
+    /// or damaged settings file both end up in range (System.Text.Json goes through this setter).
+    /// </summary>
+    public int RevealAutoHideSeconds
+    {
+        get;
+        set => field = Math.Clamp(value, RevealAutoHideMinSeconds, RevealAutoHideMaxSeconds);
+    } = RevealAutoHideDefaultSeconds;
 }

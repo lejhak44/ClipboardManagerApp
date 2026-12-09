@@ -2,8 +2,8 @@
 
 ## 1. Preferences
 
-- [ ] 1.1 Add `RevealAutoHide` (default true) and `RevealAutoHideSeconds` (default 30, clamped to 5–300 in the setter) with their constants to `AppSettings`; verify with `SettingsServiceTests` that a missing file and an old file without the values give true/30, that both round-trip, and that 2 and 1000 in the file load as 5 and 300
-- [ ] 1.2 Add `App.SetRevealAutoHide(bool)` and `App.SetRevealAutoHideSeconds(int)` that store and save, following `SetAlwaysOnTop`; verify the build passes
+- [x] 1.1 Add `RevealAutoHide` (default true) and `RevealAutoHideSeconds` (default 30, clamped to 5–300 in the setter) with their constants to `AppSettings`; verify with `SettingsServiceTests` that a missing file and an old file without the values give true/30, that both round-trip, and that 2 and 1000 in the file load as 5 and 300
+- [x] 1.2 Add `App.SetRevealAutoHide(bool)` and `App.SetRevealAutoHideSeconds(int)` that store and save, following `SetAlwaysOnTop`; verify the build passes
 
 ## 2. Reveal countdown in the main window
 
