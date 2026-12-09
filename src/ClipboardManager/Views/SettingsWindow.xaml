@@ -5,68 +5,97 @@
         Style="{StaticResource AppWindow}"
         Width="500" SizeToContent="Height"
         ResizeMode="NoResize" ShowInTaskbar="False"
-        WindowStartupLocation="CenterOwner">
-    <Border Style="{StaticResource Card}" Margin="16" Padding="22">
-        <StackPanel>
-            <TextBlock Text="{DynamicResource Settings.Header}" FontSize="18" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBlock Text="{DynamicResource Settings.AutoSaved}" FontSize="12"
-                       Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,18"/>
+        WindowStartupLocation="CenterOwner"
+        Closing="Window_Closing">
+    <!-- The ScrollViewer is the root, so UiScaleService scales everything in it. MaxHeight (set in code) stops the
+         window at the screen's work area; from there the content scrolls instead of running off screen. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <Border Style="{StaticResource Card}" Margin="16" Padding="22">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Settings.Header}" FontSize="18" FontWeight="Bold" Margin="0,0,0,4"/>
+                <TextBlock Text="{DynamicResource Settings.AutoSaved}" FontSize="12"
+                           Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,20"/>
 
-            <!-- Theme -->
-            <TextBlock Text="{DynamicResource Settings.Theme}" Style="{StaticResource FieldLabel}"/>
-            <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
-                    BorderThickness="1" CornerRadius="10" Padding="2">
-                <UniformGrid Columns="3">
-                    <RadioButton x:Name="ThemeLight" Content="{DynamicResource Theme.Light}" GroupName="Theme"
-                                 Style="{StaticResource PillRadio}" Checked="Theme_Checked"/>
-                    <RadioButton x:Name="ThemeDark" Content="{DynamicResource Theme.Dark}" GroupName="Theme"
-                                 Style="{StaticResource PillRadio}" Checked="Theme_Checked"/>
-                    <RadioButton x:Name="ThemeAuto" Content="{DynamicResource Theme.Auto}" GroupName="Theme"
-                                 Style="{StaticResource PillRadio}" Checked="Theme_Checked"
-                                 ToolTip="{DynamicResource Settings.Theme.Auto.ToolTip}"/>
-                </UniformGrid>
-            </Border>
+                <!-- ===== Appearance ===== -->
+                <TextBlock Text="{DynamicResource Settings.Section.Appearance}" Style="{StaticResource SectionHeader}"/>
 
-            <!-- Language: one pill for Automatic plus one per language, built in code from LocalizationService.Languages -->
-            <TextBlock Text="{DynamicResource Settings.Language}" Style="{StaticResource FieldLabel}" Margin="0,20,0,4"/>
-            <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
-                    BorderThickness="1" CornerRadius="10" Padding="2">
-                <!-- Three per row: Automatic and two languages today; more languages wrap instead of squeezing the labels. -->
-                <UniformGrid x:Name="LanguageChoices" Columns="3"/>
-            </Border>
+                <!-- Theme -->
+                <TextBlock Text="{DynamicResource Settings.Theme}" Style="{StaticResource FieldLabel}"/>
+                <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="2">
+                    <UniformGrid Columns="3">
+                        <RadioButton x:Name="ThemeLight" Content="{DynamicResource Theme.Light}" GroupName="Theme"
+                                     Style="{StaticResource PillRadio}" Checked="Theme_Checked"/>
+                        <RadioButton x:Name="ThemeDark" Content="{DynamicResource Theme.Dark}" GroupName="Theme"
+                                     Style="{StaticResource PillRadio}" Checked="Theme_Checked"/>
+                        <RadioButton x:Name="ThemeAuto" Content="{DynamicResource Theme.Auto}" GroupName="Theme"
+                                     Style="{StaticResource PillRadio}" Checked="Theme_Checked"
+                                     ToolTip="{DynamicResource Settings.Theme.Auto.ToolTip}"/>
+                    </UniformGrid>
+                </Border>
 
-            <!-- Size -->
-            <DockPanel Margin="0,20,0,0">
-                <TextBlock x:Name="SizeNameText" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold"
-                           Foreground="{DynamicResource AccentBrush}"/>
-                <TextBlock Text="{DynamicResource Settings.Size}" Style="{StaticResource FieldLabel}"/>
-            </DockPanel>
-            <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
-                    BorderThickness="1" CornerRadius="10" Padding="2">
-                <UniformGrid x:Name="SizeChoices" Columns="5"/>
-            </Border>
-            <TextBlock Text="{DynamicResource Settings.Size.Hint}"
-                       FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                <!-- Language: one pill for Automatic plus one per language, built in code from LocalizationService.Languages -->
+                <TextBlock Text="{DynamicResource Settings.Language}" Style="{StaticResource FieldLabel}" Margin="0,18,0,4"/>
+                <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="2">
+                    <!-- Three per row: Automatic and two languages today; more languages wrap instead of squeezing the labels. -->
+                    <UniformGrid x:Name="LanguageChoices" Columns="3"/>
+                </Border>
 
-            <!-- Window -->
-            <TextBlock Text="{DynamicResource Settings.Window}" Style="{StaticResource FieldLabel}" Margin="0,20,0,8"/>
-            <CheckBox x:Name="TopMostCheck" Content="{DynamicResource Settings.TopMost}"
-                      Click="TopMost_Click"/>
-            <TextBlock Text="{DynamicResource Settings.TopMost.Hint}"
-                       FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,2,0,0" TextWrapping="Wrap"/>
+                <!-- Size -->
+                <DockPanel Margin="0,18,0,0">
+                    <TextBlock x:Name="SizeNameText" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"/>
+                    <TextBlock Text="{DynamicResource Settings.Size}" Style="{StaticResource FieldLabel}"/>
+                </DockPanel>
+                <Border Background="{DynamicResource SubtleBrush}" BorderBrush="{DynamicResource LineBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="2">
+                    <UniformGrid x:Name="SizeChoices" Columns="5"/>
+                </Border>
+                <TextBlock Text="{DynamicResource Settings.Size.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
 
-            <CheckBox x:Name="StartupCheck" Content="{DynamicResource Settings.Startup}" Margin="0,14,0,0"
-                      Click="Startup_Click"/>
-            <TextBlock Text="{DynamicResource Settings.Startup.Hint}"
-                       FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,2,0,0" TextWrapping="Wrap"/>
+                <!-- ===== Window ===== -->
+                <Border Style="{StaticResource SectionDivider}"/>
+                <TextBlock Text="{DynamicResource Settings.Section.Window}" Style="{StaticResource SectionHeader}"/>
 
-            <!-- Security -->
-            <TextBlock Text="{DynamicResource Settings.Security}" Style="{StaticResource FieldLabel}" Margin="0,20,0,8"/>
-            <Button Content="{DynamicResource Settings.ChangePin}" Style="{StaticResource SecondaryButton}"
-                    HorizontalAlignment="Left" Click="ChangePin_Click"/>
+                <CheckBox x:Name="TopMostCheck" Content="{DynamicResource Settings.TopMost}"
+                          Click="TopMost_Click"/>
+                <TextBlock Text="{DynamicResource Settings.TopMost.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,2,0,0" TextWrapping="Wrap"/>
 
-            <Button Content="{DynamicResource Common.Close}" Style="{StaticResource PrimaryButton}" IsCancel="True" IsDefault="True"
-                    HorizontalAlignment="Right" Padding="22,9" Margin="0,22,0,0" Click="Close_Click"/>
-        </StackPanel>
-    </Border>
+                <CheckBox x:Name="StartupCheck" Content="{DynamicResource Settings.Startup}" Margin="0,14,0,0"
+                          Click="Startup_Click"/>
+                <TextBlock Text="{DynamicResource Settings.Startup.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,2,0,0" TextWrapping="Wrap"/>
+
+                <!-- ===== Privacy and security ===== -->
+                <Border Style="{StaticResource SectionDivider}"/>
+                <TextBlock Text="{DynamicResource Settings.Section.Privacy}" Style="{StaticResource SectionHeader}"/>
+
+                <CheckBox x:Name="AutoHideCheck" Content="{DynamicResource Settings.AutoHide}"
+                          Checked="AutoHide_Changed" Unchecked="AutoHide_Changed"/>
+                <!-- "Hide after [30] seconds": digits only, committed on Enter, focus loss and close (see code). -->
+                <StackPanel Orientation="Horizontal" Margin="26,8,0,0">
+                    <TextBlock x:Name="AutoHideAfterLabel" Text="{DynamicResource Settings.AutoHide.After}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="AutoHideSecondsBox" Width="64" MaxLength="3" HorizontalContentAlignment="Center"
+                             InputScope="Number"
+                             AutomationProperties.LabeledBy="{Binding ElementName=AutoHideAfterLabel}"
+                             PreviewTextInput="AutoHideSeconds_PreviewTextInput"
+                             PreviewKeyDown="AutoHideSeconds_PreviewKeyDown"
+                             LostKeyboardFocus="AutoHideSeconds_LostKeyboardFocus"/>
+                    <TextBlock Text="{DynamicResource Settings.AutoHide.Seconds}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{DynamicResource Settings.AutoHide.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,6,0,0" TextWrapping="Wrap"/>
+
+                <Button Content="{DynamicResource Settings.ChangePin}" Style="{StaticResource SecondaryButton}"
+                        HorizontalAlignment="Left" Margin="0,18,0,0" Click="ChangePin_Click"/>
+
+                <Button Content="{DynamicResource Common.Close}" Style="{StaticResource PrimaryButton}" IsCancel="True" IsDefault="True"
+                        HorizontalAlignment="Right" Padding="22,9" Margin="0,24,0,0" Click="Close_Click"/>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
 </Window>

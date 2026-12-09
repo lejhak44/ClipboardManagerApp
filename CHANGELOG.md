@@ -19,6 +19,9 @@ The first public release.
 - One-click copy for every field, and Ctrl+1 … Ctrl+9 for the first nine fields of the selected preset.
 - Encrypted vault protected by a master PIN: AES-256-GCM, a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), wrapped with Windows DPAPI.
 - Secret values are masked until revealed, and their copies are kept out of Windows clipboard history and cloud clipboard.
+  A revealed value is masked again by itself after 30 seconds; the time (5 to 300 seconds) and the feature itself can
+  be changed in Settings.
+- Settings grouped into Appearance, Window, and Privacy and security, and scrollable when taller than the screen.
 - Brief lock of the PIN screen after 5 wrong PINs, PIN change, and a reset for a forgotten PIN.
 - Search by preset name or notes (Ctrl+F).
 - System tray icon with quick settings, hide to tray, single instance, and start with Windows.

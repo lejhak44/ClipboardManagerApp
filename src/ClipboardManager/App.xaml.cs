@@ -366,6 +366,24 @@ public partial class App : Application
         if (_help is not null) _help.Topmost = onTop;
     }
 
+    /// <summary>Turns auto-hide of revealed secret values on or off. Applies from the next reveal.</summary>
+    public void SetRevealAutoHide(bool enabled)
+    {
+        Settings.Current.RevealAutoHide = enabled;
+        Settings.Save();
+    }
+
+    /// <summary>Saves how many seconds a revealed value stays visible (clamped to the allowed range by the setting itself).</summary>
+    public void SetRevealAutoHideSeconds(int seconds)
+    {
+        Settings.Current.RevealAutoHideSeconds = seconds;
+        Settings.Save();
+    }
+
+    /// <summary>The time a value revealed now should stay visible, or null when auto-hide is off.</summary>
+    public static TimeSpan? RevealAutoHideAfter =>
+        Settings.Current.RevealAutoHide ? TimeSpan.FromSeconds(Settings.Current.RevealAutoHideSeconds) : null;
+
     public void SetStartWithWindows(bool enabled, bool quiet = false)
     {
         try

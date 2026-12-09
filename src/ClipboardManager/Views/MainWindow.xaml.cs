@@ -186,6 +186,10 @@ public partial class MainWindow : Window, IHelpContext
 
     private void ShowPreset(Preset? preset)
     {
+        // The old cards are about to be replaced (which also masks every revealed value):
+        // stop their countdowns so no timer keeps a discarded card alive until it fires.
+        foreach (var field in _fields) field.StopAutoHide();
+
         if (preset is null)
         {
             DetailPanel.Visibility = Visibility.Collapsed;
@@ -288,7 +292,9 @@ public partial class MainWindow : Window, IHelpContext
 
     private void Reveal_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is FieldViewModel f) f.IsRevealed = !f.IsRevealed;
+        if ((sender as FrameworkElement)?.DataContext is not FieldViewModel f) return;
+        if (f.IsRevealed) f.IsRevealed = false;
+        else f.Reveal(App.RevealAutoHideAfter); // null when auto-hide is off: stays until hidden by hand
     }
 
     private void CopyField(FieldViewModel field)

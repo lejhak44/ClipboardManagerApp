@@ -100,7 +100,8 @@ narrower and return to your widths when there is room again.
 Click **Copy** next to a field to put its value on the clipboard. A short message at the bottom of the window confirms
 which field was copied. A field with no value isn't copied. The app tells you to edit the preset and fill it in.
 
-Values of **hidden** fields are shown as dots. Click **👁** to reveal one. It is hidden again when you select another preset.
+Values of **hidden** fields are shown as dots. Click **👁** to reveal one. It is hidden again when you click **🙈**, when you
+select another preset, or by itself after 30 seconds. You can change that time or turn it off in Settings.
 
 ### Keyboard shortcuts
 
@@ -152,7 +153,10 @@ A forgotten PIN **can't be recovered**. There is no back door, by design. On the
 <!-- topic: settings -->
 ## Settings
 
-Open Settings with the **⚙ Settings** button in the main window. Every change is saved and applied at once.
+Open Settings with the **⚙ Settings** button in the main window. Every change is saved and applied at once. The options
+are in three sections. If the window doesn't fit on your screen, scroll it.
+
+**Appearance**
 
 - **Theme:** Light, Dark, or Auto to follow the Windows setting. The ☀ / 🌙 button in the main window switches
   between Light and Dark in one click.
@@ -160,8 +164,18 @@ Open Settings with the **⚙ Settings** button in the main window. Every change 
   even to open windows. The Yes and No buttons of confirmation messages are drawn by Windows, so they stay in the
   Windows language.
 - **Text and display size:** 90% to 150%. In the main window, `Ctrl+Plus`, `Ctrl+Minus` and `Ctrl+0` work too.
+
+**Window**
+
 - **Always on top of other windows:** keeps the app in view while you log in somewhere else.
 - **Start with Windows:** starts the app hidden in the tray when you sign in.
+
+**Privacy and security**
+
+- **Hide revealed values again by themselves:** on by default. A hidden value you reveal with **👁** in the main window
+  is covered with dots again after the number of seconds you set (5 to 300, 30 by default). Type the number and press
+  `Enter` or click elsewhere. A new time applies the next time you reveal a value. Turn it off to keep revealed values
+  visible until you click **🙈** or select another preset.
 - **Change master PIN:** type your current PIN once and the new PIN twice.
 
 Theme, display size, language and Start with Windows are also in the tray menu.

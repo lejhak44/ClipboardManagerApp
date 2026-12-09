@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows.Threading;
 using ClipboardManager.Models;
 using ClipboardManager.Services;
 
@@ -32,6 +33,10 @@ public sealed class FieldViewModel : ObservableObject
 {
     private bool _isRevealed;
 
+    // One-shot countdown that masks the value again. Runs on the UI thread, so the tick can set
+    // IsRevealed directly. Created on first timed reveal; most fields are never revealed.
+    private DispatcherTimer? _autoHideTimer;
+
     public FieldViewModel(CredentialField field, int index)
     {
         Field = field;
@@ -50,12 +55,38 @@ public sealed class FieldViewModel : ObservableObject
         get => _isRevealed;
         set
         {
+            if (!value) StopAutoHide(); // hidden by hand, by the countdown or by code: nothing left to count down
             if (Set(ref _isRevealed, value))
             {
                 OnPropertyChanged(nameof(DisplayValue));
                 OnPropertyChanged(nameof(RevealIcon));
             }
         }
+    }
+
+    /// <summary>
+    /// Shows the value. With <paramref name="autoHideAfter"/> it is masked again once that time has passed,
+    /// counted from this call (a new reveal restarts the full time); with null it stays until hidden by hand.
+    /// </summary>
+    public void Reveal(TimeSpan? autoHideAfter)
+    {
+        IsRevealed = true;
+        StopAutoHide();
+        if (autoHideAfter is not { } delay) return;
+
+        _autoHideTimer ??= CreateAutoHideTimer();
+        _autoHideTimer.Interval = delay;
+        _autoHideTimer.Start();
+    }
+
+    /// <summary>Cancels a pending auto-hide without changing whether the value is shown.</summary>
+    public void StopAutoHide() => _autoHideTimer?.Stop();
+
+    private DispatcherTimer CreateAutoHideTimer()
+    {
+        var timer = new DispatcherTimer();
+        timer.Tick += (_, _) => IsRevealed = false; // also stops the timer, so it fires only once
+        return timer;
     }
 
     public string RevealIcon => IsRevealed ? "🙈" : "👁";
