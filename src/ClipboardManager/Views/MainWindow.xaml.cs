@@ -149,6 +149,38 @@ public partial class MainWindow : Window, IHelpContext
 
     // ---------- Audit log ----------
 
+    private Preset? _historyPreset;
+    private GroupEntry? _historyGroup;
+
+    // History is about the item that was right-clicked (or focused, for the menu key), never about empty space.
+    private static T? ItemUnder<T>(System.Windows.Controls.ContextMenuEventArgs e) where T : class =>
+        (e.OriginalSource as DependencyObject) is { } source
+        && System.Windows.Controls.ItemsControl.ContainerFromElement(null, source) is System.Windows.Controls.ListBoxItem item
+            ? item.DataContext as T
+            : null;
+
+    private void PresetList_ContextMenuOpening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+    {
+        _historyPreset = ItemUnder<Preset>(e);
+        if (_historyPreset is null) e.Handled = true;
+    }
+
+    private void GroupList_ContextMenuOpening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+    {
+        _historyGroup = ItemUnder<GroupEntry>(e);
+        if (_historyGroup?.Id is null) e.Handled = true; // "All presets" has no history of its own
+    }
+
+    private void PresetHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (_historyPreset is { } p) App.Instance.ShowAuditLog(p.Id, p.Name);
+    }
+
+    private void GroupHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (_historyGroup is { Id: { } id } g) App.Instance.ShowAuditLog(id, g.Name);
+    }
+
     private string? GroupNameOf(Guid? id) => id is null ? null : _vault.Data.Groups.Find(g => g.Id == id)?.Name;
 
     private static void RecordPreset(AuditAction action, Preset preset, IEnumerable<AuditChange> changes) =>

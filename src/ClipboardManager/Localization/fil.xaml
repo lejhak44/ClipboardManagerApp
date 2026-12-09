@@ -98,6 +98,7 @@
     <sys:String x:Key="Main.DeleteGroup.ToolTip">Burahin ang grupo</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Title">Burahin ang grupo</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Message" xml:space="preserve">Burahin ang grupong "{0}"?&#10;&#10;Mananatili ang mga preset nito. Wala na lang silang grupo.</sys:String>
+    <sys:String x:Key="Main.History">🕘 Kasaysayan</sys:String>
     <sys:String x:Key="Group.New.Title">Bagong grupo</sys:String>
     <sys:String x:Key="Group.Rename.Title">Palitan ang pangalan ng grupo</sys:String>
     <sys:String x:Key="Group.NameLabel">PANGALAN NG GRUPO  (hal. Trabaho, Personal, Bangko)</sys:String>

@@ -99,6 +99,7 @@
     <sys:String x:Key="Main.DeleteGroup.ToolTip">Delete group</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Title">Delete group</sys:String>
     <sys:String x:Key="Main.DeleteGroup.Message" xml:space="preserve">Delete the group "{0}"?&#10;&#10;Its presets are kept. They just won't be in a group anymore.</sys:String>
+    <sys:String x:Key="Main.History">🕘 History</sys:String>
     <sys:String x:Key="Group.New.Title">New group</sys:String>
     <sys:String x:Key="Group.Rename.Title">Rename group</sys:String>
     <sys:String x:Key="Group.NameLabel">GROUP NAME  (e.g. Work, Personal, Banking)</sys:String>

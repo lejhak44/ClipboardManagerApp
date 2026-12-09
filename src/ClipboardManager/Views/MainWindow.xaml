@@ -59,7 +59,13 @@
                     <ListBox x:Name="GroupList" BorderThickness="0" Background="Transparent"
                              ItemContainerStyle="{StaticResource PresetItem}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                             SelectionChanged="GroupList_SelectionChanged">
+                             SelectionChanged="GroupList_SelectionChanged"
+                             ContextMenuOpening="GroupList_ContextMenuOpening">
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="{DynamicResource Main.History}" Click="GroupHistory_Click"/>
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel>
@@ -113,7 +119,13 @@
                                      ItemContainerStyle="{StaticResource PresetItem}"
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                      SelectionChanged="PresetList_SelectionChanged"
-                                     MouseDoubleClick="PresetList_MouseDoubleClick">
+                                     MouseDoubleClick="PresetList_MouseDoubleClick"
+                                     ContextMenuOpening="PresetList_ContextMenuOpening">
+                                <ListBox.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="{DynamicResource Main.History}" Click="PresetHistory_Click"/>
+                                    </ContextMenu>
+                                </ListBox.ContextMenu>
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <Grid>
