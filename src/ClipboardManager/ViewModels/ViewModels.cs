@@ -105,12 +105,24 @@ public sealed class EditableField : ObservableObject
     private bool _isSecret;
     private bool _isRevealed;
 
-    public EditableField(string label, string value, bool isSecret)
+    /// <summary>A new field (it gets a new id).</summary>
+    public EditableField(string label, string value, bool isSecret) : this(Guid.NewGuid(), label, value, isSecret) { }
+
+    private EditableField(Guid id, string label, string value, bool isSecret)
     {
+        Id = id;
         _label = label;
         _value = value;
         _isSecret = isSecret;
     }
+
+    /// <summary>An existing field, keeping its id so the saved preset can be compared with the old one.</summary>
+    public static EditableField From(CredentialField field) => new(field.Id, field.Label, field.Value, field.IsSecret);
+
+    /// <summary>The field to save: the label without surrounding spaces, the value exactly as typed.</summary>
+    public CredentialField ToField() => new(Label.Trim(), Value, IsSecret) { Id = Id };
+
+    public Guid Id { get; }
 
     public string Label { get => _label; set => Set(ref _label, value); }
     public string Value { get => _value; set => Set(ref _value, value); }

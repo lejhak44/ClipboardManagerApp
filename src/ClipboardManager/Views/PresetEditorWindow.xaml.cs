@@ -53,7 +53,7 @@ public partial class PresetEditorWindow : Window, IHelpContext
         else
         {
             foreach (var f in existing.Fields)
-                _fields.Add(new EditableField(f.Label, f.Value, f.IsSecret));
+                _fields.Add(EditableField.From(f));
         }
         FieldsList.ItemsSource = _fields;
 
@@ -152,7 +152,7 @@ public partial class PresetEditorWindow : Window, IHelpContext
             Color = ColorList.SelectedItem as string ?? Palette[5],
             Notes = NotesBox.Text.Trim(),
             GroupId = ChosenGroupId,
-            Fields = _fields.Select(f => new CredentialField(f.Label.Trim(), f.Value, f.IsSecret)).ToList(),
+            Fields = _fields.Select(f => f.ToField()).ToList(),
         };
         DialogResult = true;
     }

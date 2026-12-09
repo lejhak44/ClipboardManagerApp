@@ -2,7 +2,7 @@
 
 ## 1. Data model
 
-- [ ] 1.1 Add `CredentialField.Id` and carry it through `EditableField` and the editor's result; verify with tests that ids survive a vault save/load, that an old-format vault JSON without ids loads with distinct ids, and that editing a preset keeps each field's id
+- [x] 1.1 Add `CredentialField.Id` and carry it through `EditableField` and the editor's result; verify with tests that ids survive a vault save/load, that an old-format vault JSON without ids loads with distinct ids, and that editing a preset keeps each field's id
 - [ ] 1.2 Add `VaultData.AuditKey`, created on vault creation and at first unlock of a vault without one (then saved); verify with `VaultServiceTests` that a new vault has a 32-byte key, an old vault gets one, and the key survives `ChangePin`
 
 ## 2. Recording rules
