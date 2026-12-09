@@ -48,6 +48,12 @@ public sealed class VaultData
     public List<PresetGroup> Groups { get; set; } = new();
     public bool AlwaysOnTop { get; set; }
 
+    /// <summary>
+    /// The random key (32 bytes, Base64) that encrypts audit.dat. Kept here so only someone who can open the vault
+    /// can read the log, and so a PIN change, which re-encrypts only the vault, never touches the log.
+    /// </summary>
+    public string? AuditKey { get; set; }
+
     public IReadOnlyList<PresetGroup> GroupsByName() =>
         Groups.OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
