@@ -106,7 +106,8 @@ nagsasabi kung aling field ang na-copy. Hindi kino-copy ang field na walang lama
 para lagyan ito.
 
 Tuldok ang ipinapakita sa mga value ng **nakatagong** field. I-click ang **👁** para makita ang isa. Itatago ulit ito
-kapag pumili ka ng ibang preset.
+kapag i-click mo ang **🙈**, kapag pumili ka ng ibang preset, o kusa pagkalipas ng 30 segundo. Puwede mong palitan
+ang oras na iyon o i-off ito sa Settings.
 
 ### Mga keyboard shortcut
 

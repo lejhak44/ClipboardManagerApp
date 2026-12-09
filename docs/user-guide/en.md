@@ -100,7 +100,8 @@ narrower and return to your widths when there is room again.
 Click **Copy** next to a field to put its value on the clipboard. A short message at the bottom of the window confirms
 which field was copied. A field with no value isn't copied. The app tells you to edit the preset and fill it in.
 
-Values of **hidden** fields are shown as dots. Click **👁** to reveal one. It is hidden again when you select another preset.
+Values of **hidden** fields are shown as dots. Click **👁** to reveal one. It is hidden again when you click **🙈**, when you
+select another preset, or by itself after 30 seconds. You can change that time or turn it off in Settings.
 
 ### Keyboard shortcuts
 
