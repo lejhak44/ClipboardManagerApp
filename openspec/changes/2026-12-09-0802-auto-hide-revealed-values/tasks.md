@@ -7,7 +7,7 @@
 
 ## 2. Reveal countdown in the main window
 
-- [ ] 2.1 Add `Reveal(TimeSpan?)` and `StopAutoHide()` to `FieldViewModel` with a one-shot `DispatcherTimer`, where setting `IsRevealed = false` stops it; verify with new STA tests that a short timeout masks the value and updates `RevealIcon`, `null` never masks, a manual hide plus a second reveal restarts the full time, two fields mask independently, and `StopAutoHide` leaves the value as it is
+- [x] 2.1 Add `Reveal(TimeSpan?)` and `StopAutoHide()` to `FieldViewModel` with a one-shot `DispatcherTimer`, where setting `IsRevealed = false` stops it; verify with new STA tests that a short timeout masks the value and updates `RevealIcon`, `null` never masks, a manual hide plus a second reveal restarts the full time, two fields mask independently, and `StopAutoHide` leaves the value as it is
 - [ ] 2.2 Make `MainWindow.Reveal_Click` call `Reveal` with the time from settings (or `null` when off), and stop all countdowns in `ShowPreset` before replacing or clearing the fields; verify in the app that a revealed password hides after the set time, that switching preset still masks at once, and that the preset editor's reveal is unchanged
 - [ ] 2.3 Update the 👁 paragraph in the Copying section of `docs/user-guide/en.md` and `fil.md` to say revealed values hide again by themselves after the set time; verify the user guide tests pass and the author proofreads the Filipino text
 
