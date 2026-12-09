@@ -7,9 +7,9 @@
 
 ## 2. Recording rules
 
-- [ ] 2.1 Add `AuditEntry` / `AuditChange` with code-based kinds, actions and change types; verify JSON round-trip in a test
-- [ ] 2.2 Add `AuditDiff.ComparePresets` and `AuditDiff.Snapshot`; verify with tests every change type (name, color, notes, group, field added, removed, label, value, hidden, reordered), an unchanged save giving no changes, and that a secret value (hidden before, after, or both) never appears in any change, including a field made hidden and a hidden field made visible with a new value
-- [ ] 2.3 Add the setting-merge function (same setting within 10 s keeps first old and latest new, dropped when equal); verify with tests for merge, no merge after 10 s or for a different setting, and drop-when-equal
+- [x] 2.1 Add `AuditEntry` / `AuditChange` with code-based kinds, actions and change types; verify JSON round-trip in a test
+- [x] 2.2 Add `AuditDiff.ComparePresets` and `AuditDiff.Snapshot`; verify with tests every change type (name, color, notes, group, field added, removed, label, value, hidden, reordered), an unchanged save giving no changes, and that a secret value (hidden before, after, or both) never appears in any change, including a field made hidden and a hidden field made visible with a new value
+- [x] 2.3 Add the setting-merge function (same setting within 10 s keeps first old and latest new, dropped when equal); verify with tests for merge, no merge after 10 s or for a different setting, and drop-when-equal
 
 ## 3. Encrypted log file
 
