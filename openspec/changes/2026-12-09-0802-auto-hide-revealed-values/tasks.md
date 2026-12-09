@@ -20,8 +20,8 @@
 
 ## 4. Check
 
-- [ ] 4.1 Run `dotnet build -c Release -warnaserror` and `dotnet test -c Release`; verify both pass
-- [ ] 4.2 With the user's running copy stopped and `CLIPBOARDMANAGER_DATA_DIR` set to a temporary folder, check every scenario in both delta specs in Light and Dark at 100% and 150%; verify nothing is clipped, then restart the user's copy with `--tray`
+- [x] 4.1 Run `dotnet build -c Release -warnaserror` and `dotnet test -c Release`; verify both pass
+- [x] 4.2 With the user's running copy stopped and `CLIPBOARDMANAGER_DATA_DIR` set to a temporary folder, check every scenario in both delta specs in Light and Dark at 100% and 150%; verify nothing is clipped, then restart the user's copy with `--tray`
 
 ## Workflow follow-up
 

@@ -163,6 +163,9 @@ Gaya ng kahit anong kino-copy mo, nananatili sa clipboard ang value hanggang mag
 ## Settings
 
 Buksan ang Settings gamit ang **⚙ Settings** na button sa main window. Agad na nase-save at nagagamit ang bawat pagbabago.
+Nakahati sa tatlong seksyon ang mga option. Kung hindi kasya ang window sa screen mo, i-scroll ito.
+
+**Itsura**
 
 - **Tema:** Light, Dark, o Auto para sundin ang setting ng Windows. Ang ☀ / 🌙 na button sa main window ay lumilipat sa
   pagitan ng Light at Dark sa isang click.
@@ -170,8 +173,18 @@ Buksan ang Settings gamit ang **⚙ Settings** na button sa main window. Agad na
   bukas na window. Ang Yes at No na button ng mga mensaheng nagtatanong ay gawa ng Windows, kaya nananatili ang mga ito
   sa wika ng Windows.
 - **Laki ng text at display:** 90% hanggang 150%. Sa main window, gumagana rin ang `Ctrl+Plus`, `Ctrl+Minus` at `Ctrl+0`.
+
+**Window**
+
 - **Laging nasa ibabaw ng ibang window:** para nakikita pa rin ang app habang nagla-login ka sa ibang lugar.
 - **Buksan pag-start ng Windows:** tumatakbo nang nakatago sa tray ang app pagka-sign in mo.
+
+**Privacy at seguridad**
+
+- **Kusang itago ulit ang mga ipinakitang value:** naka-on ito sa simula. Ang nakatagong value na ipinakita mo gamit ang
+  **👁** sa main window ay tatakpan ulit ng tuldok pagkalipas ng bilang ng segundong itinakda mo (5 hanggang 300, 30 sa
+  simula). I-type ang bilang at pindutin ang `Enter` o mag-click sa ibang lugar. Magagamit ang bagong oras sa susunod na
+  pag-reveal. I-off ito para manatiling nakikita ang value hanggang i-click mo ang **🙈** o pumili ka ng ibang preset.
 - **Palitan ang Master PIN:** i-type ang kasalukuyang PIN nang isang beses at ang bagong PIN nang dalawang beses.
 
 Nasa tray menu rin ang Tema, Laki ng display, Wika at Buksan pag-start ng Windows.
