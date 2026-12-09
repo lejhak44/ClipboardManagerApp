@@ -14,7 +14,7 @@
 ## 3. Encrypted log file
 
 - [x] 3.1 Add the `SealedFile` helper and `AuditService` (`Open`, `Record`, queue while locked, `Close`, retention, damaged-file set-aside) storing `audit.dat` next to the vault; verify with tests a round-trip, no readable names or values in the file bytes, wrong key and damaged data set aside with a fresh log, queued entries written on `Open`, retention removing old entries, and `Record` returning false when the write fails
-- [ ] 3.2 Add `AppSettings.AuditRetentionDays` (clamped 30–3650, default 365); verify with `SettingsServiceTests` defaults, round-trip and clamping
+- [x] 3.2 Add `AppSettings.AuditRetentionDays` (clamped 30–3650, default 365); verify with `SettingsServiceTests` defaults, round-trip and clamping
 
 ## 4. Hooks
 
