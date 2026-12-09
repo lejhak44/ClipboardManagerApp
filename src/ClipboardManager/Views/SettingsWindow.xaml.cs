@@ -1,6 +1,4 @@
-using System.Globalization;
 using System.Windows;
-using System.Windows.Input;
 using ClipboardManager.Models;
 using ClipboardManager.Services;
 
@@ -13,6 +11,8 @@ public partial class SettingsWindow : Window, IHelpContext
     public HelpTopic HelpTopic => HelpTopic.Settings;
 
     private readonly VaultService _vault;
+    private readonly NumberBox _autoHideSeconds;
+    private readonly NumberBox _auditRetention;
     private bool _loading = true;
 
     public SettingsWindow(VaultService vault)
@@ -33,8 +33,10 @@ public partial class SettingsWindow : Window, IHelpContext
         StartupCheck.IsChecked = StartupService.IsEnabled;
         AutoHideCheck.IsChecked = s.RevealAutoHide;
         AutoHideSecondsBox.IsEnabled = s.RevealAutoHide;
-        ShowSavedAutoHideSeconds();
-        DataObject.AddPastingHandler(AutoHideSecondsBox, AutoHideSeconds_Pasting);
+        _autoHideSeconds = new NumberBox(AutoHideSecondsBox,
+            () => App.Settings.Current.RevealAutoHideSeconds, App.Instance.SetRevealAutoHideSeconds);
+        _auditRetention = new NumberBox(AuditRetentionBox,
+            () => App.Settings.Current.AuditRetentionDays, App.Instance.SetAuditRetentionDays);
         BuildLanguageChoices();
         BuildSizeChoices();
         _loading = false;
@@ -192,53 +194,15 @@ public partial class SettingsWindow : Window, IHelpContext
         if (!_loading) App.Instance.SetRevealAutoHide(on);
     }
 
-    private void ShowSavedAutoHideSeconds() =>
-        AutoHideSecondsBox.Text = App.Settings.Current.RevealAutoHideSeconds.ToString(CultureInfo.InvariantCulture);
-
-    /// <summary>
-    /// Saves what is in the seconds box. A number is clamped to the allowed range and written back;
-    /// an empty box restores the saved value. Safe to call more than once.
-    /// </summary>
-    private void CommitAutoHideSeconds()
+    // Esc, the Close button and the title bar all end here, even while a number box still has focus.
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
-        if (int.TryParse(AutoHideSecondsBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int seconds)
-            && seconds != App.Settings.Current.RevealAutoHideSeconds)
-        {
-            App.Instance.SetRevealAutoHideSeconds(seconds);
-        }
-        ShowSavedAutoHideSeconds();
+        _autoHideSeconds.Commit();
+        _auditRetention.Commit();
     }
 
-    // Digits only. Space doesn't raise TextInput in a TextBox, so it is blocked in PreviewKeyDown.
-    private void AutoHideSeconds_PreviewTextInput(object sender, TextCompositionEventArgs e) =>
-        e.Handled = !e.Text.All(char.IsAsciiDigit);
-
-    private void AutoHideSeconds_Pasting(object sender, DataObjectPastingEventArgs e)
-    {
-        if (e.DataObject.GetData(DataFormats.UnicodeText) is not string text || text.Length == 0 || !text.All(char.IsAsciiDigit))
-            e.CancelCommand();
-    }
-
-    private void AutoHideSeconds_PreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        switch (e.Key)
-        {
-            case Key.Space:
-                e.Handled = true;
-                break;
-            case Key.Enter:
-                // Commit here and stop the dialog's default Close button from also reacting to Enter.
-                CommitAutoHideSeconds();
-                AutoHideSecondsBox.SelectAll();
-                e.Handled = true;
-                break;
-        }
-    }
-
-    private void AutoHideSeconds_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => CommitAutoHideSeconds();
-
-    // Esc, the Close button and the title bar all end here, even while the box still has focus.
-    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e) => CommitAutoHideSeconds();
+    // The log window is not owned by Settings, so it stays open after Settings closes.
+    private void AuditLog_Click(object sender, RoutedEventArgs e) => App.Instance.ShowAuditLog();
 
     private void ChangePin_Click(object sender, RoutedEventArgs e)
     {

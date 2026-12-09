@@ -156,6 +156,10 @@
     <sys:String x:Key="Settings.AutoHide.After">Itago pagkalipas ng</sys:String>
     <sys:String x:Key="Settings.AutoHide.Seconds">segundo</sys:String>
     <sys:String x:Key="Settings.AutoHide.Hint">Mula 5 hanggang 300 segundo. Ang value na ipinakita gamit ang 👁 sa main window ay tatakpan ulit ng tuldok pagkalipas ng oras na ito. Magagamit simula sa susunod na pag-reveal.</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Keep">Itago ang mga entry ng audit log nang</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Days">araw</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Hint">Mula 30 hanggang 3650 araw. Buburahin ang mas lumang entry. Kapag pinaikli ang oras, buburahin agad ang mga ito.</sys:String>
+    <sys:String x:Key="Settings.AuditLog">📜 Audit log</sys:String>
     <sys:String x:Key="Settings.ChangePin">🔑 Palitan ang Master PIN</sys:String>
     <sys:String x:Key="Theme.Light">☀ Light</sys:String>
     <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>

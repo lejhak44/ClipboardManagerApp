@@ -75,23 +75,36 @@
 
                 <CheckBox x:Name="AutoHideCheck" Content="{DynamicResource Settings.AutoHide}"
                           Checked="AutoHide_Changed" Unchecked="AutoHide_Changed"/>
-                <!-- "Hide after [30] seconds": digits only, committed on Enter, focus loss and close (see code). -->
+                <!-- "Hide after [30] seconds": a NumberBox (see code) - digits only, saved on Enter, focus loss and close. -->
                 <StackPanel Orientation="Horizontal" Margin="26,8,0,0">
                     <TextBlock x:Name="AutoHideAfterLabel" Text="{DynamicResource Settings.AutoHide.After}"
                                VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBox x:Name="AutoHideSecondsBox" Width="64" MaxLength="3" HorizontalContentAlignment="Center"
                              InputScope="Number"
-                             AutomationProperties.LabeledBy="{Binding ElementName=AutoHideAfterLabel}"
-                             PreviewTextInput="AutoHideSeconds_PreviewTextInput"
-                             PreviewKeyDown="AutoHideSeconds_PreviewKeyDown"
-                             LostKeyboardFocus="AutoHideSeconds_LostKeyboardFocus"/>
+                             AutomationProperties.LabeledBy="{Binding ElementName=AutoHideAfterLabel}"/>
                     <TextBlock Text="{DynamicResource Settings.AutoHide.Seconds}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                 </StackPanel>
                 <TextBlock Text="{DynamicResource Settings.AutoHide.Hint}"
                            FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="26,6,0,0" TextWrapping="Wrap"/>
 
-                <Button Content="{DynamicResource Settings.ChangePin}" Style="{StaticResource SecondaryButton}"
-                        HorizontalAlignment="Left" Margin="0,18,0,0" Click="ChangePin_Click"/>
+                <!-- "Keep audit log entries for [365] days": a NumberBox like the one above. -->
+                <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                    <TextBlock x:Name="AuditRetentionLabel" Text="{DynamicResource Settings.AuditRetention.Keep}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="AuditRetentionBox" Width="72" MaxLength="4" HorizontalContentAlignment="Center"
+                             InputScope="Number"
+                             AutomationProperties.LabeledBy="{Binding ElementName=AuditRetentionLabel}"/>
+                    <TextBlock Text="{DynamicResource Settings.AuditRetention.Days}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{DynamicResource Settings.AuditRetention.Hint}"
+                           FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+
+                <WrapPanel Margin="0,18,0,0">
+                    <Button Content="{DynamicResource Settings.AuditLog}" Style="{StaticResource SecondaryButton}"
+                            Margin="0,0,10,0" Click="AuditLog_Click"/>
+                    <Button Content="{DynamicResource Settings.ChangePin}" Style="{StaticResource SecondaryButton}"
+                            Click="ChangePin_Click"/>
+                </WrapPanel>
 
                 <Button Content="{DynamicResource Common.Close}" Style="{StaticResource PrimaryButton}" IsCancel="True" IsDefault="True"
                         HorizontalAlignment="Right" Padding="22,9" Margin="0,24,0,0" Click="Close_Click"/>

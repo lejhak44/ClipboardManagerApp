@@ -157,6 +157,10 @@
     <sys:String x:Key="Settings.AutoHide.After">Hide after</sys:String>
     <sys:String x:Key="Settings.AutoHide.Seconds">seconds</sys:String>
     <sys:String x:Key="Settings.AutoHide.Hint">From 5 to 300 seconds. A value shown with 👁 in the main window is covered with dots again after this time. Applies from the next reveal.</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Keep">Keep audit log entries for</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Days">days</sys:String>
+    <sys:String x:Key="Settings.AuditRetention.Hint">From 30 to 3650 days. Older entries are removed. A shorter time removes them right away.</sys:String>
+    <sys:String x:Key="Settings.AuditLog">📜 Audit log</sys:String>
     <sys:String x:Key="Settings.ChangePin">🔑 Change master PIN</sys:String>
     <sys:String x:Key="Theme.Light">☀ Light</sys:String>
     <sys:String x:Key="Theme.Dark">🌙 Dark</sys:String>
