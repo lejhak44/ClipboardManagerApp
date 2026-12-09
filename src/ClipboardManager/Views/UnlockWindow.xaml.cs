@@ -171,6 +171,7 @@ public partial class UnlockWindow : Window, IHelpContext
         try
         {
             _vault.Reset();
+            App.Audit.Delete(); // its key was inside the vault, so no PIN can open it any more
         }
         catch (Exception ex)
         {

@@ -36,7 +36,7 @@
     <sys:String x:Key="Unlock.Error.LockedOut">Masyadong maraming maling subok. Maghintay ng {0} segundo.</sys:String>
     <sys:String x:Key="Unlock.Error.ResetFailed">Hindi ma-reset ang vault: {0}</sys:String>
     <sys:String x:Key="Unlock.Reset.Title">I-reset ang vault</sys:String>
-    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Kapag ni-reset ang vault, MABUBURA ang LAHAT ng naka-save mong preset at password.&#10;&#10;Hindi na ito maibabalik. Sigurado ka ba?</sys:String>
+    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Kapag ni-reset ang vault, MABUBURA ang LAHAT ng naka-save mong preset at password, pati ang audit log nila.&#10;&#10;Hindi na ito maibabalik. Sigurado ka ba?</sys:String>
     <sys:String x:Key="Error.Vault.WrongAccount">Hindi mabuksan ang vault. Ginawa ba ito sa ibang Windows account o PC?</sys:String>
     <sys:String x:Key="Error.Vault.Damaged">Sira o hindi kilala ang vault file.</sys:String>
     <sys:String x:Key="Sample.WorkAccount">Account sa trabaho</sys:String>
@@ -85,6 +85,7 @@
     <sys:String x:Key="Toast.FieldEmpty">Walang laman ang "{0}". Pindutin ang I-edit para lagyan.</sys:String>
     <sys:String x:Key="Toast.Copied">✔ Na-copy ang {0} ng {1}!</sys:String>
     <sys:String x:Key="Toast.CopyFailed">Hindi ma-copy: {0}</sys:String>
+    <sys:String x:Key="Toast.AuditFailed">Na-save, pero hindi na-update ang audit log.</sys:String>
     <sys:String x:Key="Toast.PinChanged">✔ Napalitan na ang Master PIN</sys:String>
     <sys:String x:Key="Toast.DarkMode">🌙 Dark mode</sys:String>
     <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
@@ -177,6 +178,8 @@
     <sys:String x:Key="Tray.Hint.Title">Nandito pa rin ako 👋</sys:String>
     <sys:String x:Key="Tray.Hint.Text">Tumatakbo pa rin ang Clipboard Manager sa system tray. I-click ang icon para buksan ulit.</sys:String>
     <sys:String x:Key="Error.Startup">Hindi mabago ang startup setting: {0}</sys:String>
+    <sys:String x:Key="Audit.Damaged.Title">Audit log</sys:String>
+    <sys:String x:Key="Audit.Damaged.Message" xml:space="preserve">Hindi mabuksan ang audit log, kaya nagsimula ng bago. Walang nagalaw sa mga preset mo.&#10;&#10;Itinabi ang lumang file sa data folder bilang {0}.</sys:String>
 
     <!-- Help -->
     <sys:String x:Key="Help.Title">Tulong sa Clipboard Manager</sys:String>

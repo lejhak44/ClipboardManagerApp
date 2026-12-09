@@ -1,4 +1,5 @@
 using System.Windows;
+using ClipboardManager.Models;
 using ClipboardManager.Services;
 
 namespace ClipboardManager.Views;
@@ -54,6 +55,8 @@ public partial class ChangePinWindow : Window, IHelpContext
                 return;
             }
             await Task.Run(() => _vault.ChangePin(next));
+            // No PIN in the entry. The log needs no re-encryption: its key moved into the re-encrypted vault.
+            App.Instance.RecordAudit(new AuditEntry { Kind = AuditKind.Security, Action = AuditAction.PinChanged });
             DialogResult = true;
         }
         catch (Exception ex)

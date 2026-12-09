@@ -37,7 +37,7 @@
     <sys:String x:Key="Unlock.Error.LockedOut">Too many wrong tries. Wait {0} seconds.</sys:String>
     <sys:String x:Key="Unlock.Error.ResetFailed">Couldn't reset the vault: {0}</sys:String>
     <sys:String x:Key="Unlock.Reset.Title">Reset the vault</sys:String>
-    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Resetting the vault DELETES ALL your saved presets and passwords.&#10;&#10;This can't be undone. Are you sure?</sys:String>
+    <sys:String x:Key="Unlock.Reset.Message" xml:space="preserve">Resetting the vault DELETES ALL your saved presets and passwords, and their audit log.&#10;&#10;This can't be undone. Are you sure?</sys:String>
     <sys:String x:Key="Error.Vault.WrongAccount">Can't open the vault. Was it created under another Windows account or on another PC?</sys:String>
     <sys:String x:Key="Error.Vault.Damaged">The vault file is damaged or not recognized.</sys:String>
     <sys:String x:Key="Sample.WorkAccount">Work account</sys:String>
@@ -86,6 +86,7 @@
     <sys:String x:Key="Toast.FieldEmpty">"{0}" is empty. Press Edit to fill it in.</sys:String>
     <sys:String x:Key="Toast.Copied">✔ Copied {0} of {1}!</sys:String>
     <sys:String x:Key="Toast.CopyFailed">Couldn't copy: {0}</sys:String>
+    <sys:String x:Key="Toast.AuditFailed">Saved, but the audit log could not be updated.</sys:String>
     <sys:String x:Key="Toast.PinChanged">✔ Master PIN changed</sys:String>
     <sys:String x:Key="Toast.DarkMode">🌙 Dark mode</sys:String>
     <sys:String x:Key="Toast.LightMode">☀ Light mode</sys:String>
@@ -178,6 +179,8 @@
     <sys:String x:Key="Tray.Hint.Title">I'm still here 👋</sys:String>
     <sys:String x:Key="Tray.Hint.Text">Clipboard Manager keeps running in the system tray. Click the icon to open it again.</sys:String>
     <sys:String x:Key="Error.Startup">Couldn't change the startup setting: {0}</sys:String>
+    <sys:String x:Key="Audit.Damaged.Title">Audit log</sys:String>
+    <sys:String x:Key="Audit.Damaged.Message" xml:space="preserve">The audit log could not be opened, so a new one was started. Your presets are not affected.&#10;&#10;The old file was kept in the data folder as {0}.</sys:String>
 
     <!-- Help -->
     <sys:String x:Key="Help.Title">Clipboard Manager Help</sys:String>

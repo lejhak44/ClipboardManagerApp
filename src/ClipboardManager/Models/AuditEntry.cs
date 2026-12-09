@@ -28,6 +28,22 @@ public enum AuditChangeType
     Setting,
 }
 
+/// <summary>The preferences the audit log records, as stored in <see cref="AuditEntry.TargetName"/> and the change's subject.</summary>
+public static class AuditSettingKey
+{
+    public const string Theme = "Theme";
+    public const string Language = "Language";
+    public const string UiScale = "UiScale";
+    public const string AlwaysOnTop = "AlwaysOnTop";
+    public const string StartWithWindows = "StartWithWindows";
+    public const string RevealAutoHide = "RevealAutoHide";
+    public const string RevealAutoHideSeconds = "RevealAutoHideSeconds";
+    public const string AuditRetentionDays = "AuditRetentionDays";
+
+    /// <summary>How the "Automatic" language (no language chosen) is stored.</summary>
+    public const string AutomaticLanguage = "auto";
+}
+
 /// <summary>
 /// One line of an entry's details. <see cref="Subject"/> is a field label or setting key. <see cref="Old"/> and
 /// <see cref="New"/> are null when there is no value to show, which is always the case for a hidden field.
