@@ -109,6 +109,7 @@ These work in the main window:
 | Keys | What it does |
 | --- | --- |
 | `Ctrl+1` … `Ctrl+9` | Copy field 1 to 9 of the selected preset (top row or numeric keypad) |
+| `Ctrl+Shift+C` | Copy all of the selected preset (hidden fields are left out) |
 | `Ctrl+F` | Search presets |
 | `Esc` | Clear the search, or hide the window to the tray |
 | `Ctrl+N` | New preset |
@@ -117,6 +118,19 @@ These work in the main window:
 | `Ctrl+Minus` | Make text and controls smaller |
 | `Ctrl+0` | Back to the normal size |
 | `F1` | Open this guide, on the topic that fits the window you are in (works in every window) |
+
+### Copy all
+
+**📋 Copy all** (or `Ctrl+Shift+C`) copies the whole selected preset as text: its name on the first line, then the
+label of each field with its value on the next line, and a blank line in between. It pastes cleanly into a chat, an
+email or a text file.
+
+The **📋** button under the groups copies every preset of the selected group, or of **All presets**, in the order of the
+list, with a line of four dashes (----) between presets. The search box doesn't limit what it copies.
+
+Hidden fields and fields without a value are **never** included, so a password never ends up in the text, and the text
+can go to Windows clipboard history like anything else you copy. A preset with only hidden fields is skipped. The
+message at the bottom tells you when hidden fields were left out.
 
 <!-- topic: security -->
 ## Security and privacy

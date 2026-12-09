@@ -115,6 +115,7 @@ Gumagana ang mga ito sa main window:
 | Pindutin | Ginagawa nito |
 | --- | --- |
 | `Ctrl+1` … `Ctrl+9` | I-copy ang field 1 hanggang 9 ng napiling preset (numero sa itaas o numeric keypad) |
+| `Ctrl+Shift+C` | I-copy lahat ng napiling preset (hindi kasama ang mga nakatagong field) |
 | `Ctrl+F` | Maghanap ng preset |
 | `Esc` | I-clear ang paghahanap, o itago ang window sa tray |
 | `Ctrl+N` | Bagong preset |
@@ -123,6 +124,20 @@ Gumagana ang mga ito sa main window:
 | `Ctrl+Minus` | Paliitin ang text at mga control |
 | `Ctrl+0` | Ibalik sa normal na laki |
 | `F1` | Buksan ang gabay na ito, sa paksang bagay sa window na kinaroroonan mo (gumagana sa lahat ng window) |
+
+### I-copy lahat
+
+Kino-copy ng **📋 I-copy lahat** (o `Ctrl+Shift+C`) ang buong napiling preset bilang text: ang pangalan nito sa unang
+linya, tapos ang label ng bawat field at ang value nito sa kasunod na linya, na may blangkong linya sa pagitan. Malinis
+itong mai-paste sa chat, email o text file.
+
+Kino-copy ng **📋** na button sa ilalim ng mga grupo ang bawat preset ng napiling grupo, o ng **Lahat ng preset**, ayon
+sa pagkakasunod sa listahan, na may linya ng apat na gitling (----) sa pagitan ng mga preset. Hindi ito nalilimitahan ng
+search box.
+
+**Hindi kailanman** kasama ang mga nakatagong field at ang mga field na walang laman, kaya hindi mapupunta sa text ang
+password, at puwede itong mapunta sa clipboard history ng Windows gaya ng iba mong kino-copy. Nilalaktawan ang preset na
+puro nakatagong field ang laman. Sasabihin ng mensahe sa ibaba kapag may nakatagong field na hindi isinama.
 
 <!-- topic: security -->
 ## Seguridad at privacy

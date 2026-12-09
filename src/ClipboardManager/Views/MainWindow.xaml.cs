@@ -423,6 +423,12 @@ public partial class MainWindow : Window, IHelpContext
             e.Handled = true;
             return;
         }
+        if (e.Key == Key.C && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+        {
+            CopyAllOfSelectedPreset(); // does nothing without a selected preset
+            e.Handled = true;
+            return;
+        }
         if (Keyboard.Modifiers != ModifierKeys.Control) return;
 
         switch (e.Key)

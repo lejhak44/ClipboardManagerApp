@@ -17,6 +17,7 @@ The first public release.
 - Resizable side menu and preset list. Their widths and the position of every window are remembered, and so are the
   size and maximized state of the main window, Help and the preset editor.
 - One-click copy for every field, and Ctrl+1 … Ctrl+9 for the first nine fields of the selected preset.
+- Copy all: the selected preset (Ctrl+Shift+C) or every preset of a group as plain text, with hidden fields left out.
 - Encrypted vault protected by a master PIN: AES-256-GCM, a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), wrapped with Windows DPAPI.
 - Secret values are masked until revealed, and their copies are kept out of Windows clipboard history and cloud clipboard.
 - Brief lock of the PIN screen after 5 wrong PINs, PIN change, and a reset for a forgotten PIN.

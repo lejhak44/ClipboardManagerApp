@@ -97,6 +97,7 @@ public sealed partial class UserGuideTests
             ["F"] = "Ctrl+F",
             ["N"] = "Ctrl+N",
             ["E"] = "Ctrl+E",
+            ["C"] = "Ctrl+Shift+C",
             ["OemPlus"] = "Ctrl+Plus", ["Add"] = "Ctrl+Plus",
             ["OemMinus"] = "Ctrl+Minus", ["Subtract"] = "Ctrl+Minus",
             ["D0"] = "Ctrl+0", ["NumPad0"] = "Ctrl+0",
