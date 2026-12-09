@@ -13,6 +13,13 @@ The selected preset SHALL have a Copy all button that puts the preset as text on
 - **WHEN** a copied field's value contains line breaks
 - **THEN** the value is copied unchanged under its label
 
+### Requirement: Copy all button in a narrow header
+When the preset header is too narrow to show the Copy all label and still leave the preset name enough room, the button SHALL show only its icon and keep its tooltip and screen reader name. It SHALL show its label again once there is room.
+
+#### Scenario: Narrow preset header
+- **WHEN** the window or the detail column is made so narrow that the Copy all label would leave the preset name too little room
+- **THEN** the Copy all button shows only 📋, its tooltip and screen reader name still say Copy all, and the label comes back when the header is widened again
+
 ### Requirement: Copy all of a group
 The groups side menu SHALL have a Copy all button that copies every preset in the selected group, or every preset when "All presets" is selected, in the order the preset list shows them. Each preset SHALL use the same text as Copy all of a preset, with a line holding only `----` and a blank line before and after it between presets. The search box SHALL NOT limit which presets are copied.
 
