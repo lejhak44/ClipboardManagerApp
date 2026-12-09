@@ -2,7 +2,7 @@
 
 ## 1. Formatter
 
-- [ ] 1.1 Add `CopyAllFormatter` with `FormatPreset` and `FormatPresets` returning `CopyAllResult` (text or null, preset count, secrets-skipped flag); verify with new tests the exact text for one and several fields, `\r\n` line breaks with no trailing break, the `----` divider between presets, multi-line values kept as is, secret and empty fields left out, a secret-only preset left out of a group with no stray divider, null text when nothing is left, and the skipped flag set only when a filled secret field was dropped
+- [x] 1.1 Add `CopyAllFormatter` with `FormatPreset` and `FormatPresets` returning `CopyAllResult` (text or null, preset count, secrets-skipped flag); verify with new tests the exact text for one and several fields, `\r\n` line breaks with no trailing break, the `----` divider between presets, multi-line values kept as is, secret and empty fields left out, a secret-only preset left out of a group with no stray divider, null text when nothing is left, and the skipped flag set only when a filled secret field was dropped
 
 ## 2. Main window
 
