@@ -196,4 +196,63 @@
     <sys:String x:Key="Help.Error.OpenFolder">Hindi mabuksan ang folder: {0}</sys:String>
     <sys:String x:Key="Help.Error.OpenLink">Hindi mabuksan ang link: {0}</sys:String>
 
+    <!-- Audit log: the viewer, and the text built from stored codes (Services/AuditText.cs) -->
+    <sys:String x:Key="Audit.Title">Audit log</sys:String>
+    <sys:String x:Key="Audit.Header">📜 Audit log</sys:String>
+    <sys:String x:Key="Audit.Hint">Pantingin lang. Kusang binubura ang mga entry na mas luma sa {0} araw; mababago ito sa Settings.</sys:String>
+    <sys:String x:Key="Audit.Search.Placeholder">Maghanap sa mga pangalan at detalye...</sys:String>
+    <sys:String x:Key="Audit.Filter.All">Lahat</sys:String>
+    <sys:String x:Key="Audit.Filter.Preset">Preset</sys:String>
+    <sys:String x:Key="Audit.Filter.Group">Grupo</sys:String>
+    <sys:String x:Key="Audit.Filter.Setting">Settings</sys:String>
+    <sys:String x:Key="Audit.Filter.Security">Seguridad</sys:String>
+    <sys:String x:Key="Audit.Nothing">Walang maipakita.</sys:String>
+    <sys:String x:Key="Audit.Details.Pick">Pumili ng entry para makita kung ano ang nagbago.</sys:String>
+    <sys:String x:Key="Audit.Details.NoChanges">Wala nang ibang detalye.</sys:String>
+    <sys:String x:Key="Audit.ItemFilter">Kasaysayan ng: {0}</sys:String>
+    <sys:String x:Key="Audit.ItemFilter.Clear">✕ Ipakita lahat</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Created">Ginawa ang preset</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Edited">Binago ang preset</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Deleted">Binura ang preset</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Created">Ginawa ang grupo</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Renamed">Pinalitan ang pangalan ng grupo</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Deleted">Binura ang grupo</sys:String>
+    <sys:String x:Key="Audit.Action.Setting.Changed">Binago ang setting</sys:String>
+    <sys:String x:Key="Audit.Action.Security.VaultCreated">Ginawa ang vault</sys:String>
+    <sys:String x:Key="Audit.Action.Security.PinChanged">Pinalitan ang Master PIN</sys:String>
+    <sys:String x:Key="Audit.Setting.Theme">Tema</sys:String>
+    <sys:String x:Key="Audit.Setting.Language">Wika</sys:String>
+    <sys:String x:Key="Audit.Setting.UiScale">Laki ng display</sys:String>
+    <sys:String x:Key="Audit.Setting.AlwaysOnTop">Laging nasa ibabaw</sys:String>
+    <sys:String x:Key="Audit.Setting.StartWithWindows">Buksan pag-start ng Windows</sys:String>
+    <sys:String x:Key="Audit.Setting.RevealAutoHide">Kusang itago ulit ang ipinakitang value</sys:String>
+    <sys:String x:Key="Audit.Setting.RevealAutoHideSeconds">Oras bago kusang itago</sys:String>
+    <sys:String x:Key="Audit.Setting.AuditRetentionDays">Tagal ng pagtago ng audit log</sys:String>
+    <sys:String x:Key="Audit.Change.Name">Pangalan: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Color">Kulay: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Notes">Notes: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Notes.Value">Notes: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.Group">Grupo: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Group.Value">Grupo: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldAdded">Nagdagdag ng field: {0} = {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldAdded.Hidden">Nagdagdag ng field: {0} (nakatago)</sys:String>
+    <sys:String x:Key="Audit.Change.FieldRemoved">Inalis ang field: {0} = {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldRemoved.Hidden">Inalis ang field: {0} (nakatago)</sys:String>
+    <sys:String x:Key="Audit.Change.FieldLabel">Pinalitan ang pangalan ng field: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldHidden.On">{0}: nakatago na</sys:String>
+    <sys:String x:Key="Audit.Change.FieldHidden.Off">{0}: hindi na nakatago</sys:String>
+    <sys:String x:Key="Audit.Change.FieldValue">{0}: {1} → {2}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldValue.Hidden">{0}: nabago ang value</sys:String>
+    <sys:String x:Key="Audit.Change.FieldsReordered">Inayos ulit ang pagkakasunod ng mga field</sys:String>
+    <sys:String x:Key="Audit.Change.Field">{0}: {1}</sys:String>
+    <sys:String x:Key="Audit.Change.HiddenField">{0}: (nakatago)</sys:String>
+    <sys:String x:Key="Audit.Change.PresetUngrouped">Naiwang walang grupo: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.Setting">{0}: {1} → {2}</sys:String>
+    <sys:String x:Key="Audit.NoGroup">(walang grupo)</sys:String>
+    <sys:String x:Key="Audit.EmptyValue">(walang laman)</sys:String>
+    <sys:String x:Key="Audit.On">Naka-on</sys:String>
+    <sys:String x:Key="Audit.Off">Naka-off</sys:String>
+    <sys:String x:Key="Audit.Seconds">{0} segundo</sys:String>
+    <sys:String x:Key="Audit.Days">{0} araw</sys:String>
+
 </ResourceDictionary>

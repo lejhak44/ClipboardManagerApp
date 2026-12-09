@@ -151,3 +151,10 @@ public sealed class EditableField : ObservableObject
     /// <summary>True when the value should be shown as plain text instead of a password box.</summary>
     public bool ShowPlain => !IsSecret || IsRevealed;
 }
+
+/// <summary>A row of the audit log list, with its text built for the current language.</summary>
+public sealed record AuditRow(AuditEntry Entry, string When, string Icon, string Heading, string Summary)
+{
+    // What screen readers announce. An entry without details (a group created) ends at its heading.
+    public override string ToString() => Summary.Length == 0 ? $"{When}, {Heading}" : $"{When}, {Heading}. {Summary}";
+}

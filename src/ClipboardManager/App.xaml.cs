@@ -344,6 +344,37 @@ public partial class App : Application
 
     // ---------- Audit log ----------
 
+    private AuditLogWindow? _auditLog;
+
+    /// <summary>
+    /// Opens the single Audit log window, or brings it to the front: the whole log, or with <paramref name="itemId"/>
+    /// only the history of that preset or group. Needs the vault to be unlocked. Like Help it has no owner, so it can
+    /// stay open beside the main window.
+    /// </summary>
+    public void ShowAuditLog(Guid? itemId = null, string? itemName = null)
+    {
+        if (IsExiting || !Audit.IsOpen) return;
+
+        // Opened from Settings (a modal dialog), a window that was already open is disabled: replace it (see ShowHelp).
+        if (_auditLog is not null && !IsWindowEnabled(new WindowInteropHelper(_auditLog).Handle))
+        {
+            var disabled = _auditLog;
+            _auditLog = null;
+            disabled.Close();
+        }
+        if (_auditLog is null)
+        {
+            var log = new AuditLogWindow(Audit);
+            log.Closed += (_, _) => { if (ReferenceEquals(_auditLog, log)) _auditLog = null; };
+            _auditLog = log;
+        }
+        _auditLog.Topmost = Settings.Current.AlwaysOnTop;
+        _auditLog.ShowItem(itemId, itemName);
+        if (!_auditLog.IsVisible) _auditLog.Show();
+        if (_auditLog.WindowState == WindowState.Minimized) _auditLog.WindowState = WindowState.Normal;
+        _auditLog.Activate();
+    }
+
     /// <summary>
     /// Records an audit entry. The change itself is already saved; if the log can't be written the user is only
     /// told, in the main window's toast (which replaces a success toast shown just before).
@@ -417,6 +448,7 @@ public partial class App : Application
         Settings.Save();
         if (_main is not null) _main.Topmost = onTop;
         if (_help is not null) _help.Topmost = onTop;
+        if (_auditLog is not null) _auditLog.Topmost = onTop;
         RecordSetting(AuditSettingKey.AlwaysOnTop, Invariant(old), Invariant(onTop));
     }
 

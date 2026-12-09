@@ -197,4 +197,63 @@
     <sys:String x:Key="Help.Error.OpenFolder">Couldn't open the folder: {0}</sys:String>
     <sys:String x:Key="Help.Error.OpenLink">Couldn't open the link: {0}</sys:String>
 
+    <!-- Audit log: the viewer, and the text built from stored codes (Services/AuditText.cs) -->
+    <sys:String x:Key="Audit.Title">Audit log</sys:String>
+    <sys:String x:Key="Audit.Header">📜 Audit log</sys:String>
+    <sys:String x:Key="Audit.Hint">View only. Entries older than {0} days are removed automatically; you can change this in Settings.</sys:String>
+    <sys:String x:Key="Audit.Search.Placeholder">Search names and details...</sys:String>
+    <sys:String x:Key="Audit.Filter.All">All</sys:String>
+    <sys:String x:Key="Audit.Filter.Preset">Presets</sys:String>
+    <sys:String x:Key="Audit.Filter.Group">Groups</sys:String>
+    <sys:String x:Key="Audit.Filter.Setting">Settings</sys:String>
+    <sys:String x:Key="Audit.Filter.Security">Security</sys:String>
+    <sys:String x:Key="Audit.Nothing">Nothing to show.</sys:String>
+    <sys:String x:Key="Audit.Details.Pick">Select an entry to see what changed.</sys:String>
+    <sys:String x:Key="Audit.Details.NoChanges">No other details.</sys:String>
+    <sys:String x:Key="Audit.ItemFilter">History of: {0}</sys:String>
+    <sys:String x:Key="Audit.ItemFilter.Clear">✕ Show all</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Created">Preset created</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Edited">Preset edited</sys:String>
+    <sys:String x:Key="Audit.Action.Preset.Deleted">Preset deleted</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Created">Group created</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Renamed">Group renamed</sys:String>
+    <sys:String x:Key="Audit.Action.Group.Deleted">Group deleted</sys:String>
+    <sys:String x:Key="Audit.Action.Setting.Changed">Setting changed</sys:String>
+    <sys:String x:Key="Audit.Action.Security.VaultCreated">Vault created</sys:String>
+    <sys:String x:Key="Audit.Action.Security.PinChanged">Master PIN changed</sys:String>
+    <sys:String x:Key="Audit.Setting.Theme">Theme</sys:String>
+    <sys:String x:Key="Audit.Setting.Language">Language</sys:String>
+    <sys:String x:Key="Audit.Setting.UiScale">Display size</sys:String>
+    <sys:String x:Key="Audit.Setting.AlwaysOnTop">Always on top</sys:String>
+    <sys:String x:Key="Audit.Setting.StartWithWindows">Start with Windows</sys:String>
+    <sys:String x:Key="Audit.Setting.RevealAutoHide">Hide revealed values again</sys:String>
+    <sys:String x:Key="Audit.Setting.RevealAutoHideSeconds">Auto-hide time</sys:String>
+    <sys:String x:Key="Audit.Setting.AuditRetentionDays">Audit log retention</sys:String>
+    <sys:String x:Key="Audit.Change.Name">Name: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Color">Color: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Notes">Notes: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Notes.Value">Notes: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.Group">Group: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.Group.Value">Group: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldAdded">Field added: {0} = {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldAdded.Hidden">Field added: {0} (hidden)</sys:String>
+    <sys:String x:Key="Audit.Change.FieldRemoved">Field removed: {0} = {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldRemoved.Hidden">Field removed: {0} (hidden)</sys:String>
+    <sys:String x:Key="Audit.Change.FieldLabel">Field renamed: {0} → {1}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldHidden.On">{0}: now hidden</sys:String>
+    <sys:String x:Key="Audit.Change.FieldHidden.Off">{0}: no longer hidden</sys:String>
+    <sys:String x:Key="Audit.Change.FieldValue">{0}: {1} → {2}</sys:String>
+    <sys:String x:Key="Audit.Change.FieldValue.Hidden">{0}: value changed</sys:String>
+    <sys:String x:Key="Audit.Change.FieldsReordered">Fields reordered</sys:String>
+    <sys:String x:Key="Audit.Change.Field">{0}: {1}</sys:String>
+    <sys:String x:Key="Audit.Change.HiddenField">{0}: (hidden)</sys:String>
+    <sys:String x:Key="Audit.Change.PresetUngrouped">Left without a group: {0}</sys:String>
+    <sys:String x:Key="Audit.Change.Setting">{0}: {1} → {2}</sys:String>
+    <sys:String x:Key="Audit.NoGroup">(no group)</sys:String>
+    <sys:String x:Key="Audit.EmptyValue">(empty)</sys:String>
+    <sys:String x:Key="Audit.On">On</sys:String>
+    <sys:String x:Key="Audit.Off">Off</sys:String>
+    <sys:String x:Key="Audit.Seconds">{0} seconds</sys:String>
+    <sys:String x:Key="Audit.Days">{0} days</sys:String>
+
 </ResourceDictionary>
