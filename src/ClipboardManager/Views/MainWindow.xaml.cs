@@ -111,7 +111,7 @@ public partial class MainWindow : Window, IHelpContext
 
         var group = new PresetGroup { Name = dialog.GroupName };
         _vault.Data.Groups.Add(group);
-        Persist();
+        if (Persist()) RecordGroup(AuditAction.Created, group);
         RefreshGroups();
         SelectGroup(group.Id);
     }
@@ -122,8 +122,10 @@ public partial class MainWindow : Window, IHelpContext
         var dialog = new GroupNameWindow(_vault.Data, group) { Owner = this };
         if (dialog.ShowDialog() != true) return;
 
+        string oldName = group.Name;
         group.Name = dialog.GroupName;
-        Persist();
+        if (Persist() && oldName != group.Name)
+            RecordGroup(AuditAction.Renamed, group, changes: [new AuditChange(AuditChangeType.Name, null, oldName, group.Name)]);
         RefreshGroups();
     }
 
@@ -134,10 +136,74 @@ public partial class MainWindow : Window, IHelpContext
             MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         if (answer != MessageBoxResult.Yes) return;
 
+        var ungrouped = _presets.Where(p => p.GroupId == group.Id).ToList(); // kept, without a group
         _vault.Data.DeleteGroup(group.Id);
-        Persist();
+        if (Persist())
+        {
+            RecordGroup(AuditAction.Deleted, group,
+                related: ungrouped.Select(p => p.Id),
+                changes: ungrouped.Select(p => new AuditChange(AuditChangeType.PresetUngrouped, p.Name)));
+        }
         RefreshGroups();
     }
+
+    // ---------- Audit log ----------
+
+    private Preset? _historyPreset;
+    private GroupEntry? _historyGroup;
+
+    // History is about the item that was right-clicked (or focused, for the menu key), never about empty space.
+    private static T? ItemUnder<T>(System.Windows.Controls.ContextMenuEventArgs e) where T : class =>
+        (e.OriginalSource as DependencyObject) is { } source
+        && System.Windows.Controls.ItemsControl.ContainerFromElement(null, source) is System.Windows.Controls.ListBoxItem item
+            ? item.DataContext as T
+            : null;
+
+    private void PresetList_ContextMenuOpening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+    {
+        _historyPreset = ItemUnder<Preset>(e);
+        if (_historyPreset is null) e.Handled = true;
+    }
+
+    private void GroupList_ContextMenuOpening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+    {
+        _historyGroup = ItemUnder<GroupEntry>(e);
+        if (_historyGroup?.Id is null) e.Handled = true; // "All presets" has no history of its own
+    }
+
+    private void PresetHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (_historyPreset is { } p) App.Instance.ShowAuditLog(p.Id, p.Name);
+    }
+
+    private void GroupHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (_historyGroup is { Id: { } id } g) App.Instance.ShowAuditLog(id, g.Name);
+    }
+
+    private string? GroupNameOf(Guid? id) => id is null ? null : _vault.Data.Groups.Find(g => g.Id == id)?.Name;
+
+    private static void RecordPreset(AuditAction action, Preset preset, IEnumerable<AuditChange> changes) =>
+        App.Instance.RecordAudit(new AuditEntry
+        {
+            Kind = AuditKind.Preset,
+            Action = action,
+            TargetId = preset.Id,
+            TargetName = preset.Name,
+            Changes = changes.ToList(),
+        });
+
+    private static void RecordGroup(AuditAction action, PresetGroup group,
+        IEnumerable<Guid>? related = null, IEnumerable<AuditChange>? changes = null) =>
+        App.Instance.RecordAudit(new AuditEntry
+        {
+            Kind = AuditKind.Group,
+            Action = action,
+            TargetId = group.Id,
+            TargetName = group.Name,
+            RelatedIds = related?.ToList() ?? [],
+            Changes = changes?.ToList() ?? [],
+        });
 
     // ---------- Presets list ----------
 
@@ -228,7 +294,11 @@ public partial class MainWindow : Window, IHelpContext
         if (editor.ShowDialog() != true || editor.Result is null) return;
 
         _presets.Add(editor.Result);
-        if (Persist()) ShowToast(Loc.F("Toast.PresetCreated", editor.Result.Name));
+        if (Persist())
+        {
+            ShowToast(Loc.F("Toast.PresetCreated", editor.Result.Name));
+            RecordPreset(AuditAction.Created, editor.Result, AuditDiff.Snapshot(editor.Result, GroupNameOf, deleted: false));
+        }
         RefreshGroups();
         SelectPreset(editor.Result);
     }
@@ -245,8 +315,13 @@ public partial class MainWindow : Window, IHelpContext
 
         int idx = _presets.IndexOf(current);
         if (idx < 0) return;
+        var changes = AuditDiff.ComparePresets(current, editor.Result, GroupNameOf);
         _presets[idx] = editor.Result;
-        if (Persist()) ShowToast(Loc.T("Toast.Saved"));
+        if (Persist())
+        {
+            ShowToast(Loc.T("Toast.Saved"));
+            if (changes.Count > 0) RecordPreset(AuditAction.Edited, editor.Result, changes); // saved unchanged: nothing to record
+        }
         RefreshGroups();
         SelectPreset(editor.Result);
     }
@@ -260,8 +335,13 @@ public partial class MainWindow : Window, IHelpContext
             MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
         if (answer != MessageBoxResult.Yes) return;
 
+        var contents = AuditDiff.Snapshot(current, GroupNameOf, deleted: true);
         _presets.Remove(current);
-        if (Persist()) ShowToast(Loc.F("Toast.Deleted", current.Name));
+        if (Persist())
+        {
+            ShowToast(Loc.F("Toast.Deleted", current.Name));
+            RecordPreset(AuditAction.Deleted, current, contents);
+        }
         RefreshGroups();
         SelectFirstPreset();
     }
@@ -432,7 +512,8 @@ public partial class MainWindow : Window, IHelpContext
 
     // ---------- Toast ----------
 
-    private void ShowToast(string message)
+    /// <summary>A short message at the bottom of the window. App uses it too, e.g. when the audit log could not be updated.</summary>
+    public void ShowToast(string message)
     {
         ToastText.Text = message;
         var anim = new DoubleAnimationUsingKeyFrames();

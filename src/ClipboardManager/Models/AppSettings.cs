@@ -67,4 +67,15 @@ public sealed class AppSettings
         get;
         set => field = Math.Clamp(value, RevealAutoHideMinSeconds, RevealAutoHideMaxSeconds);
     } = RevealAutoHideDefaultSeconds;
+
+    public const int AuditRetentionMinDays = 30;
+    public const int AuditRetentionMaxDays = 3650;
+    public const int AuditRetentionDefaultDays = 365;
+
+    /// <summary>How many days audit log entries are kept. Clamped like <see cref="RevealAutoHideSeconds"/>.</summary>
+    public int AuditRetentionDays
+    {
+        get;
+        set => field = Math.Clamp(value, AuditRetentionMinDays, AuditRetentionMaxDays);
+    } = AuditRetentionDefaultDays;
 }

@@ -149,7 +149,8 @@ Gaya ng kahit anong kino-copy mo, nananatili sa clipboard ang value hanggang mag
 ### Kung nakalimutan mo ang PIN
 
 **Hindi na maibabalik** ang nakalimutang PIN. Sadyang walang back door. Sa PIN screen, i-click ang
-**Nakalimutan ang PIN? I-reset ang vault**. Buburahin nito ang lahat ng preset mo, at gagawa ka ng bagong PIN at magsisimula ulit.
+**Nakalimutan ang PIN? I-reset ang vault**. Buburahin nito ang lahat ng preset mo at ang audit log, at gagawa ka ng bagong
+PIN at magsisimula ulit.
 
 ### Mag-ingat
 
@@ -158,6 +159,71 @@ Gaya ng kahit anong kino-copy mo, nananatili sa clipboard ang value hanggang mag
 - Palitan ang PIN mo kahit kailan sa **Settings → Palitan ang Master PIN**.
 - Walang makakapagprotekta sa iyo laban sa malware na tumatakbo sa sarili mong account. Panatilihing updated ang Windows at
   ang antivirus mo.
+
+<!-- topic: audit-log -->
+## Audit log
+
+Ang audit log ay listahan ng mga pagbabagong ginawa sa app: ano ang nagbago, kailan, at mula saan papunta saan. Buksan
+ito gamit ang **Settings → 📜 Audit log**. Nasa itaas ang pinakabagong pagbabago. Pumili ng entry para makita ang bawat
+pagbabago rito, isa bawat linya. Pantingin lang ang log: hindi mae-edit o mabubura nang mano-mano ang mga entry.
+
+### Ano ang itinatala
+
+- **Preset:** ginawa, in-edit at binura. Sa bawat edit, nakalista ang bawat pagbabago: pangalan, kulay, notes, grupo,
+  field na idinagdag, tinanggal o pinalitan ng pangalan, mga value, field na itinago o ipinakita, at bagong ayos ng mga
+  field. Ipinapakita ng entry ng binurang preset kung ano ang laman nito.
+- **Grupo:** ginawa, pinalitan ng pangalan at binura. Nakalista sa entry ng binurang grupo ang mga preset na nawalan ng
+  grupo.
+- **Settings:** tema, wika, laki ng display, laging nasa ibabaw, Buksan pag-start ng Windows, pagtago ulit ng mga
+  ipinakitang value at ang segundo nito, at kung gaano katagal itatago ang audit log, bawat isa kasama ang luma at bagong
+  value. Ang mabibilis na pagbabago sa iisang setting sa loob ng 10 segundo, gaya ng ilang ikot ng `Ctrl` + mouse wheel,
+  ay nagiging iisang entry. Ang pagbabagong ginawa sa tray menu bago mag-unlock ay naitatala pagka-unlock mo.
+- **Seguridad:** ang paggawa ng vault at ang pagpalit ng Master PIN.
+
+Hindi itinatala ang puwesto at laki ng mga window, lapad ng mga column, mga hinanap at mga pinili.
+
+### Ano ang hindi kailanman itinatala
+
+- **Ang value ng mga nakatagong field.** Sinasabi lang ng entry na nagbago ang nakatagong value, halimbawa
+  "Password: nabago ang value". Ganito rin kapag ginawang nakatago ang isang field, o ipinakita ito na may bagong value.
+  Ipinapakita ng log ang mga value bilang plain text, kaya hindi ito dapat maging pangalawang lugar kung saan mababasa ang
+  mga password mo.
+- **Ang PIN mo**, at anumang kino-copy o ipinapakita mo. Walang binabago ang pag-copy at pagpapakita, kaya hindi ito
+  mga pagbabago.
+
+### Paano pinoprotektahan ang log
+
+Naka-save ang log sa `audit.dat`, katabi ng vault. Naka-encrypt ito gamit ang key na nakatago sa loob ng vault, at
+naka-lock din sa iyong Windows account, kaya mababasa lang ito pagkatapos mong i-unlock ang app gamit ang PIN mo.
+Kapag ni-reset ang vault, buburahin din ang log.
+
+Itinatago ng log ang mga lumang notes at lumang value ng mga field na hindi nakatago hanggang lumampas ang mga ito sa
+oras na itinakda sa Settings, kahit pinalitan o binura mo na. Markahan bilang **Nakatago** ang anumang sensitibo.
+
+### Maghanap at mag-filter
+
+Mag-type sa search box para hanapin ang entry ayon sa pangalan o sa nagbago. Ipinapakita lang ng mga button sa itaas ng
+listahan ang isang uri ng entry: **Preset**, **Grupo**, **Settings** o **Seguridad**. Ibinabalik ng **Lahat** ang lahat.
+
+### Kasaysayan ng isang preset o grupo
+
+I-right-click ang preset sa listahan, o ang grupo sa side menu, at piliin ang **🕘 Kasaysayan**. Magbubukas ang audit
+log na ang mga entry lang tungkol doon ang nakalista, kasama ang mga ginawa noong iba pa ang pangalan nito. Para sa
+preset, kasama rito ang pagbura ng grupong kinabibilangan nito. Nakasulat sa itaas ng window kung aling item ang
+ipinapakita. I-click ang **✕ Ipakita lahat** para makita ulit ang lahat ng entry.
+
+### Gaano katagal itinatago ang mga entry
+
+Binubura ang mga entry na mas luma sa 365 araw. Baguhin ito sa **Settings → Itago ang mga entry ng audit log nang**,
+mula 30 hanggang 3650 araw. Binubura ang mga lumang entry pag-unlock mo at tuwing may naitatalang pagbabago, kaya agad na
+nabubura ang mga ito kapag pinaikli ang oras. Naitatala rin ang pagbabago ng setting na ito.
+
+### "Hindi mabuksan ang audit log, kaya nagsimula ng bago."
+
+Sira o hindi mabasa ang file na `audit.dat`. Magsisimula ang app ng bago at walang lamang log, at itatabi ang lumang file
+sa data folder na may `.damaged-` at ang petsa sa dulo ng pangalan nito. Walang nagalaw sa mga preset mo. Kung makita mo
+ang **Na-save, pero hindi na-update ang audit log.**, na-save ang pagbabago mo pero hindi naisulat ang log, halimbawa
+kapag puno na ang disk.
 
 <!-- topic: settings -->
 ## Settings
@@ -185,6 +251,9 @@ Nakahati sa tatlong seksyon ang mga option. Kung hindi kasya ang window sa scree
   **👁** sa main window ay tatakpan ulit ng tuldok pagkalipas ng bilang ng segundong itinakda mo (5 hanggang 300, 30 sa
   simula). I-type ang bilang at pindutin ang `Enter` o mag-click sa ibang lugar. Magagamit ang bagong oras sa susunod na
   pag-reveal. I-off ito para manatiling nakikita ang value hanggang i-click mo ang **🙈** o pumili ka ng ibang preset.
+- **Itago ang mga entry ng audit log nang:** ilang araw itatago ng audit log ang isang entry (30 hanggang 3650, 365 sa
+  simula). Gumagana ito gaya ng kahon ng segundo sa itaas, at ipinapaliwanag sa **Audit log** sa gabay na ito.
+- **Audit log:** binubuksan ang listahan ng mga pagbabagong ginawa sa app.
 - **Palitan ang Master PIN:** i-type ang kasalukuyang PIN nang isang beses at ang bagong PIN nang dalawang beses.
 
 Nasa tray menu rin ang Tema, Laki ng display, Wika at Buksan pag-start ng Windows.

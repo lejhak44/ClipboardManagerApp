@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
@@ -29,6 +30,7 @@ public partial class App : Application
 
     public static VaultService Vault { get; } = new();
     public static SettingsService Settings { get; } = new();
+    public static AuditService Audit { get; } = new() { RetentionDays = Settings.Current.AuditRetentionDays };
     public static App Instance => (App)Current;
     public static bool IsExiting { get; private set; }
 
@@ -227,6 +229,9 @@ public partial class App : Application
     /// <summary>Called by the PIN screen after a successful unlock / first-time setup.</summary>
     public void OnUnlocked(bool firstRun)
     {
+        // The log opens first, so "Vault created" comes before anything else this run records.
+        var auditResult = Audit.Open(Vault.AuditKey);
+        if (firstRun) RecordAudit(new AuditEntry { Kind = AuditKind.Security, Action = AuditAction.VaultCreated });
         if (firstRun) SetStartWithWindows(true, quiet: true);
 
         // One-time move of "always on top" from the old vault-based setting.
@@ -240,6 +245,13 @@ public partial class App : Application
         _unlock = null;
         ShowUi();
         unlock?.Close();
+
+        // Said once, when it happens; the vault opened normally either way.
+        if (auditResult == AuditOpenResult.StartedOverDamaged)
+        {
+            MessageBox.Show(MainWindow, Loc.F("Audit.Damaged.Message", Path.GetFileName(Audit.SetAsidePath) ?? "audit.dat"),
+                Loc.T("Audit.Damaged.Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
 
         // Welcome: the first vault ever created on this Windows account opens Help once. The flag is a preference,
         // not part of the vault, so a reset doesn't bring it back.
@@ -330,13 +342,76 @@ public partial class App : Application
         }
     }
 
-    // ---------- Settings (each one is saved right away) ----------
+    // ---------- Audit log ----------
+
+    private AuditLogWindow? _auditLog;
+
+    /// <summary>
+    /// Opens the single Audit log window, or brings it to the front: the whole log, or with <paramref name="itemId"/>
+    /// only the history of that preset or group. Needs the vault to be unlocked. Like Help it has no owner, so it can
+    /// stay open beside the main window.
+    /// </summary>
+    public void ShowAuditLog(Guid? itemId = null, string? itemName = null)
+    {
+        if (IsExiting || !Audit.IsOpen) return;
+
+        // Opened from Settings (a modal dialog), a window that was already open is disabled: replace it (see ShowHelp).
+        if (_auditLog is not null && !IsWindowEnabled(new WindowInteropHelper(_auditLog).Handle))
+        {
+            var disabled = _auditLog;
+            _auditLog = null;
+            disabled.Close();
+        }
+        if (_auditLog is null)
+        {
+            var log = new AuditLogWindow(Audit);
+            log.Closed += (_, _) => { if (ReferenceEquals(_auditLog, log)) _auditLog = null; };
+            _auditLog = log;
+        }
+        _auditLog.Topmost = Settings.Current.AlwaysOnTop;
+        _auditLog.ShowItem(itemId, itemName);
+        if (!_auditLog.IsVisible) _auditLog.Show();
+        if (_auditLog.WindowState == WindowState.Minimized) _auditLog.WindowState = WindowState.Normal;
+        _auditLog.Activate();
+    }
+
+    /// <summary>
+    /// Records an audit entry. The change itself is already saved; if the log can't be written the user is only
+    /// told, in the main window's toast (which replaces a success toast shown just before).
+    /// </summary>
+    public void RecordAudit(AuditEntry entry)
+    {
+        if (!Audit.Record(entry)) _main?.ShowToast(Loc.T("Toast.AuditFailed"));
+    }
+
+    /// <summary>
+    /// Records a preference change, with values in invariant form (enum names, "true", "1.15", language codes).
+    /// Only these setters call it, so window positions and other UI state are never recorded.
+    /// </summary>
+    private void RecordSetting(string key, string? old, string? @new)
+    {
+        if (old == @new) return;
+        RecordAudit(new AuditEntry
+        {
+            Kind = AuditKind.Setting,
+            Action = AuditAction.Changed,
+            TargetName = key,
+            Changes = [new AuditChange(AuditChangeType.Setting, key, old, @new)],
+        });
+    }
+
+    private static string Invariant(bool value) => value ? "true" : "false";
+    private static string Invariant(IFormattable value) => value.ToString(null, CultureInfo.InvariantCulture);
+
+    // ---------- Settings (each one is saved right away, and recorded in the audit log) ----------
 
     public void SetTheme(AppTheme theme)
     {
+        var old = Settings.Current.Theme;
         Settings.Current.Theme = theme;
         Settings.Save();
         ThemeService.Apply(theme);
+        RecordSetting(AuditSettingKey.Theme, old.ToString(), theme.ToString());
     }
 
     /// <summary>Raised after the saved language preference changed (also when the effective language stays the same).</summary>
@@ -345,47 +420,76 @@ public partial class App : Application
     /// <summary>Saves the language preference (null = Automatic) and switches every window to it.</summary>
     public void SetLanguage(string? code)
     {
+        string old = LanguageForAudit(Settings.Current.Language);
         Settings.Current.Language = code;
         Settings.Save();
         LocalizationService.Apply(LocalizationService.Resolve(code, CultureInfo.CurrentUICulture));
         LanguagePreferenceChanged?.Invoke();
+        RecordSetting(AuditSettingKey.Language, old, LanguageForAudit(code));
     }
+
+    // A code the app doesn't offer counts as Automatic, as everywhere else.
+    private static string LanguageForAudit(string? code) =>
+        LocalizationService.IsSupported(code) ? code!.ToLowerInvariant() : AuditSettingKey.AutomaticLanguage;
 
     public void SetUiScale(double scale)
     {
+        double old = Settings.Current.UiScale;
         UiScaleService.SetScale(scale);
         Settings.Current.UiScale = UiScaleService.Scale;
         Settings.Save();
+        RecordSetting(AuditSettingKey.UiScale, Invariant(old), Invariant(UiScaleService.Scale));
     }
 
     public void SetAlwaysOnTop(bool onTop)
     {
+        bool old = Settings.Current.AlwaysOnTop;
         Settings.Current.AlwaysOnTop = onTop;
         Settings.Save();
         if (_main is not null) _main.Topmost = onTop;
         if (_help is not null) _help.Topmost = onTop;
+        if (_auditLog is not null) _auditLog.Topmost = onTop;
+        RecordSetting(AuditSettingKey.AlwaysOnTop, Invariant(old), Invariant(onTop));
     }
 
     /// <summary>Turns auto-hide of revealed secret values on or off. Applies from the next reveal.</summary>
     public void SetRevealAutoHide(bool enabled)
     {
+        bool old = Settings.Current.RevealAutoHide;
         Settings.Current.RevealAutoHide = enabled;
         Settings.Save();
+        RecordSetting(AuditSettingKey.RevealAutoHide, Invariant(old), Invariant(enabled));
     }
 
     /// <summary>Saves how many seconds a revealed value stays visible (clamped to the allowed range by the setting itself).</summary>
     public void SetRevealAutoHideSeconds(int seconds)
     {
+        int old = Settings.Current.RevealAutoHideSeconds;
         Settings.Current.RevealAutoHideSeconds = seconds;
         Settings.Save();
+        RecordSetting(AuditSettingKey.RevealAutoHideSeconds, Invariant(old), Invariant(Settings.Current.RevealAutoHideSeconds));
     }
 
     /// <summary>The time a value revealed now should stay visible, or null when auto-hide is off.</summary>
     public static TimeSpan? RevealAutoHideAfter =>
         Settings.Current.RevealAutoHide ? TimeSpan.FromSeconds(Settings.Current.RevealAutoHideSeconds) : null;
 
+    /// <summary>
+    /// Saves how many days audit entries are kept (clamped by the setting) and applies it at once. The change is
+    /// recorded after the shorter limit has removed older entries, so the entry itself always stays.
+    /// </summary>
+    public void SetAuditRetentionDays(int days)
+    {
+        int old = Settings.Current.AuditRetentionDays;
+        Settings.Current.AuditRetentionDays = days;
+        Settings.Save();
+        Audit.RetentionDays = Settings.Current.AuditRetentionDays;
+        RecordSetting(AuditSettingKey.AuditRetentionDays, Invariant(old), Invariant(Settings.Current.AuditRetentionDays));
+    }
+
     public void SetStartWithWindows(bool enabled, bool quiet = false)
     {
+        bool old = StartupService.IsEnabled;
         try
         {
             StartupService.SetEnabled(enabled);
@@ -396,7 +500,9 @@ public partial class App : Application
                 MessageBox.Show(Loc.F("Error.Startup", ex.Message), Loc.T("App.Name"),
                     MessageBoxButton.OK, MessageBoxImage.Warning);
         }
-        if (_trayMenu is not null) _trayMenu.Startup.Checked = StartupService.IsEnabled;
+        bool now = StartupService.IsEnabled; // what actually got saved
+        if (_trayMenu is not null) _trayMenu.Startup.Checked = now;
+        RecordSetting(AuditSettingKey.StartWithWindows, Invariant(old), Invariant(now));
     }
 
     // ---------- Exit ----------
@@ -424,6 +530,7 @@ public partial class App : Application
             _tray.Visible = false;
             _tray.Dispose();
         }
+        Audit.Close();
         Vault.Lock();
         _showEvent?.Set();     // let the listener thread finish
         _showEvent?.Dispose();

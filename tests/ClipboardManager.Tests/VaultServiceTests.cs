@@ -112,6 +112,54 @@ public sealed class VaultServiceTests : IDisposable
     }
 
     [Fact]
+    public void A_new_vault_has_a_32_byte_audit_key_that_survives_unlock()
+    {
+        var vault = CreateVault();
+        byte[] key = vault.AuditKey;
+
+        Assert.Equal(32, key.Length);
+        var reopened = new VaultService(VaultPath);
+        Assert.True(reopened.TryUnlock(Pin));
+        Assert.Equal(key, reopened.AuditKey);
+    }
+
+    [Fact]
+    public void A_vault_without_an_audit_key_gets_one_at_unlock_and_keeps_it()
+    {
+        var vault = CreateVault();
+        vault.Data.AuditKey = null; // as saved by a build from before the audit log
+        vault.Save();
+
+        var first = new VaultService(VaultPath);
+        Assert.True(first.TryUnlock(Pin));
+        byte[] key = first.AuditKey;
+        Assert.Equal(32, key.Length);
+
+        var second = new VaultService(VaultPath);
+        Assert.True(second.TryUnlock(Pin));
+        Assert.Equal(key, second.AuditKey);
+    }
+
+    [Fact]
+    public void The_audit_key_survives_a_pin_change()
+    {
+        var vault = CreateVault();
+        byte[] key = vault.AuditKey;
+        vault.ChangePin("new-passphrase");
+
+        var reopened = new VaultService(VaultPath);
+        Assert.True(reopened.TryUnlock("new-passphrase"));
+        Assert.Equal(key, reopened.AuditKey);
+    }
+
+    [Fact]
+    public void The_audit_key_is_not_available_while_locked()
+    {
+        CreateVault();
+        Assert.Throws<InvalidOperationException>(() => new VaultService(VaultPath).AuditKey);
+    }
+
+    [Fact]
     public void Reset_deletes_the_file_and_locks_the_vault()
     {
         var vault = CreateVault();

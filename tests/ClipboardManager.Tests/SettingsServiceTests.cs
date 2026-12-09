@@ -171,6 +171,38 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void Audit_retention_defaults_to_365_days_also_for_an_older_file()
+    {
+        Assert.Equal(365, new SettingsService(SettingsPath).Current.AuditRetentionDays);
+
+        File.WriteAllText(SettingsPath, """{ "Theme": "Dark" }""");
+        Assert.Equal(365, new SettingsService(SettingsPath).Current.AuditRetentionDays);
+    }
+
+    [Fact]
+    public void Audit_retention_loads_back_unchanged()
+    {
+        var first = new SettingsService(SettingsPath);
+        first.Current.AuditRetentionDays = 90;
+        first.Save();
+
+        Assert.Equal(90, new SettingsService(SettingsPath).Current.AuditRetentionDays);
+    }
+
+    [Theory]
+    [InlineData(1, 30)]
+    [InlineData(-5, 30)]
+    [InlineData(99999, 3650)]
+    [InlineData(30, 30)]
+    [InlineData(3650, 3650)]
+    public void Audit_retention_out_of_range_in_the_file_loads_as_the_nearest_limit(int saved, int expected)
+    {
+        File.WriteAllText(SettingsPath, $$"""{ "AuditRetentionDays": {{saved}} }""");
+
+        Assert.Equal(expected, new SettingsService(SettingsPath).Current.AuditRetentionDays);
+    }
+
+    [Fact]
     public void Saving_leaves_no_temporary_file_behind()
     {
         var settings = new SettingsService(SettingsPath);

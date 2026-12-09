@@ -41,7 +41,20 @@ public sealed class VaultService
         _salt = RandomNumberGenerator.GetBytes(SaltSize);
         _key = DeriveKey(pin, _salt);
         Data = initialData;
+        EnsureAuditKey();
         Save();
+    }
+
+    /// <summary>The key of the audit log, from inside the vault. Only available while unlocked.</summary>
+    public byte[] AuditKey =>
+        IsUnlocked && Data.AuditKey is { } key ? Convert.FromBase64String(key) : throw new InvalidOperationException("The vault is locked.");
+
+    /// <returns>True when a key had to be made (a new vault, or one saved before the audit log existed).</returns>
+    private bool EnsureAuditKey()
+    {
+        if (Data.AuditKey is { Length: > 0 }) return false;
+        Data.AuditKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(KeySize));
+        return true;
     }
 
     /// <summary>
@@ -93,6 +106,7 @@ public sealed class VaultService
 
         _key = key;
         _salt = salt;
+        if (EnsureAuditKey()) Save(); // first unlock after upgrading: keep the new key, or the log would be lost
         return true;
     }
 

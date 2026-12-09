@@ -23,6 +23,12 @@ The first public release.
   be changed in Settings.
 - Settings grouped into Appearance, Window, and Privacy and security, and scrollable when taller than the screen.
 - Brief lock of the PIN screen after 5 wrong PINs, PIN change, and a reset for a forgotten PIN.
+- Audit log of changes to presets, groups and settings, and of vault events, with the old and new value of each change.
+  Values of hidden fields are never recorded. The log is encrypted in `audit.dat` with a key kept in the vault, can be
+  searched and filtered, and shows the history of one preset or group from its right-click menu. Entries are kept for
+  365 days by default (30 to 3650, in Settings). Downgrade note: an older build drops the log's key from the vault the
+  next time it saves, so after upgrading again the old log can't be read. It is then kept aside as
+  `audit.dat.damaged-<date>` and a new log is started.
 - Search by preset name or notes (Ctrl+F).
 - System tray icon with quick settings, hide to tray, single instance, and start with Windows.
 - Light, dark and automatic theme, five display sizes, and always on top.
